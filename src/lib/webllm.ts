@@ -1,6 +1,6 @@
 import type { AIAdvice, ModelProgress, TextbookEntry, WebGPUState } from '../types';
 
-export const DEFAULT_MODEL_ID = 'Qwen2.5-1.5B-Instruct-q4f16_1-MLC';
+export const DEFAULT_MODEL_ID = 'Qwen3.5-0.8B-q4f16_1-MLC';
 
 type EngineInstance = {
   chat: {
@@ -9,6 +9,7 @@ type EngineInstance = {
         messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>;
         temperature?: number;
         max_tokens?: number;
+        extra_body?: { enable_thinking?: boolean };
       }) => Promise<{ choices: Array<{ message?: { content?: string | null } }> }>;
     };
   };
@@ -130,8 +131,11 @@ ID: ch05-03
 質問例: 「『子クラスで親クラスのメソッドをオーバーライドする手順』が分かりません」`;
 
 function sanitizeOutput(text: string): string {
-  // Remove any accidental fenced code blocks if the small LLM ever emits one
-  return text.replace(/```[\s\S]*?```/g, '').trim();
+  // Remove any thinking blocks or accidental fenced code blocks
+  return text
+    .replace(/<think>[\s\S]*?<\/think>/gi, '')
+    .replace(/```[\s\S]*?```/g, '')
+    .trim();
 }
 
 function parseAdvice(raw: string, candidates: TextbookEntry[]): AIAdvice {
@@ -210,6 +214,7 @@ ${candidatesText}
     ],
     temperature: 0.2,
     max_tokens: 120,
+    extra_body: { enable_thinking: false },
   });
 
   const content = response.choices[0]?.message?.content ?? '';

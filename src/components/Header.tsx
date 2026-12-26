@@ -121,7 +121,7 @@ export function Header({
                   </span>
                 ) : isReady && mode === 'ai' ? (
                   <span>
-                    <strong>AIモード稼働中</strong>（Qwen2.5-1.5B・ブラウザ内ローカル推論）
+                    <strong>AIモード稼働中</strong>（Qwen3.5-0.8B・ブラウザ内ローカル推論）
                   </span>
                 ) : isReady && mode === 'light' ? (
                   <span>
