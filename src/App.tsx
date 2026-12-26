@@ -50,7 +50,8 @@ export function App() {
   const [input, setInput] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const bottomRef = useRef<HTMLDivElement | null>(null);
+  const latestTurnRef = useRef<HTMLDivElement | null>(null);
+  const prevTurnCountRef = useRef<number>(0);
 
   useEffect(() => {
     let active = true;
@@ -82,10 +83,11 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    if (turns.length > 0) {
-      bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    if (turns.length > prevTurnCountRef.current) {
+      latestTurnRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-  }, [turns]);
+    prevTurnCountRef.current = turns.length;
+  }, [turns.length]);
 
   const handleEnableAI = async () => {
     if (webgpuState === 'unsupported' || modelProgress.status === 'loading') return;
@@ -249,7 +251,7 @@ export function App() {
         )}
 
         <section className={styles.timeline} aria-live="polite">
-          {turns.map((turn) => {
+          {turns.map((turn, turnIndex) => {
             const topEntry = turn.results[0]?.entry;
             const matchedEntry =
               (turn.aiAdvice &&
@@ -258,9 +260,14 @@ export function App() {
 
             const primaryQuestion =
               turn.aiAdvice?.taQuestion || turn.templates[0]?.text || '';
+            const isLatestTurn = turnIndex === turns.length - 1;
 
             return (
-              <div key={turn.id} className={styles.turn}>
+              <div
+                key={turn.id}
+                className={styles.turn}
+                ref={isLatestTurn ? latestTurnRef : undefined}
+              >
                 <div className={styles.userBubbleWrap}>
                   <div className={styles.userBubble}>{turn.query}</div>
                 </div>
@@ -410,7 +417,6 @@ export function App() {
               </div>
             );
           })}
-          <div ref={bottomRef} />
         </section>
       </main>
 
