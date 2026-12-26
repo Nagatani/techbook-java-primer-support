@@ -1,3 +1,4 @@
+import { AVAILABLE_MODELS } from '../lib/webllm';
 import type { AppMode, ModelProgress, WebGPUState } from '../types';
 import styles from './Header.module.css';
 
@@ -6,6 +7,9 @@ interface HeaderProps {
   onModeChange: (mode: AppMode) => void;
   webgpuState: WebGPUState;
   modelProgress: ModelProgress;
+  selectedModelId: string;
+  loadedModelId: string | null;
+  onSelectModel: (modelId: string) => void;
   onEnableAI: () => void;
   indexCount: number;
 }
@@ -15,6 +19,9 @@ export function Header({
   onModeChange,
   webgpuState,
   modelProgress,
+  selectedModelId,
+  loadedModelId,
+  onSelectModel,
   onEnableAI,
   indexCount,
 }: HeaderProps) {
@@ -22,6 +29,9 @@ export function Header({
   const isLoading = modelProgress.status === 'loading';
   const isReady = modelProgress.status === 'ready';
   const isError = modelProgress.status === 'error';
+  const needsLoad = !isReady || loadedModelId !== selectedModelId;
+  const loadedShortLabel =
+    AVAILABLE_MODELS.find((m) => m.id === loadedModelId)?.shortLabel || 'AIモデル';
 
   const statusBarClass = [
     styles.statusBar,
@@ -121,27 +131,43 @@ export function Header({
                   </span>
                 ) : isReady && mode === 'ai' ? (
                   <span>
-                    <strong>AIモード稼働中</strong>（Qwen3.5-0.8B・ブラウザ内ローカル推論）
+                    <strong>AIモード稼働中</strong>（{loadedShortLabel}・ブラウザ内ローカル推論）
                   </span>
                 ) : isReady && mode === 'light' ? (
                   <span>
-                    <strong>軽量モード</strong>で表示中（AIモデルは読み込み済みです）
+                    <strong>軽量モード</strong>で表示中（{loadedShortLabel}は読み込み済みです）
                   </span>
                 ) : (
                   <span>
-                    現在は<strong>軽量モード（通信量ほぼゼロ）</strong>です。AIによる質問文の作成は必要なときだけ有効にできます。
+                    現在は<strong>軽量モード（通信量ほぼゼロ）</strong>です。AIサポートは必要なときだけ有効にできます。
                   </span>
                 )}
               </div>
 
-              {!isUnsupported && !isReady && (
-                <button
-                  type="button"
-                  className={styles.enableBtn}
-                  onClick={onEnableAI}
-                >
-                  AIサポートを有効にする（初回のみ約1GBダウンロード）
-                </button>
+              {!isUnsupported && (
+                <div className={styles.actionGroup}>
+                  <select
+                    className={styles.modelSelect}
+                    value={selectedModelId}
+                    onChange={(e) => onSelectModel(e.target.value)}
+                    aria-label="使用するAIモデル"
+                  >
+                    {AVAILABLE_MODELS.map((m) => (
+                      <option key={m.id} value={m.id}>
+                        {m.label}
+                      </option>
+                    ))}
+                  </select>
+                  {needsLoad && (
+                    <button
+                      type="button"
+                      className={styles.enableBtn}
+                      onClick={onEnableAI}
+                    >
+                      {isReady ? '選択モデルを読み込む' : 'AIサポートを有効にする'}
+                    </button>
+                  )}
+                </div>
               )}
             </>
           )}

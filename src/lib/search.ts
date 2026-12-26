@@ -218,6 +218,43 @@ export function tokenizeJapanese(text: string): string[] {
 }
 
 /**
+ * Returns core technical/content terms extracted from the query (for LLM guardrails).
+ */
+export function extractCoreTerms(rawQuery: string): string[] {
+  const normalized = normalizeText(rawQuery);
+  const terms: string[] = [];
+  const seen = new Set<string>();
+
+  const push = (t: string) => {
+    if (!t || seen.has(t)) return;
+    seen.add(t);
+    terms.push(t);
+  };
+
+  if (jaSegmenter) {
+    for (const seg of jaSegmenter.segment(normalized)) {
+      if (!seg.isWordLike) continue;
+      const word = seg.segment.trim();
+      if (!word) continue;
+      if (/^[a-z0-9_]+$/.test(word)) {
+        if (word.length >= 2) push(word);
+        continue;
+      }
+      if (JP_STOPWORDS.has(word) || GENERIC_QUESTION_WORDS.has(word)) continue;
+      if (word.length === 1 && HIRAGANA_ONLY_RE.test(word)) continue;
+      push(word);
+    }
+  } else {
+    const ascii = normalized.match(ASCII_WORD_RE) ?? [];
+    for (const w of ascii) {
+      if (w.length >= 2) push(w);
+    }
+  }
+
+  return terms;
+}
+
+/**
  * Extracts meaningful query keywords using Japanese word segmentation
  * before passing to MiniSearch. Generic words like 「使い分け」「教えて」
  * are dropped whenever specific technical terms are present.

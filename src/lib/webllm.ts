@@ -1,6 +1,29 @@
+import { extractCoreTerms } from './search';
 import type { AIAdvice, ModelProgress, TextbookEntry, WebGPUState } from '../types';
 
-export const DEFAULT_MODEL_ID = 'Qwen3.5-0.8B-q4f16_1-MLC';
+export interface ModelOption {
+  id: string;
+  label: string;
+  shortLabel: string;
+  description: string;
+}
+
+export const AVAILABLE_MODELS: ModelOption[] = [
+  {
+    id: 'Qwen3.5-2B-q4f16_1-MLC',
+    label: '高精度: Qwen3.5-2B（推奨・初回約1.3GB）',
+    shortLabel: 'Qwen3.5-2B',
+    description: '日本語の解説精度・指示追従性が高いモデル（必要VRAM 約2.2GB）',
+  },
+  {
+    id: 'Qwen3.5-0.8B-q4f16_1-MLC',
+    label: '軽量: Qwen3.5-0.8B（低スペックPC向け・初回約1GB）',
+    shortLabel: 'Qwen3.5-0.8B',
+    description: 'メモリ少なめ・ノートPC向け（必要VRAM 約1.6GB）',
+  },
+];
+
+export const DEFAULT_MODEL_ID = AVAILABLE_MODELS[0].id;
 
 type EngineInstance = {
   chat: {
@@ -94,40 +117,45 @@ export async function initWebLLM(
   }
 }
 
+export function getLoadedModelId(): string | null {
+  return loadedModelId;
+}
+
 export function isWebLLMReady(): boolean {
   return cachedEngine !== null;
 }
 
 const SYSTEM_PROMPT = `あなたは大学の「Javaプログラミング入門」講義の学習サポートアシスタントです。
 【役割とルール】
-1. 基礎的な概念・用語の違い・考えるヒントには、簡潔で分かりやすい日本語（2〜3文）で答えてください。
-2. 課題の完成コード・そのまま貼り付けられる解答プログラム・複数行のコードブロックは書かないでください（単語レベルの短い用語・型名・メソッド名は文中で使って構いません）。
-3. 必ず提供された「教科書の候補（最大5件）」から最も関連する1件のIDを選び、次の3行フォーマットだけを出力してください。
+1. 基礎的な概念・用語の違い・考えるヒントには、簡潔で正確な日本語（2〜3文）で答えてください。
+2. 抜粋に別の話題が書かれていても、それに引きずられず「学生の質問そのもの」に答えてください。不確かな内容は推測で言い切らず「教科書で確認しましょう」と伝えてください。
+3. 課題の完成コード・そのまま貼り付けられる解答プログラム・複数行のコードブロックは書かないでください（単語レベルの型名やメソッド名は文中で使って構いません）。
+4. 出力は次の3行フォーマットだけにしてください。
 
-ID: <候補のID>
-要点: <質問への基礎的な回答・考え方のヒントを2〜3文で簡潔に>
-質問例: 「『<さらに分からないときにTA・講師へ聞く具体的な疑問>』が分かりません」
+ID: <最も関連する候補のID>
+要点: <学生の質問への基礎的な回答・考え方のヒント（2〜3文）>
+質問例: 「『<元の質問の用語を含めた具体的な疑問>』が分かりません」
 
-【出力例1：用語の使い分け】
+【出力例1：使い分け】
 学生の質問: Integerとintの使い分けについて教えてください
 出力:
 ID: ch09-03
-要点: intは数値そのものを扱う基本データ型で、通常の計算やループのカウンターに向いています。Integerはintをオブジェクトとして扱うラッパークラスで、ListやMapなどのコレクションやnullを表したいときに使います。
-質問例: 「『オートボクシングが起きる場面とnullを扱うときの注意点』が分かりません」
+要点: intは数値そのものを扱う基本データ型で、通常の計算やカウンターに向いています。Integerはintをオブジェクトとして扱うラッパークラスで、ListやMapなどのコレクションやnullを扱うときに使います。
+質問例: 「『Integerとintの使い分けとオートボクシングの注意点』が分かりません」
 
-【出力例2：制御構造・症状】
+【出力例2：ループの使い分け】
+学生の質問: 拡張forと通常のforの使い分けが分かりません
+出力:
+ID: ch02-06
+要点: 拡張for文は配列やコレクションの要素を先頭から順に取り出すだけでよいときに簡潔に書けます。添字（インデックス）を使いたいときや、要素を逆順・飛び飛びで処理したいときは通常のfor文を使います。
+質問例: 「『拡張for文と通常のfor文をどう使い分ければよいか』が分かりません」
+
+【出力例3：制御構造・症状】
 学生の質問: ループが止まらなくなった
 出力:
 ID: ch02-05
 要点: 無限ループは、繰り返しを続ける条件がいつまでもfalseにならないときに起きます。条件で使う変数がループの中で正しく更新されているか、比較演算子の向きが逆になっていないかを確認してみてください。
 質問例: 「『while文やfor文の終了条件が満たされない原因』が分かりません」
-
-【出力例3：比較・期待と違う結果】
-学生の質問: 文字列を==で比べたらfalseになった
-出力:
-ID: ch02-08
-要点: Javaでは、==は「同じオブジェクトを指しているか（参照）」を比べ、文字の中身が同じかはequalsメソッドで比べます。同じ文字に見えても別のオブジェクトとして作られていると、==はfalseになることがあります。
-質問例: 「『==とequalsの使い分けと、equalsで比較する書き方』が分かりません」
 
 【出力例4：エラー・例外】
 学生の質問: NullPointerExceptionが出た
@@ -147,12 +175,59 @@ function sanitizeOutput(text: string): string {
     .trim();
 }
 
-function buildFallbackQuestion(entry: TextbookEntry): string {
+function buildQueryAnchoredQuestion(query: string, entry: TextbookEntry): string {
+  const trimmed = query
+    .trim()
+    .replace(/[。？?！!]+$/g, '')
+    .replace(/(?:について)?(?:おしえて|教えて)(?:ください)?$/g, '')
+    .replace(/(?:が)?(?:分かりません|わかりません)$/g, '')
+    .trim();
+
+  if (trimmed.length >= 4 && trimmed.length <= 42) {
+    return `「『${trimmed}』が分かりません」`;
+  }
+
   const cleanSec = entry.section.replace(/^(?:\d+|[A-Z])\.\d+\s+/, '').trim();
   return `「『${cleanSec}』の書き方・考え方が分かりません」`;
 }
 
-function parseAdvice(raw: string, candidates: TextbookEntry[]): AIAdvice {
+function normalizeTaQuestion(rawQuestion: string, query: string, entry: TextbookEntry): string {
+  let q = rawQuestion.trim();
+
+  // Fix doubled endings like 「『〜が分かりません』が分かりません」
+  q = q
+    .replace(/(?:が)?(?:分かりません|わかりません)(』|」)/g, '$1')
+    .replace(/(?:が分かりません|がわかりません){2,}/g, 'が分かりません')
+    .trim();
+
+  // Ensure wrapping quotes for consistent display
+  if (!q.startsWith('「')) q = `「${q}`;
+  if (!q.endsWith('」')) q = `${q}」`;
+
+  // Guardrail 1: reject accidental code
+  if (CODE_LEAK_RE.test(q) || q.includes('`')) {
+    return buildQueryAnchoredQuestion(query, entry);
+  }
+
+  // Guardrail 2: ensure the TA question actually reflects the student's topic
+  const coreTerms = extractCoreTerms(query);
+  if (coreTerms.length > 0) {
+    const qLower = q.normalize('NFKC').toLowerCase();
+    const hasOverlap = coreTerms.some((term) => qLower.includes(term));
+    if (!hasOverlap) {
+      return buildQueryAnchoredQuestion(query, entry);
+    }
+  }
+
+  // Enforce brevity
+  if (q.length > 110) {
+    q = `${q.slice(0, 106)}…」`;
+  }
+
+  return q;
+}
+
+function parseAdvice(raw: string, candidates: TextbookEntry[], query: string): AIAdvice {
   const cleaned = sanitizeOutput(raw);
   const fallback = candidates[0];
 
@@ -164,12 +239,11 @@ function parseAdvice(raw: string, candidates: TextbookEntry[]): AIAdvice {
   const expMatch = cleaned.match(/要点\s*[:：]\s*([\s\S]*?)(?=\n\s*質問例\s*[:：]|$)/);
   let explanation = expMatch ? expMatch[1].trim() : '';
   if (explanation) {
-    // Strip any accidental inline code blocks or excessive length
     explanation = explanation.replace(/\n+/g, ' ').trim();
     if (CODE_LEAK_RE.test(explanation)) {
       explanation = '';
-    } else if (explanation.length > 260) {
-      explanation = `${explanation.slice(0, 256)}…`;
+    } else if (explanation.length > 280) {
+      explanation = `${explanation.slice(0, 276)}…`;
     }
   }
 
@@ -178,26 +252,10 @@ function parseAdvice(raw: string, candidates: TextbookEntry[]): AIAdvice {
 
   if (!taQuestion) {
     const quoted = cleaned.match(/「[^」]{6,90}」/);
-    taQuestion = quoted ? quoted[0] : buildFallbackQuestion(matched);
+    taQuestion = quoted ? quoted[0] : buildQueryAnchoredQuestion(query, matched);
   }
 
-  // Guardrail: reject accidental code or direct answers in TA question
-  if (CODE_LEAK_RE.test(taQuestion) || taQuestion.includes('`')) {
-    taQuestion = buildFallbackQuestion(matched);
-  }
-
-  // Ensure wrapping quotes for consistent display
-  if (!taQuestion.startsWith('「')) {
-    taQuestion = `「${taQuestion}`;
-  }
-  if (!taQuestion.endsWith('」')) {
-    taQuestion = `${taQuestion}」`;
-  }
-
-  // Enforce brevity
-  if (taQuestion.length > 110) {
-    taQuestion = `${taQuestion.slice(0, 106)}…」`;
-  }
+  taQuestion = normalizeTaQuestion(taQuestion, query, matched);
 
   return {
     matchedId: matched.id,
@@ -228,7 +286,7 @@ export async function generateTAQuestion(
         `- [${c.id}] ${c.chapter} / ${c.section}`,
         subs ? `  小見出し: ${subs}` : '',
         kws ? `  キーワード: ${kws}` : '',
-        `  抜粋: ${c.summary.slice(0, 140)}`,
+        `  抜粋: ${c.summary.slice(0, 120)}`,
       ]
         .filter(Boolean)
         .join('\n');
@@ -240,18 +298,18 @@ export async function generateTAQuestion(
 教科書の候補:
 ${candidatesText}
 
-上の候補から最も関連する1件のIDを選び、基礎的な考え方のヒント（要点・2〜3文）と、さらに分からないときにTA・講師へ聞く質問例（1文）を出力してください。課題の完成コードやコードブロックは書かないでください。`;
+上の候補から最も関連する1件のIDを選び、学生の質問そのものに対する基礎的な要点（2〜3文）と、元の質問の用語を含めたTA・講師への質問例（1文）を出力してください。課題の完成コードやコードブロックは書かないでください。`;
 
   const response = await cachedEngine.chat.completions.create({
     messages: [
       { role: 'system', content: SYSTEM_PROMPT },
       { role: 'user', content: userPrompt },
     ],
-    temperature: 0.25,
-    max_tokens: 260,
+    temperature: 0.2,
+    max_tokens: 280,
     extra_body: { enable_thinking: false },
   });
 
   const content = response.choices[0]?.message?.content ?? '';
-  return parseAdvice(content, candidates);
+  return parseAdvice(content, candidates, query);
 }

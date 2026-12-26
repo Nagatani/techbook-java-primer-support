@@ -5,8 +5,10 @@ import { ResultCard } from './components/ResultCard';
 import { TextbookSearchEngine } from './lib/search';
 import { buildQuestionTemplates } from './lib/templates';
 import {
+  DEFAULT_MODEL_ID,
   detectWebGPU,
   generateTAQuestion,
+  getLoadedModelId,
   initWebLLM,
   isWebLLMReady,
 } from './lib/webllm';
@@ -37,6 +39,8 @@ export function App() {
   const [dataError, setDataError] = useState<string | null>(null);
   const [mode, setMode] = useState<AppMode>('light');
   const [webgpuState, setWebgpuState] = useState<WebGPUState>('checking');
+  const [selectedModelId, setSelectedModelId] = useState<string>(DEFAULT_MODEL_ID);
+  const [loadedModelId, setLoadedModelId] = useState<string | null>(null);
   const [modelProgress, setModelProgress] = useState<ModelProgress>({
     status: 'idle',
     percent: 0,
@@ -89,7 +93,8 @@ export function App() {
     try {
       await initWebLLM((progress) => {
         setModelProgress(progress);
-      });
+      }, selectedModelId);
+      setLoadedModelId(getLoadedModelId());
       setMode('ai');
     } catch {
       setMode('light');
@@ -190,6 +195,9 @@ export function App() {
         onModeChange={handleModeChange}
         webgpuState={webgpuState}
         modelProgress={modelProgress}
+        selectedModelId={selectedModelId}
+        loadedModelId={loadedModelId}
+        onSelectModel={setSelectedModelId}
         onEnableAI={() => void handleEnableAI()}
         indexCount={engine?.count ?? 0}
       />
@@ -293,6 +301,9 @@ export function App() {
                             <div className={styles.explanationBox}>
                               <span className={styles.explanationLabel}>ひとことヒント・要点（AI生成）</span>
                               <p className={styles.explanationText}>{turn.aiAdvice.explanation}</p>
+                              <p className={styles.explanationNote}>
+                                ※ 小型ローカルAIの生成内容のため、不正確な表現が含まれる場合があります。正確な定義は下の教科書該当箇所で確認してください。
+                              </p>
                             </div>
                           )}
 

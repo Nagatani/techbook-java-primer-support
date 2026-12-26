@@ -169,6 +169,23 @@
   background: var(--color-primary-hover);
 }
 
+.actionGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.modelSelect {
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  padding: 5px 8px;
+  font-size: 12px;
+  max-width: 260px;
+}
+
 .progressWrap {
   width: 100%;
   display: flex;
