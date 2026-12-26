@@ -476,7 +476,7 @@ export function App() {
                       )}
                     </div>
 
-                    {!isRefusal && turn.results.length > 0 && (
+                    {!isRefusal && !turn.isChoosing && turn.results.length > 0 && (
                     <div className={styles.resultsCard}>
                       <div className={styles.resultsCardHeader}>
                         <h3 className={styles.sectionHeading}>

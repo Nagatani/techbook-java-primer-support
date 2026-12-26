@@ -101,7 +101,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  scroll-margin-top: 132px;
+  scroll-margin-top: 160px;
 }
 
 .userBubbleWrap {
@@ -563,5 +563,12 @@
   .aiCard,
   .resultsCard {
     padding: 13px;
+  }
+}
+
+/* ヘッダーを固定しない幅（Header.module.css と同じ） */
+@media (max-width: 640px) {
+  .turn {
+    scroll-margin-top: 12px;
   }
 }

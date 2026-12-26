@@ -221,3 +221,10 @@
   border-radius: var(--radius-pill);
   transition: width 0.25s ease;
 }
+
+/* 狭い画面ではヘッダーが高くなり、回答を隠してしまうので固定しない */
+@media (max-width: 640px) {
+  .header {
+    position: static;
+  }
+}
