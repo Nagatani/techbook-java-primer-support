@@ -32,10 +32,15 @@ npm run build:data
 node scripts/build-textbook-data.mjs --source /path/to/techbook-java-primer
 ```
 
-## 本番ビルド
+## 本番ビルド・GitHub Pages公開
 
 ```bash
 npm run build
 ```
 
-出力先の `dist/` ディレクトリをそのまま GitHub Pages 等に配置できます（`vite.config.ts` で `base: './'` を設定済み）。
+`main` ブランチへ push すると [deploy.yml](.github/workflows/deploy.yml) により GitHub Pages へ自動デプロイされます（リポジトリ設定の Pages → Source を **GitHub Actions** にしてください）。
+
+- 公開URL（予定）: `https://nagatani.github.io/techbook-java-primer-support/`
+- 書籍サポートサイト: https://nagatani.github.io/techbook-java-primer/
+
+`vite.config.ts` で `base: './'` を設定しているため、サブパス配置でもそのまま動作します。
