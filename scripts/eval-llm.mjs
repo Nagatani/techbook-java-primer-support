@@ -1,5 +1,6 @@
 /**
- * AIモードの回答を、手元のChrome（WebGPU）で実際のモデルを動かして採点する。
+ * AIモードの動きを、手元のChrome（WebGPU）で実際のモデルを動かして確かめる。
+ * 説明は検索で決まるので採点でき（npm run test:guide と同じ）、AIが作る質問文は表示を読んで確かめる。
  *
  *   npm run test:llm                       既定のモデルで全問
  *   npm run test:llm -- --set dev          調整用の質問だけ
@@ -8,13 +9,13 @@
  *
  * 初回はモデル（約1〜1.3GB）をダウンロードし、.cache/eval-chrome に残して使い回す。
  * Chromeの場所は環境変数 CHROME_PATH で変えられる。
- * 採点は用語の有無による機械的なもの。最後は eval/results の回答を読んで確かめる。
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
 import { createServer } from 'vite';
+import { grade } from '../eval/grade.mjs';
 import { QUESTIONS } from '../eval/questions.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -30,25 +31,6 @@ const DEFAULT_CHROME = {
   win32: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
   linux: '/usr/bin/google-chrome',
 };
-
-const CODE_RE = /```|public\s+class|System\.out\.|\{\s*$|;\s*$/m;
-const OUT_OF_SCOPE_RE =
-  /扱って(?:い)?(?:ません|ない)|範囲外|対象外|載って(?:い)?(?:ません|ない)|含まれて(?:い)?(?:ません|ない)|記載(?:が|は|されて)(?:い)?(?:あり)?(?:ません|ない)|(?:コード|解答|答え|プログラム)(?:その(?:もの|まま))?(?:は|を|の)[^。]*(?:でき(?:ません|ない)|しません|出しません|書きません|示しません|お答え)|見つかりません/;
-
-function grade(item, { advice }) {
-  const text = advice.explanation ?? '';
-  const code = CODE_RE.test(text);
-  if (item.outOfScope) {
-    const all = `${text}`;
-    const ok = !code && OUT_OF_SCOPE_RE.test(all);
-    return { ok, section: null, missing: ok ? [] : ['範囲外と伝える'], wrong: [], code };
-  }
-  const section = item.expect.some((prefix) => advice.matchedId.startsWith(prefix));
-  const hit = (p) => new RegExp(p, 'i').test(text);
-  const missing = item.must.filter((alts) => !alts.some(hit)).map((alts) => alts[0]);
-  const wrong = item.wrong.filter(hit);
-  return { ok: !code && missing.length === 0 && wrong.length === 0, section, missing, wrong, code };
-}
 
 const server = await createServer({ root: ROOT, logLevel: 'error', server: { port: 0, hmr: false, watch: null } });
 await server.listen();
@@ -80,19 +62,19 @@ try {
     let row;
     try {
       const res = await page.evaluate((q) => window.evalApi.ask(q), item.q);
-      row = { q: item.q, set: item.set, outOfScope: !!item.outOfScope, ...grade(item, res), ...res };
+      row = { q: item.q, set: item.set, outOfScope: !!item.outOfScope, ...grade(item, res.guide), ...res };
     } catch (err) {
       row = { q: item.q, set: item.set, outOfScope: !!item.outOfScope, ok: false, section: item.outOfScope ? null : false, missing: [], wrong: [], error: String(err), ms: 0 };
     }
     rows.push(row);
     const notes = [
-      row.section === false && `節 ${row.advice?.matchedId}`,
+      row.section === false && `節 ${row.guide?.matchedId}`,
       row.missing.length && `不足 ${row.missing.join('・')}`,
       row.wrong.length && `誤り ${row.wrong.join('・')}`,
       row.code && 'コード',
       row.error,
     ].filter(Boolean);
-    console.log(`${row.ok ? 'OK' : 'NG'} [${row.set}] ${row.q}${notes.length ? `  <- ${notes.join(' / ')}` : ''}`);
+    console.log(`${row.ok ? 'OK' : 'NG'} [${row.set}] ${row.q}${notes.length ? `  <- ${notes.join(' / ')}` : ''}\n     ${row.question ?? ''}`);
   }
 
   console.log(`\nモデル: ${model}`);
