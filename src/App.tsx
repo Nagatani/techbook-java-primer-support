@@ -20,6 +20,7 @@ import type {
   AppMode,
   ChatTurn,
   ErrorNote,
+  Guide,
   ModelProgress,
   TextbookEntry,
   WebGPUState,
@@ -138,10 +139,34 @@ export function App() {
     setInput('');
     setIsSubmitting(true);
 
-    const useAI = mode === 'ai' && isWebLLMReady();
-    const found = engine.search(query, 3);
-    const guide = buildGuide(query, engine, noteIndex, FAQ_INDEX) ?? undefined;
+    const { guide, choices, fallback } = buildGuide(query, engine, noteIndex, FAQ_INDEX);
+    const isChoosing = guide === null && choices.length > 0;
+    const turn: ChatTurn = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      query,
+      timestamp: Date.now(),
+      mode: 'light',
+      results: engine.search(query, 3),
+      choices,
+      isChoosing,
+      fallback: fallback ?? undefined,
+      templates: [],
+    };
+    setTurns((prev) => [...prev, turn]);
+    if (!isChoosing) await showGuide(turn, guide ?? undefined);
+
+    setIsSubmitting(false);
+  };
+
+  /** 説明を表示し、AIモードなら質問文も作る */
+  const showGuide = async (turn: ChatTurn, guide: Guide | undefined) => {
+    if (!engine) return;
+    const { id, query } = turn;
+    const update = (patch: Partial<ChatTurn>) =>
+      setTurns((prev) => prev.map((t) => (t.id === id ? { ...t, ...patch } : t)));
+
     // 説明に使った節を先頭に出す（検索の上位3件になければ加える）
+    const found = engine.search(query, 3);
     const matchedEntry = guide?.matchedId ? engine.getById(guide.matchedId) : undefined;
     const results = matchedEntry
       ? [
@@ -149,35 +174,36 @@ export function App() {
           ...found.filter((r) => r.entry.id !== matchedEntry.id),
         ].slice(0, 3)
       : found;
-    const templates = buildQuestionTemplates(query, results[0]?.entry);
-    const canUseAI = useAI && guide !== undefined && guide.kind !== 'refusal';
-    const turnId = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    const canUseAI =
+      mode === 'ai' && isWebLLMReady() && guide !== undefined && guide.kind !== 'refusal';
 
-    const initialTurn: ChatTurn = {
-      id: turnId,
-      query,
-      timestamp: Date.now(),
+    update({
       mode: canUseAI ? 'ai' : 'light',
       results,
       guide,
-      templates,
+      isChoosing: false,
+      templates: buildQuestionTemplates(query, results[0]?.entry),
+      aiQuestion: undefined,
+      aiError: undefined,
       isGenerating: canUseAI,
-    };
-
-    setTurns((prev) => [...prev, initialTurn]);
+    });
 
     if (canUseAI) {
-      const update = (patch: Partial<ChatTurn>) =>
-        setTurns((prev) =>
-          prev.map((t) => (t.id === turnId ? { ...t, ...patch, isGenerating: false } : t))
-        );
       try {
-        update({ aiQuestion: await generateTAQuestion(query, guide) });
+        update({ aiQuestion: await generateTAQuestion(query, guide), isGenerating: false });
       } catch (err) {
-        update({ aiError: err instanceof Error ? err.message : '質問文の生成に失敗しました' });
+        update({
+          aiError: err instanceof Error ? err.message : '質問文の生成に失敗しました',
+          isGenerating: false,
+        });
       }
     }
+  };
 
+  const handleChoose = async (turn: ChatTurn, guide: Guide | undefined) => {
+    if (isSubmitting) return;
+    setIsSubmitting(true);
+    await showGuide(turn, guide);
     setIsSubmitting(false);
   };
 
@@ -256,6 +282,7 @@ export function App() {
         <section className={styles.timeline} aria-live="polite">
           {turns.map((turn, turnIndex) => {
             const isRefusal = turn.guide?.kind === 'refusal';
+            const otherChoices = turn.choices.filter((c) => c.title !== turn.guide?.title);
             const matchedEntry = isRefusal ? undefined : turn.results[0]?.entry;
             const primaryQuestion =
               turn.guide?.question || turn.aiQuestion || turn.templates[0]?.text || '';
@@ -271,7 +298,7 @@ export function App() {
                   <div className={styles.userBubble}>{turn.query}</div>
                 </div>
 
-                {turn.results.length === 0 ? (
+                {turn.results.length === 0 && !turn.guide && !turn.isChoosing ? (
                   <div className={styles.resultsCard}>
                     <div className={styles.assistantMeta}>
                       <span className={`${styles.modeBadge} ${styles.modeBadgeLight}`}>
@@ -317,7 +344,32 @@ export function App() {
                         </span>
                       </div>
 
-                      {turn.isGenerating ? (
+                      {turn.isChoosing ? (
+                        <div className={styles.choiceBox}>
+                          <p className={styles.choiceLead}>近い質問はこちらですか？</p>
+                          <div className={styles.choiceList}>
+                            {turn.choices.map((c) => (
+                              <button
+                                key={c.title}
+                                type="button"
+                                className={styles.choice}
+                                disabled={isSubmitting}
+                                onClick={() => void handleChoose(turn, c)}
+                              >
+                                {c.title}
+                              </button>
+                            ))}
+                            <button
+                              type="button"
+                              className={`${styles.choice} ${styles.choiceNone}`}
+                              disabled={isSubmitting}
+                              onClick={() => void handleChoose(turn, turn.fallback)}
+                            >
+                              どれも違う（教科書から探した説明を見る）
+                            </button>
+                          </div>
+                        </div>
+                      ) : turn.isGenerating ? (
                         <div className={styles.generating} role="status" aria-live="polite">
                           <div className={styles.generatingHeader}>
                             <span className={styles.thinkingDots} aria-hidden="true">
@@ -381,13 +433,30 @@ export function App() {
                         </>
                       )}
 
+                      {!turn.isChoosing && !turn.isGenerating && otherChoices.length > 0 && (
+                        <div className={styles.choiceMore}>
+                          <span>知りたいことと違うときは：</span>
+                          {otherChoices.map((c) => (
+                            <button
+                              key={c.title}
+                              type="button"
+                              className={styles.chip}
+                              disabled={isSubmitting}
+                              onClick={() => void handleChoose(turn, c)}
+                            >
+                              {c.title}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+
                       {turn.aiError && (
                         <p className={styles.aiFallbackNote}>
                           AI生成をスキップしました（{turn.aiError}）。下の検索結果とテンプレートをご利用ください。
                         </p>
                       )}
 
-                      {!isRefusal && (turn.mode === 'light' || turn.aiError) && (
+                      {!isRefusal && !turn.isChoosing && (turn.mode === 'light' || turn.aiError) && (
                         <div className={styles.templateSection}>
                           <h3 className={styles.sectionHeading}>
                             TA・講師への質問テンプレート（そのままコピーして編集できます）
@@ -407,7 +476,7 @@ export function App() {
                       )}
                     </div>
 
-                    {!isRefusal && (
+                    {!isRefusal && turn.results.length > 0 && (
                     <div className={styles.resultsCard}>
                       <div className={styles.resultsCardHeader}>
                         <h3 className={styles.sectionHeading}>

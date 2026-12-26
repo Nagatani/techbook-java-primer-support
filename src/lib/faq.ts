@@ -23,6 +23,8 @@ export function parseFaq(markdown: string): FaqItem[] {
 
 // 点数（最大2）がこれより低いものは、別の話題のことが多いので使わない
 const MIN_SCORE = 1.3;
+// 候補として並べる下限。学生が選ぶので、低めにする
+const MIN_SUGGEST_SCORE = 0.5;
 
 const IDENTIFIER_RE = /^[a-z][a-z0-9_]{2,}$/;
 // 「教えて」「どういう意味」のような、話題を表さない語
@@ -71,6 +73,14 @@ export class FaqIndex {
         return { item, coverage, score: coverage + closest };
       })
       .sort((a, b) => b.score - a.score);
+  }
+
+  /** 自信はないが、近そうなもの（最大 limit 件） */
+  suggest(query: string, limit: number): FaqItem[] {
+    return this.rank(query)
+      .filter((r) => r.score >= MIN_SUGGEST_SCORE)
+      .slice(0, limit)
+      .map((r) => r.item);
   }
 
   find(query: string): FaqItem | null {

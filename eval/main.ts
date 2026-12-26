@@ -20,11 +20,13 @@ const api = {
   },
   async ask(query: string) {
     if (!engine) throw new Error('init を先に呼ぶ');
-    const guide = buildGuide(query, engine, noteIndex, new FaqIndex(parseFaq(faqMarkdown)));
-    if (!guide || guide.kind === 'refusal') return { guide, question: guide?.question ?? '', ms: 0 };
+    const result = buildGuide(query, engine, noteIndex, new FaqIndex(parseFaq(faqMarkdown)));
+    // 候補から選んでもらうときは、先頭を選んだものとして質問文を作る
+    const picked = result.guide ?? result.choices[0] ?? null;
+    if (!picked || picked.kind === 'refusal') return { ...result, question: picked?.question ?? '', ms: 0 };
     const started = performance.now();
-    const question = await generateTAQuestion(query, guide);
-    return { guide, question, ms: Math.round(performance.now() - started) };
+    const question = await generateTAQuestion(query, picked);
+    return { ...result, question, ms: Math.round(performance.now() - started) };
   },
 };
 

@@ -91,7 +91,7 @@ export const QUESTIONS = [
   { set: 'holdout2', q: 'ポリモーフィズムのありがたみがわからない', expect: ['ch05-05'], must: [['種類', '型'], ['呼び出し', 'まとめ', '変更']], wrong: [] },
   { set: 'holdout2', q: '何でも継承すればいいの？', expect: ['ch05-', 'ch25-06'], must: [['一種', 'is-a'], ['フィールド', '合成', 'コンポジション']], wrong: [] },
   { set: 'holdout2', q: 'お金の計算で誤差が出る', expect: ['ch06-07'], must: [['BigDecimal', '整数'], ['誤差', '2進数']], wrong: [] },
-  { set: 'holdout2', q: 'enumを使うメリットは？', expect: ['ch08-02', 'ch08-04'], must: [['決まった', '限'], ['コンパイル', '無効', '型']], wrong: [] },
+  { set: 'holdout2', q: 'enumを使うメリットは？', expect: ['ch08-02', 'ch08-04'], must: [['決まった', '決まって', '限'], ['コンパイル', '無効', '型']], wrong: [] },
   { set: 'holdout2', q: '普通のクラスとレコードはどっちを使う？', expect: ['ch08-03', 'ch08-04'], must: [['Record', 'record', 'レコード'], ['変わらない', '不変', '変更']], wrong: [] },
   { set: 'holdout2', q: '点数の高い順に並べたい', expect: ['ch11-', 'ch09-'], must: [['Comparator', 'sort'], ['reversed', '逆', '降順']], wrong: [] },
   { set: 'holdout2', q: '矢印みたいな記号->の意味', expect: ['ch11-02', 'ch11-'], must: [['ラムダ', '引数'], ['処理']], wrong: [] },

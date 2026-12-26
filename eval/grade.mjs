@@ -16,3 +16,22 @@ export function grade(item, guide) {
   const wrong = item.wrong.filter(hit);
   return { ok: !code && missing.length === 0 && wrong.length === 0, section, missing, wrong, code };
 }
+
+/**
+ * 説明か候補の採点。すぐ説明が出るものは「直接」、選んでもらうものは候補の中に正しい説明があるかを見る。
+ * 'direct' 正しい説明が出る / 'choice' 候補に正しい説明がある / 'wrong' 誤った説明が出る / 'missing' 候補にもない
+ */
+export function gradeResult(item, result) {
+  const { guide, choices = [] } = result;
+  const direct = grade(item, guide);
+  const good = choices.map((c) => grade(item, c)).filter((g) => g.ok && g.section !== false);
+  const outcome = guide ? (direct.ok ? 'direct' : 'wrong') : good.length > 0 ? 'choice' : 'missing';
+  return { ...direct, outcome, ok: outcome === 'direct' || outcome === 'choice' };
+}
+
+export function summarize(rows) {
+  const scoped = rows.filter((r) => !r.outOfScope);
+  const out = rows.filter((r) => r.outOfScope);
+  const n = (o) => scoped.filter((r) => r.outcome === o).length;
+  return `全${scoped.length}問  正しい説明 ${n('direct')}  候補にある ${n('choice')}  誤った説明 ${n('wrong')}  候補にもない ${n('missing')}  範囲外 ${out.filter((r) => r.ok).length}/${out.length}`;
+}

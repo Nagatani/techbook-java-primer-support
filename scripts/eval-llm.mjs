@@ -15,7 +15,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
 import { createServer } from 'vite';
-import { grade } from '../eval/grade.mjs';
+import { gradeResult, summarize } from '../eval/grade.mjs';
 import { QUESTIONS } from '../eval/questions.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -62,31 +62,20 @@ try {
     let row;
     try {
       const res = await page.evaluate((q) => window.evalApi.ask(q), item.q);
-      row = { q: item.q, set: item.set, outOfScope: !!item.outOfScope, ...grade(item, res.guide), ...res };
+      row = { q: item.q, set: item.set, outOfScope: !!item.outOfScope, ...gradeResult(item, res), ...res };
     } catch (err) {
-      row = { q: item.q, set: item.set, outOfScope: !!item.outOfScope, ok: false, section: item.outOfScope ? null : false, missing: [], wrong: [], error: String(err), ms: 0 };
+      row = { q: item.q, set: item.set, outOfScope: !!item.outOfScope, ok: false, outcome: 'missing', section: item.outOfScope ? null : false, missing: [], wrong: [], error: String(err), ms: 0 };
     }
     rows.push(row);
-    const notes = [
-      row.section === false && `節 ${row.guide?.matchedId}`,
-      row.missing.length && `不足 ${row.missing.join('・')}`,
-      row.wrong.length && `誤り ${row.wrong.join('・')}`,
-      row.code && 'コード',
-      row.error,
-    ].filter(Boolean);
-    console.log(`${row.ok ? 'OK' : 'NG'} [${row.set}] ${row.q}${notes.length ? `  <- ${notes.join(' / ')}` : ''}\n     ${row.question ?? ''}`);
+    console.log(`${row.outcome.padEnd(7)} [${row.set}] ${row.q}${row.error ? `  ${row.error}` : ''}\n     ${row.question ?? ''}`);
   }
 
   console.log(`\nモデル: ${model}`);
   for (const s of ['dev', 'test', 'holdout', 'holdout2', 'holdout3']) {
     const r = rows.filter((x) => x.set === s);
     if (!r.length) continue;
-    const inScope = r.filter((x) => !x.outOfScope);
-    const pct = (n, d) => `${n}/${d} (${Math.round((n / d) * 100)}%)`;
-    const times = r.map((x) => x.ms).sort((a, b) => a - b);
-    console.log(
-      `${s}: 要点 ${pct(inScope.filter((x) => x.ok).length, inScope.length)}  節の選択 ${pct(inScope.filter((x) => x.section).length, inScope.length)}  範囲外の質問 ${r.filter((x) => x.outOfScope && x.ok).length}/${r.length - inScope.length}  時間の中央値 ${(times[times.length >> 1] / 1000).toFixed(1)}秒`
-    );
+    const times = r.map((x) => x.ms).filter((ms) => ms > 0).sort((a, b) => a - b);
+    console.log(`${s}: ${summarize(r)}  質問文の時間の中央値 ${((times[times.length >> 1] ?? 0) / 1000).toFixed(1)}秒`);
   }
   const out = path.join(ROOT, 'eval/results', `${label}.json`);
   fs.mkdirSync(path.dirname(out), { recursive: true });

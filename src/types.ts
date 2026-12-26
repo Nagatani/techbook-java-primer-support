@@ -65,13 +65,28 @@ export interface Guide {
   question?: string;
 }
 
+export interface GuideResult {
+  /** 自信を持って出せる説明。なければ choices から選んでもらう */
+  guide: Guide | null;
+  choices: Guide[];
+  /** 候補がどれも違うときの、検索による説明 */
+  fallback: Guide | null;
+}
+
 export interface ChatTurn {
   id: string;
   query: string;
   timestamp: number;
   mode: AppMode;
   results: SearchResult[];
+  /** 表示する説明。候補から選ぶのを待っている間は空 */
   guide?: Guide;
+  /** 近い質問の候補。guide があるときは「ほかの近い質問」 */
+  choices: Guide[];
+  /** 学生が候補を選ぶのを待っている */
+  isChoosing?: boolean;
+  /** 「どれも違う」を選んだときに使う、検索による説明 */
+  fallback?: Guide;
   aiQuestion?: string;
   aiError?: string;
   isGenerating?: boolean;

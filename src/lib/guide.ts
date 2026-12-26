@@ -1,4 +1,4 @@
-import type { ErrorNote, Guide, TextbookEntry } from '../types';
+import type { ErrorNote, FaqItem, Guide, GuideResult, TextbookEntry } from '../types';
 import type { FaqIndex } from './faq.ts';
 import { selectMaterials, type AdviceMaterials, type ErrorNoteIndex } from './notes.ts';
 import { extractCoreTerms, tokenizeJapanese, type TextbookSearchEngine } from './search.ts';
@@ -118,24 +118,13 @@ function detectRefusal(query: string): keyof typeof REFUSAL_TEXT | null {
 const COMMON_ERRORS_URL =
   'https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/common-errors/chapters';
 
-/** 質問への案内を作る。検索だけで決まるので、軽量モードでもAIモードでも同じ内容になる */
-export function buildGuide(
-  query: string,
-  engine: TextbookSearchEngine,
-  noteIndex: ErrorNoteIndex | null,
-  faqIndex: FaqIndex | null
-): Guide | null {
-  const refusal = detectRefusal(query);
-  if (refusal) {
-    return { kind: 'refusal', explanation: REFUSAL_TEXT[refusal], question: REFUSAL_QUESTION[refusal] };
-  }
+const MAX_CHOICES = 3;
 
-  // 用意した説明があれば、検索で選ぶ資料より優先する
-  const faq = faqIndex?.find(query);
-  if (faq) return { kind: 'faq', title: faq.title, explanation: faq.answer, matchedId: faq.sectionId };
+function faqGuide(item: FaqItem): Guide {
+  return { kind: 'faq', title: item.title, explanation: item.answer, matchedId: item.sectionId };
+}
 
-  const block = selectBlock(query, selectMaterials(query, engine, noteIndex));
-  if (!block) return null;
+function blockGuide(block: MaterialBlock): Guide {
   return {
     kind: block.kind,
     title: block.title,
@@ -145,4 +134,37 @@ export function buildGuide(
       ? { sourceUrl: `${COMMON_ERRORS_URL}/chapter${block.sectionId.slice(2, 4)}.md` }
       : {}),
   };
+}
+
+/** 質問への案内を作る。検索だけで決まるので、軽量モードでもAIモードでも同じ内容になる */
+export function buildGuide(
+  query: string,
+  engine: TextbookSearchEngine,
+  noteIndex: ErrorNoteIndex | null,
+  faqIndex: FaqIndex | null
+): GuideResult {
+  const refusal = detectRefusal(query);
+  if (refusal) {
+    const guide: Guide = { kind: 'refusal', explanation: REFUSAL_TEXT[refusal], question: REFUSAL_QUESTION[refusal] };
+    return { guide, choices: [], fallback: null };
+  }
+
+  const materials = selectMaterials(query, engine, noteIndex);
+  const block = selectBlock(query, materials);
+  const fallback = block ? blockGuide(block) : null;
+  const near = faqIndex?.suggest(query, MAX_CHOICES + 1) ?? [];
+
+  // 用意した説明にはっきり当たれば、それを出す
+  const faq = faqIndex?.find(query);
+  if (faq) {
+    const others = near.filter((n) => n !== faq).slice(0, MAX_CHOICES - 1);
+    return { guide: faqGuide(faq), choices: others.map(faqGuide), fallback };
+  }
+
+  // 当たりに自信がないときは、近い質問とエラーの対処メモを並べて選んでもらう
+  const choices = near.slice(0, MAX_CHOICES).map(faqGuide);
+  const note = materials.notes[0];
+  if (note && !choices.some((c) => c.title === note.title)) choices.push(blockGuide(noteBlock(note, query)));
+  if (choices.length === 0) return { guide: fallback, choices, fallback };
+  return { guide: null, choices, fallback };
 }
