@@ -218,7 +218,7 @@ export function tokenizeJapanese(text: string): string[] {
 }
 
 /**
- * Returns core technical/content terms extracted from the query (for LLM guardrails).
+ * Returns core technical/content terms extracted from the query.
  */
 export function extractCoreTerms(rawQuery: string): string[] {
   const normalized = normalizeText(rawQuery);

@@ -100,7 +100,7 @@ const REFUSAL_QUESTION = {
   課題: '「課題の『〇〇』まで書けたのですが、次に何を考えればよいかが分かりません」',
 } as const;
 
-// 教科書で答えられない質問のうち、はっきりわかるものだけを規則で見分ける（小さいAIモデルには見分けられない）
+// 教科書で答えられない質問のうち、はっきりわかるものだけを規則で見分ける
 const OTHER_TECH_RE =
   /python|ruby|javascript|typescript|react|vue\.?js|angular|php|swift|kotlin|rust|golang|go言語|c#|c\+\+|unity|html|css|excel|パイソン|ルビー/i;
 const JAVA_RE = /java(?!script)|ジャバ/i;
@@ -136,7 +136,7 @@ function blockGuide(block: MaterialBlock): Guide {
   };
 }
 
-/** 質問への案内を作る。検索だけで決まるので、軽量モードでもAIモードでも同じ内容になる */
+/** 質問への案内を作る。検索だけで決まる */
 export function buildGuide(
   query: string,
   engine: TextbookSearchEngine,

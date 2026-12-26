@@ -9,13 +9,12 @@ export interface FaqChapter {
 
 interface FaqListProps {
   chapters: FaqChapter[];
-  disabled: boolean;
   onSelect: (item: FaqItem) => void;
   ref?: Ref<HTMLDetailsElement>;
 }
 
 /** よくある質問の章ごとの一覧。質問をうまく言葉にできないときに、近いものを探せるようにする */
-export function FaqList({ chapters, disabled, onSelect, ref }: FaqListProps) {
+export function FaqList({ chapters, onSelect, ref }: FaqListProps) {
   const total = chapters.reduce((n, c) => n + c.items.length, 0);
   return (
     <details className={styles.list} ref={ref}>
@@ -33,7 +32,6 @@ export function FaqList({ chapters, disabled, onSelect, ref }: FaqListProps) {
                   <button
                     type="button"
                     className={styles.item}
-                    disabled={disabled}
                     onClick={() => onSelect(item)}
                   >
                     {item.title}

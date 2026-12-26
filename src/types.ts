@@ -10,7 +10,7 @@ export interface TextbookEntry {
   isMetaSection?: boolean;
 }
 
-/** 付録P（よくあるエラーと対処法）の1項目。AIモードで原因と対処の根拠にする */
+/** 付録P（よくあるエラーと対処法）の1項目。原因と対処の説明に使う */
 export interface ErrorNote {
   id: string;
   sectionId: string;
@@ -33,19 +33,6 @@ export interface FaqItem {
 export interface SearchResult {
   entry: TextbookEntry;
   score: number;
-}
-
-export type AppMode = 'light' | 'ai';
-
-export type WebGPUState = 'checking' | 'supported' | 'unsupported';
-
-export type ModelStatus = 'idle' | 'loading' | 'ready' | 'error';
-
-export interface ModelProgress {
-  status: ModelStatus;
-  percent: number;
-  text: string;
-  error?: string;
 }
 
 export interface QuestionTemplate {
@@ -77,7 +64,6 @@ export interface ChatTurn {
   id: string;
   query: string;
   timestamp: number;
-  mode: AppMode;
   results: SearchResult[];
   /** 表示する説明。候補から選ぶのを待っている間は空 */
   guide?: Guide;
@@ -89,8 +75,5 @@ export interface ChatTurn {
   isChoosing?: boolean;
   /** 「どれも違う」を選んだときに使う、検索による説明 */
   fallback?: Guide;
-  aiQuestion?: string;
-  aiError?: string;
-  isGenerating?: boolean;
   templates: QuestionTemplate[];
 }

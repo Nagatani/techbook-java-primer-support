@@ -8,8 +8,7 @@
 - **完全静的（バックエンド不要）**: GitHub Pages 等でそのままホスティング可能（Vite + React + TypeScript）
 - **Tailwind CSS 不使用**: 標準の CSS Variables と CSS Modules で構成
 - **完成コードを出さない学習サポート**: 課題の解答や完成コードは生成せず、教科書の該当箇所（上位3件）とTA・講師への質問文を案内。手がかりになる説明は、付録P「Javaのよくあるエラーと対処法」と各節の冒頭から、原文のまま表示
-- **軽量モードをデフォルト化**: 初回アクセス時に約1GBのモデルダウンロードは発生せず、即座に全文検索＋質問テンプレートが利用可能
-- **WebLLM（WebGPU）によるローカルAIモード**: `Qwen3.5-2B-q4f16_1-MLC`（推奨）または `Qwen3.5-0.8B-q4f16_1-MLC`（低スペックPC向け）を選択して読み込み、TAへの質問文をブラウザ内で生成。説明は小さいモデルに書かせると誤りが混ざるため、検索で選んだ原文を使う（WebGPU非対応ブラウザでは自動的に軽量モードで動作）
+- **検索だけで動く**: AIモデルは使わない。説明は、用意した文章か教科書の資料の原文をそのまま表示する。入力した内容は外部に送らない
 
 ## セットアップ・開発
 
@@ -46,11 +45,9 @@ node scripts/build-textbook-data.mjs --source /path/to/techbook-java-primer
 ```bash
 npm run test:search                      # 節の検索（数秒）
 npm run test:guide                       # 手がかりの説明（数秒）
-npm run test:llm -- --set dev            # AIが作る質問文（手元のChromeとWebGPUで実際のモデルを動かす）
 ```
 
-質問は `eval/questions.mjs` にあります。`dev`・`test`・`holdout`〜`holdout3` は調整に使ってよい質問、`holdout4` は調整に使わず、最後に確かめる質問です。
-`test:llm` は初回にモデル（約1〜1.3GB）をダウンロードし、`.cache/` に残します。
+質問は `eval/questions.mjs` にあります。どの組も調整に使ったので、次に精度を測るときは、変更の前に新しい質問の組を足してください。
 
 ## 本番ビルド・GitHub Pages公開
 
