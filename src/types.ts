@@ -36,6 +36,7 @@ export interface QuestionTemplate {
 export interface AIAdvice {
   matchedId: string;
   chapterSection: string;
+  explanation?: string;
   taQuestion: string;
   rawText?: string;
 }

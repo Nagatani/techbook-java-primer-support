@@ -203,7 +203,7 @@ export function App() {
           </p>
           <div className={styles.policyBox}>
             <strong>このツールの役割：</strong>
-            課題の完成コードや直接的な答えは表示しません。「教科書の該当箇所」と「TA・講師への質問文」だけをサポートします。
+            課題の完成コードや直接の解答は表示しません。軽量モードでは「教科書の該当箇所」と「TA・講師への質問テンプレート」を、AIモードではそれに加えて「基礎的な考え方のヒント・要点」をサポートします。
           </div>
 
           <div className={styles.sampleSection}>
@@ -285,27 +285,36 @@ export function App() {
                       {turn.isGenerating ? (
                         <div className={styles.generating}>
                           <span className={styles.spinner} aria-hidden="true" />
-                          <span>教科書の該当箇所をもとに、TA・講師への質問文を作成しています…</span>
+                          <span>基礎的なヒントと、TA・講師への質問文を作成しています…</span>
                         </div>
                       ) : (
-                        <div className={styles.guidanceBox}>
-                          {matchedEntry && (
-                            <p className={styles.guidanceText}>
-                              その質問は教科書の{' '}
-                              <strong>{formatLocationDisplay(matchedEntry)}</strong>{' '}
-                              に記載があります。
-                              <br />
-                              読んで分からないことは、次のようにTAもしくは講師に聞いてみましょう。
-                            </p>
-                          )}
-
-                          {primaryQuestion && (
-                            <div className={styles.questionRow}>
-                              <span className={styles.questionText}>{primaryQuestion}</span>
-                              <CopyButton text={primaryQuestion} label="質問文をコピー" />
+                        <>
+                          {turn.aiAdvice?.explanation && (
+                            <div className={styles.explanationBox}>
+                              <span className={styles.explanationLabel}>ひとことヒント・要点（AI生成）</span>
+                              <p className={styles.explanationText}>{turn.aiAdvice.explanation}</p>
                             </div>
                           )}
-                        </div>
+
+                          <div className={styles.guidanceBox}>
+                            {matchedEntry && (
+                              <p className={styles.guidanceText}>
+                                詳しくは教科書の{' '}
+                                <strong>{formatLocationDisplay(matchedEntry)}</strong>{' '}
+                                に記載があります。
+                                <br />
+                                読んで分からないところは、次のようにTAもしくは講師に聞いてみましょう。
+                              </p>
+                            )}
+
+                            {primaryQuestion && (
+                              <div className={styles.questionRow}>
+                                <span className={styles.questionText}>{primaryQuestion}</span>
+                                <CopyButton text={primaryQuestion} label="質問文をコピー" />
+                              </div>
+                            )}
+                          </div>
+                        </>
                       )}
 
                       {turn.aiError && (

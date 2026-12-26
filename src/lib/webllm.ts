@@ -98,43 +98,43 @@ export function isWebLLMReady(): boolean {
   return cachedEngine !== null;
 }
 
-const SYSTEM_PROMPT = `あなたは大学の「Javaプログラミング入門」講義の学習案内アシスタントです。
-【厳守ルール】
-1. 課題の答え・解決手順・完成コード・サンプルコードを一切書かないでください。バッククォートやコード片も禁止です。
-2. 必ず提供された「教科書の候補（最大5件）」の中から、学生の疑問に最も合う1件のIDだけを選びます。
-3. 出力は次の2行のみにしてください。余計な挨拶や解説は書かないでください。
-1行目: ID: <候補のID>
-2行目: 質問例: 「『<学生がTA・講師に聞くべき具体的な疑問を1フレーズ>』が分かりません」
+const SYSTEM_PROMPT = `あなたは大学の「Javaプログラミング入門」講義の学習サポートアシスタントです。
+【役割とルール】
+1. 基礎的な概念・用語の違い・考えるヒントには、簡潔で分かりやすい日本語（2〜3文）で答えてください。
+2. 課題の完成コード・そのまま貼り付けられる解答プログラム・複数行のコードブロックは書かないでください（単語レベルの短い用語・型名・メソッド名は文中で使って構いません）。
+3. 必ず提供された「教科書の候補（最大5件）」から最も関連する1件のIDを選び、次の3行フォーマットだけを出力してください。
 
-【出力例1：制御構造・症状】
+ID: <候補のID>
+要点: <質問への基礎的な回答・考え方のヒントを2〜3文で簡潔に>
+質問例: 「『<さらに分からないときにTA・講師へ聞く具体的な疑問>』が分かりません」
+
+【出力例1：用語の使い分け】
+学生の質問: Integerとintの使い分けについて教えてください
+出力:
+ID: ch09-03
+要点: intは数値そのものを扱う基本データ型で、通常の計算やループのカウンターに向いています。Integerはintをオブジェクトとして扱うラッパークラスで、ListやMapなどのコレクションやnullを表したいときに使います。
+質問例: 「『オートボクシングが起きる場面とnullを扱うときの注意点』が分かりません」
+
+【出力例2：制御構造・症状】
 学生の質問: ループが止まらなくなった
 出力:
 ID: ch02-05
-質問例: 「『while文やfor文でループが終了する条件の書き方』が分かりません」
+要点: 無限ループは、繰り返しを続ける条件がいつまでもfalseにならないときに起きます。条件で使う変数がループの中で正しく更新されているか、比較演算子の向きが逆になっていないかを確認してみてください。
+質問例: 「『while文やfor文の終了条件が満たされない原因』が分かりません」
 
-【出力例2：比較・期待と違う結果】
+【出力例3：比較・期待と違う結果】
 学生の質問: 文字列を==で比べたらfalseになった
 出力:
 ID: ch02-08
-質問例: 「『Javaで文字列同士をequalsで比較する理由と書き方』が分かりません」
+要点: Javaでは、==は「同じオブジェクトを指しているか（参照）」を比べ、文字の中身が同じかはequalsメソッドで比べます。同じ文字に見えても別のオブジェクトとして作られていると、==はfalseになることがあります。
+質問例: 「『==とequalsの使い分けと、equalsで比較する書き方』が分かりません」
 
-【出力例3：エラー・例外】
+【出力例4：エラー・例外】
 学生の質問: NullPointerExceptionが出た
 出力:
 ID: ch04-07
-質問例: 「『NullPointerExceptionが出る原因と確認すべき箇所』が分かりません」
-
-【出力例4：概念の違い】
-学生の質問: 抽象クラスとインターフェイスの違いが分からない
-出力:
-ID: ch07-04
-質問例: 「『抽象クラスとインターフェイスを使い分ける基準』が分かりません」
-
-【出力例5：実装の糸口】
-学生の質問: ファイルを1行ずつ読み込みたい
-出力:
-ID: ch14-02
-質問例: 「『テキストファイルを1行ずつ読み込むときの基本的な流れ』が分かりません」`;
+要点: NullPointerExceptionは、null（何も参照していない状態）の変数に対してメソッドを呼んだり、フィールドへアクセスしたときに起きます。エラーメッセージに出ている行番号の変数に、値が正しく代入されているか確認してみましょう。
+質問例: 「『NullPointerExceptionが出ている行で、どの変数がnullになっているかの調べ方』が分かりません」`;
 
 const CODE_LEAK_RE =
   /(?:```|public\s+class|private\s+\w+|System\.out\.|new\s+[A-Z]\w*\s*\(|(?:for|while|if)\s*\([^)]*\)\s*\{|try\s*\{|\breturn\s+[^;]+;)/i;
@@ -161,16 +161,27 @@ function parseAdvice(raw: string, candidates: TextbookEntry[]): AIAdvice {
     (idMatch && candidates.find((c) => c.id.toLowerCase() === idMatch[1].toLowerCase())) ||
     fallback;
 
+  const expMatch = cleaned.match(/要点\s*[:：]\s*([\s\S]*?)(?=\n\s*質問例\s*[:：]|$)/);
+  let explanation = expMatch ? expMatch[1].trim() : '';
+  if (explanation) {
+    // Strip any accidental inline code blocks or excessive length
+    explanation = explanation.replace(/\n+/g, ' ').trim();
+    if (CODE_LEAK_RE.test(explanation)) {
+      explanation = '';
+    } else if (explanation.length > 260) {
+      explanation = `${explanation.slice(0, 256)}…`;
+    }
+  }
+
   const qMatch = cleaned.match(/質問例\s*[:：]\s*(.+)/);
   let taQuestion = qMatch ? qMatch[1].trim() : '';
 
   if (!taQuestion) {
-    // Try extracting quoted sentence from raw text
     const quoted = cleaned.match(/「[^」]{6,90}」/);
     taQuestion = quoted ? quoted[0] : buildFallbackQuestion(matched);
   }
 
-  // Guardrail: reject accidental code or direct answers
+  // Guardrail: reject accidental code or direct answers in TA question
   if (CODE_LEAK_RE.test(taQuestion) || taQuestion.includes('`')) {
     taQuestion = buildFallbackQuestion(matched);
   }
@@ -183,14 +194,15 @@ function parseAdvice(raw: string, candidates: TextbookEntry[]): AIAdvice {
     taQuestion = `${taQuestion}」`;
   }
 
-  // Enforce brevity (no long answer dumps)
-  if (taQuestion.length > 100) {
-    taQuestion = `${taQuestion.slice(0, 96)}…」`;
+  // Enforce brevity
+  if (taQuestion.length > 110) {
+    taQuestion = `${taQuestion.slice(0, 106)}…」`;
   }
 
   return {
     matchedId: matched.id,
     chapterSection: `${matched.chapter} ${matched.section}`,
+    explanation: explanation || undefined,
     taQuestion,
     rawText: cleaned,
   };
@@ -228,15 +240,15 @@ export async function generateTAQuestion(
 教科書の候補:
 ${candidatesText}
 
-最も関連する1件のIDと、TA・講師への短い質問例（1文）だけを出力してください。コードや答えは絶対に書かないでください。`;
+上の候補から最も関連する1件のIDを選び、基礎的な考え方のヒント（要点・2〜3文）と、さらに分からないときにTA・講師へ聞く質問例（1文）を出力してください。課題の完成コードやコードブロックは書かないでください。`;
 
   const response = await cachedEngine.chat.completions.create({
     messages: [
       { role: 'system', content: SYSTEM_PROMPT },
       { role: 'user', content: userPrompt },
     ],
-    temperature: 0.15,
-    max_tokens: 120,
+    temperature: 0.25,
+    max_tokens: 260,
     extra_body: { enable_thinking: false },
   });
 
