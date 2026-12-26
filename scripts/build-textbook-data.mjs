@@ -466,7 +466,7 @@ function main() {
 
       const id = `ch${String(chNum).padStart(2, '0')}-${String(sectionIndex).padStart(2, '0')}`;
       const sectionLabel = `${chNum}.${sectionIndex} ${sec.heading}`;
-      const location = `第${chNum}章 ${chNum}.${sectionIndex}節（${file}）`;
+      const location = `第${chNum}章 ${chNum}.${sectionIndex}節`;
 
       items.push({
         id,
@@ -477,7 +477,6 @@ function main() {
         keywords,
         summary,
         subheadings: subheadings.slice(0, 8),
-        sourceFile: file,
       });
     }
   }
@@ -512,7 +511,7 @@ function main() {
 
       const id = `app-${letter.toLowerCase()}-${String(sectionIndex).padStart(2, '0')}`;
       const sectionLabel = `${letter}.${sectionIndex} ${sec.heading}`;
-      const location = `${label}「${h1.title}」 ${sec.heading}（${app.file}）`;
+      const location = `${label}「${h1.title}」 ${sec.heading}`;
 
       items.push({
         id,
@@ -523,7 +522,6 @@ function main() {
         keywords,
         summary,
         subheadings: subheadings.slice(0, 8),
-        sourceFile: app.file,
       });
     }
   }

@@ -4,7 +4,7 @@
     "type": "chapter",
     "chapter": "第1章 Java入門と開発環境構築",
     "section": "1.1 C言語、Java、そして現代的ソフトウェア開発のしくみ",
-    "location": "第1章 1.1節（chapter01-introduction.md）",
+    "location": "第1章 1.1節",
     "keywords": [
       "C言語、Java、そして現代的ソフトウェア開発のしくみ",
       "price",
@@ -13,15 +13,14 @@
       "Java入門と開発環境構築"
     ],
     "summary": "C言語の学習を終えた皆さんは、プログラミングの基礎固めができています。 main関数から始まり、文が順次実行され、データは変数に格納し、処理は関数としてまとめます。 この「手続き型プログラミング」の考え方は、コンピューターの動作原理に近く、処理の流れを理解しやすいという利点があります。",
-    "subheadings": [],
-    "sourceFile": "chapter01-introduction.md"
+    "subheadings": []
   },
   {
     "id": "ch01-02",
     "type": "chapter",
     "chapter": "第1章 Java入門と開発環境構築",
     "section": "1.2 Javaとオブジェクト指向：データと処理を一体化する",
-    "location": "第1章 1.2節（chapter01-introduction.md）",
+    "location": "第1章 1.2節",
     "keywords": [
       "Javaとオブジェクト指向：データと処理を一体化する",
       "簡単な例：商品を表現する",
@@ -32,15 +31,14 @@
     "summary": "オブジェクト指向の基本的な考え方は、関連するデータとそれを操作する処理を「オブジェクト」という1つの単位にまとめることです。 これにより、プログラムの構造がより直感的で管理しやすくなります。 C言語では商品情報と処理を別々に管理していましたが、Javaではこれらを1つの「クラス」にまとめます。",
     "subheadings": [
       "簡単な例：商品を表現する"
-    ],
-    "sourceFile": "chapter01-introduction.md"
+    ]
   },
   {
     "id": "ch01-03",
     "type": "chapter",
     "chapter": "第1章 Java入門と開発環境構築",
     "section": "1.3 Javaの特徴",
-    "location": "第1章 1.3節（chapter01-introduction.md）",
+    "location": "第1章 1.3節",
     "keywords": [
       "Javaの特徴",
       "なぜJavaを学ぶのか",
@@ -54,15 +52,14 @@
     "summary": "Javaは1995年にSun Microsystems社が発表した言語で、現在では世界中でもっとも広く使われているプログラミング言語の1つです。 その背景には、C言語ではプログラマーが自分で気を配っていたことの多くを、言語と実行環境が引き受けるという設計があります。",
     "subheadings": [
       "なぜJavaを学ぶのか"
-    ],
-    "sourceFile": "chapter01-introduction.md"
+    ]
   },
   {
     "id": "ch01-04",
     "type": "chapter",
     "chapter": "第1章 Java入門と開発環境構築",
     "section": "1.4 開発環境の準備",
-    "location": "第1章 1.4節（chapter01-introduction.md）",
+    "location": "第1章 1.4節",
     "keywords": [
       "開発環境の準備",
       "IO",
@@ -71,15 +68,14 @@
       "JDK"
     ],
     "summary": "Javaプログラミングを始めるには、まず開発環境を整えましょう。 C言語では主にコンパイラーとテキストエディターがあれば開発を始められましたが、現代のJava開発では、より統合された開発環境を使用することが一般的です。",
-    "subheadings": [],
-    "sourceFile": "chapter01-introduction.md"
+    "subheadings": []
   },
   {
     "id": "ch01-05",
     "type": "chapter",
     "chapter": "第1章 Java入門と開発環境構築",
     "section": "1.5 最初のJavaプログラム",
-    "location": "第1章 1.5節（chapter01-introduction.md）",
+    "location": "第1章 1.5節",
     "keywords": [
       "最初のJavaプログラム",
       "Hello Worldプログラム",
@@ -97,15 +93,14 @@
     "subheadings": [
       "Hello Worldプログラム",
       "コンパイルと実行"
-    ],
-    "sourceFile": "chapter01-introduction.md"
+    ]
   },
   {
     "id": "ch01-06",
     "type": "chapter",
     "chapter": "第1章 Java入門と開発環境構築",
     "section": "1.6 Javaプログラムの基本構文",
-    "location": "第1章 1.6節（chapter01-introduction.md）",
+    "location": "第1章 1.6節",
     "keywords": [
       "Javaプログラムの基本構文",
       "クラスとmainメソッドの基本構造",
@@ -135,15 +130,14 @@
       "Java 25の新しい書き方：クラス宣言を省いたプログラム",
       "本書での書き方",
       "画面に文字列を出力する方法"
-    ],
-    "sourceFile": "chapter01-introduction.md"
+    ]
   },
   {
     "id": "ch01-07",
     "type": "chapter",
     "chapter": "第1章 Java入門と開発環境構築",
     "section": "1.7 標準入出力を扱うサンプルを動かしてみよう",
-    "location": "第1章 1.7節（chapter01-introduction.md）",
+    "location": "第1章 1.7節",
     "keywords": [
       "標準入出力を扱うサンプルを動かしてみよう",
       "import",
@@ -156,15 +150,14 @@
       "InputExample.java"
     ],
     "summary": "ターミナルやコマンドプロンプトで動くプログラムに、キーボードからデータを入力するサンプルコードを実行してみましょう。 入力例として「123」を入力した場合の結果を示します。 IntegerクラスもIOクラスと同じjava.langパッケージにあるため、import文を書かずに使えます。 ほかのパッケージのクラスを使うときに書くimport文は、第2章「Java基本文法」で学びます。",
-    "subheadings": [],
-    "sourceFile": "chapter01-introduction.md"
+    "subheadings": []
   },
   {
     "id": "ch01-08",
     "type": "chapter",
     "chapter": "第1章 Java入門と開発環境構築",
     "section": "1.8 よくあるエラーと対処法",
-    "location": "第1章 1.8節（chapter01-introduction.md）",
+    "location": "第1章 1.8節",
     "keywords": [
       "よくあるエラーと対処法",
       "IO",
@@ -177,15 +170,14 @@
       "println"
     ],
     "summary": "Javaを始めたばかりの段階でつまずくのは、プログラムの中身よりも、環境の設定やコンパイル・実行の手順であることが多いです。 エラーメッセージには原因の手がかりが書かれているので、まずはメッセージを落ち着いて読む習慣をつけましょう。 本章の内容で出会いやすいエラーは次のとおりです。",
-    "subheadings": [],
-    "sourceFile": "chapter01-introduction.md"
+    "subheadings": []
   },
   {
     "id": "ch01-09",
     "type": "chapter",
     "chapter": "第1章 Java入門と開発環境構築",
     "section": "1.9 まとめ",
-    "location": "第1章 1.9節（chapter01-introduction.md）",
+    "location": "第1章 1.9節",
     "keywords": [
       "まとめ",
       "IO",
@@ -197,15 +189,14 @@
       "FixErrors.java"
     ],
     "summary": "プログラムの形に迷ったら、演習の解答や複数のクラスを使うプログラムはクラスを宣言し、public static void main(String[] args)から書きます。 文法の動きを少し試すときだけは、コンパクトソースファイルを使ってかまいません。 画面への出力はIO.printlnで書きます。 ほかの資料でSystem.out.printlnを見かけたら、IO.printlnと読み替えてください。…",
-    "subheadings": [],
-    "sourceFile": "chapter01-introduction.md"
+    "subheadings": []
   },
   {
     "id": "ch01-10",
     "type": "chapter",
     "chapter": "第1章 Java入門と開発環境構築",
     "section": "1.10 章末演習",
-    "location": "第1章 1.10節（chapter01-introduction.md）",
+    "location": "第1章 1.10節",
     "keywords": [
       "章末演習",
       "演習課題へのアクセス",
@@ -224,15 +215,14 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ],
-    "sourceFile": "chapter01-introduction.md"
+    ]
   },
   {
     "id": "ch02-01",
     "type": "chapter",
     "chapter": "第2章 Java基本文法",
     "section": "2.1 基本データ型",
-    "location": "第2章 2.1節（chapter02-getting-started.md）",
+    "location": "第2章 2.1節",
     "keywords": [
       "基本データ型",
       "実践的な型選択の指針",
@@ -261,15 +251,14 @@
       "実践的な型選択の指針",
       "8つのプリミティブ型の仕様",
       "重要な違い（C言語との比較）"
-    ],
-    "sourceFile": "chapter02-getting-started.md"
+    ]
   },
   {
     "id": "ch02-02",
     "type": "chapter",
     "chapter": "第2章 Java基本文法",
     "section": "2.2 変数の宣言と初期化",
-    "location": "第2章 2.2節（chapter02-getting-started.md）",
+    "location": "第2章 2.2節",
     "keywords": [
       "変数の宣言と初期化",
       "変数の命名規則",
@@ -295,15 +284,14 @@
       "日本語変数名について",
       "コメントの書き方",
       "セミコロンの必要性"
-    ],
-    "sourceFile": "chapter02-getting-started.md"
+    ]
   },
   {
     "id": "ch02-03",
     "type": "chapter",
     "chapter": "第2章 Java基本文法",
     "section": "2.3 演算子",
-    "location": "第2章 2.3節（chapter02-getting-started.md）",
+    "location": "第2章 2.3節",
     "keywords": [
       "演算子",
       "演算子の分類と実行例",
@@ -317,15 +305,14 @@
     "subheadings": [
       "演算子の分類と実行例",
       "演算子の優先順位 {.advanced}"
-    ],
-    "sourceFile": "chapter02-getting-started.md"
+    ]
   },
   {
     "id": "ch02-04",
     "type": "chapter",
     "chapter": "第2章 Java基本文法",
     "section": "2.4 型変換",
-    "location": "第2章 2.4節（chapter02-getting-started.md）",
+    "location": "第2章 2.4節",
     "keywords": [
       "型変換",
       "型変換の基本概念と設計思想",
@@ -356,15 +343,14 @@
       "他言語との比較による理解",
       "型を意識すべき場面",
       "型変換のベストプラクティス"
-    ],
-    "sourceFile": "chapter02-getting-started.md"
+    ]
   },
   {
     "id": "ch02-05",
     "type": "chapter",
     "chapter": "第2章 Java基本文法",
     "section": "2.5 制御構造",
-    "location": "第2章 2.5節（chapter02-getting-started.md）",
+    "location": "第2章 2.5節",
     "keywords": [
       "制御構造",
       "条件分岐",
@@ -391,15 +377,14 @@
       "条件分岐",
       "switch文とswitch式",
       "繰り返し処理"
-    ],
-    "sourceFile": "chapter02-getting-started.md"
+    ]
   },
   {
     "id": "ch02-06",
     "type": "chapter",
     "chapter": "第2章 Java基本文法",
     "section": "2.6 配列",
-    "location": "第2章 2.6節（chapter02-getting-started.md）",
+    "location": "第2章 2.6節",
     "keywords": [
       "配列",
       "全要素の処理",
@@ -428,15 +413,14 @@
       "全要素の処理",
       "C言語の配列との違い",
       "配列操作の応用例"
-    ],
-    "sourceFile": "chapter02-getting-started.md"
+    ]
   },
   {
     "id": "ch02-07",
     "type": "chapter",
     "chapter": "第2章 Java基本文法",
     "section": "2.7 メソッド（staticメソッドの基本）",
-    "location": "第2章 2.7節（chapter02-getting-started.md）",
+    "location": "第2章 2.7節",
     "keywords": [
       "メソッド（staticメソッドの基本）",
       "メソッドとは",
@@ -471,15 +455,14 @@
       "引数の渡し方",
       "C言語との比較における学習ポイント",
       "staticメソッドのまとめ"
-    ],
-    "sourceFile": "chapter02-getting-started.md"
+    ]
   },
   {
     "id": "ch02-08",
     "type": "chapter",
     "chapter": "第2章 Java基本文法",
     "section": "2.8 文字列処理",
-    "location": "第2章 2.8節（chapter02-getting-started.md）",
+    "location": "第2章 2.8節",
     "keywords": [
       "文字列処理",
       "C言語とJavaの文字列処理の根本的な違い",
@@ -515,15 +498,14 @@
       "便利な文字列操作メソッド",
       "文字列の不変性（Immutability）",
       "StringBuilderによる高速な文字列操作"
-    ],
-    "sourceFile": "chapter02-getting-started.md"
+    ]
   },
   {
     "id": "ch02-09",
     "type": "chapter",
     "chapter": "第2章 Java基本文法",
     "section": "2.9 コンソール入出力",
-    "location": "第2章 2.9節（chapter02-getting-started.md）",
+    "location": "第2章 2.9節",
     "keywords": [
       "コンソール入出力",
       "標準入出力の設計思想",
@@ -556,15 +538,14 @@
       "他言語との比較",
       "入力した文字列の変換",
       "入出力のベストプラクティス"
-    ],
-    "sourceFile": "chapter02-getting-started.md"
+    ]
   },
   {
     "id": "ch02-10",
     "type": "chapter",
     "chapter": "第2章 Java基本文法",
     "section": "2.10 import文の使い方",
-    "location": "第2章 2.10節（chapter02-getting-started.md）",
+    "location": "第2章 2.10節",
     "keywords": [
       "import文の使い方",
       "Arrays",
@@ -584,15 +565,14 @@
       "Integer"
     ],
     "summary": "Javaの標準ライブラリのクラスは、パッケージという単位に分けて置かれています。 java.lang以外のパッケージにあるクラス（配列の節で使ったjava.util.Arraysなど）を使うときは、ファイルの先頭にimport文を書きます。",
-    "subheadings": [],
-    "sourceFile": "chapter02-getting-started.md"
+    "subheadings": []
   },
   {
     "id": "ch02-11",
     "type": "chapter",
     "chapter": "第2章 Java基本文法",
     "section": "2.11 よくあるエラーと対処法",
-    "location": "第2章 2.11節（chapter02-getting-started.md）",
+    "location": "第2章 2.11節",
     "keywords": [
       "よくあるエラーと対処法",
       "int",
@@ -603,15 +583,14 @@
       "io.println"
     ],
     "summary": "基本文法を学び始めると、コンパイルエラーに出会う機会が増えます。 コンパイラーは誤りを見つけた行番号と内容を表示するので、表示された行とその直前の行を確認するのが近道です。 とくに多いのは次の2つです。 クラス名とファイル名の不一致や、JDKやクラスファイルが見つからないといった、コンパイル・実行の手順で起きるエラーは、第1章の「よくあるエラーと対処法」を参照してください。",
-    "subheadings": [],
-    "sourceFile": "chapter02-getting-started.md"
+    "subheadings": []
   },
   {
     "id": "ch02-12",
     "type": "chapter",
     "chapter": "第2章 Java基本文法",
     "section": "2.12 まとめ",
-    "location": "第2章 2.12節（chapter02-getting-started.md）",
+    "location": "第2章 2.12節",
     "keywords": [
       "まとめ",
       "double",
@@ -625,15 +604,14 @@
       "equals"
     ],
     "summary": "型に迷ったら、整数はint、小数はdoubleを選び、金額のように誤差が許されない計算だけBigDecimal（第6章）を考えます。 繰り返しは、配列の全要素を順に処理するなら拡張for文、インデックスが要るならfor文、回数が前もって決まらないならwhile文を選びます。 switchは->を使った形で書けば、breakの書き忘れによるfall-throughが起きません。 文字列は==ではなくequalsで比べ、…",
-    "subheadings": [],
-    "sourceFile": "chapter02-getting-started.md"
+    "subheadings": []
   },
   {
     "id": "ch02-13",
     "type": "chapter",
     "chapter": "第2章 Java基本文法",
     "section": "2.13 章末演習",
-    "location": "第2章 2.13節（chapter02-getting-started.md）",
+    "location": "第2章 2.13節",
     "keywords": [
       "章末演習",
       "演習課題へのアクセス",
@@ -663,15 +641,14 @@
       "よくあるつまずきポイントと解決策",
       "デバッグのコツ",
       "次のステップ"
-    ],
-    "sourceFile": "chapter02-getting-started.md"
+    ]
   },
   {
     "id": "ch03-01",
     "type": "chapter",
     "chapter": "第3章 オブジェクト指向の考え方",
     "section": "3.1 なぜオブジェクト指向が必要なのか",
-    "location": "第3章 3.1節（chapter03-oop-basics.md）",
+    "location": "第3章 3.1節",
     "keywords": [
       "なぜオブジェクト指向が必要なのか",
       "C言語での開発で直面する実務的な課題",
@@ -695,15 +672,14 @@
       "構造体と関数を分離することの限界",
       "より実践的な例：銀行口座システム",
       "オブジェクト指向による解決"
-    ],
-    "sourceFile": "chapter03-oop-basics.md"
+    ]
   },
   {
     "id": "ch03-02",
     "type": "chapter",
     "chapter": "第3章 オブジェクト指向の考え方",
     "section": "3.2 オブジェクト指向とは",
-    "location": "第3章 3.2節（chapter03-oop-basics.md）",
+    "location": "第3章 3.2節",
     "keywords": [
       "オブジェクト指向とは",
       "保守を見据えた開発のために",
@@ -715,15 +691,14 @@
     "summary": "オブジェクト指向という言葉は、ソフトウェア開発のいくつかの工程で使われます。 本書が扱うのは、オブジェクト指向プログラミングです。 Javaは、クラス・継承・ポリモーフィズムといったOOPの考え方を、言語の機能として備えています。",
     "subheadings": [
       "保守を見据えた開発のために"
-    ],
-    "sourceFile": "chapter03-oop-basics.md"
+    ]
   },
   {
     "id": "ch03-03",
     "type": "chapter",
     "chapter": "第3章 オブジェクト指向の考え方",
     "section": "3.3 オブジェクト指向の重要な用語と概念",
-    "location": "第3章 3.3節（chapter03-oop-basics.md）",
+    "location": "第3章 3.3節",
     "keywords": [
       "オブジェクト指向の重要な用語と概念",
       "オブジェクト・クラス・インスタンス",
@@ -752,15 +727,14 @@
       "任せた相手の内部に干渉しない：カプセル化",
       "振る舞いの約束だけを先に決める：インターフェイス",
       "似たクラスをまとめる：継承"
-    ],
-    "sourceFile": "chapter03-oop-basics.md"
+    ]
   },
   {
     "id": "ch03-04",
     "type": "chapter",
     "chapter": "第3章 オブジェクト指向の考え方",
     "section": "3.4 オブジェクト指向の基本概念を実際のコードで理解する",
-    "location": "第3章 3.4節（chapter03-oop-basics.md）",
+    "location": "第3章 3.4節",
     "keywords": [
       "オブジェクト指向の基本概念を実際のコードで理解する",
       "学生の情報をクラスにまとめる",
@@ -789,15 +763,14 @@
     "subheadings": [
       "学生の情報をクラスにまとめる",
       "オブジェクト指向を支える3つのしくみ"
-    ],
-    "sourceFile": "chapter03-oop-basics.md"
+    ]
   },
   {
     "id": "ch03-05",
     "type": "chapter",
     "chapter": "第3章 オブジェクト指向の考え方",
     "section": "3.5 クラスの構成要素",
-    "location": "第3章 3.5節（chapter03-oop-basics.md）",
+    "location": "第3章 3.5節",
     "keywords": [
       "クラスの構成要素",
       "クラスの基本構造",
@@ -832,15 +805,14 @@
       "getter/setterメソッドの基本",
       "コンストラクター",
       "メソッドオーバーロード（同じ名前のメソッド）"
-    ],
-    "sourceFile": "chapter03-oop-basics.md"
+    ]
   },
   {
     "id": "ch03-06",
     "type": "chapter",
     "chapter": "第3章 オブジェクト指向の考え方",
     "section": "3.6 クラスからオブジェクトを作る",
-    "location": "第3章 3.6節（chapter03-oop-basics.md）",
+    "location": "第3章 3.6節",
     "keywords": [
       "クラスからオブジェクトを作る",
       "Bookクラスを育てる",
@@ -867,15 +839,14 @@
     "subheadings": [
       "Bookクラスを育てる",
       "オブジェクトの作成と参照"
-    ],
-    "sourceFile": "chapter03-oop-basics.md"
+    ]
   },
   {
     "id": "ch03-07",
     "type": "chapter",
     "chapter": "第3章 オブジェクト指向の考え方",
     "section": "3.7 アクセス修飾子：publicとprivate",
-    "location": "第3章 3.7節（chapter03-oop-basics.md）",
+    "location": "第3章 3.7節",
     "keywords": [
       "アクセス修飾子：publicとprivate",
       "アクセス修飾子の基本的な使い分け",
@@ -897,15 +868,14 @@
     "subheadings": [
       "アクセス修飾子の基本的な使い分け",
       "なぜprivateを使うのか"
-    ],
-    "sourceFile": "chapter03-oop-basics.md"
+    ]
   },
   {
     "id": "ch03-08",
     "type": "chapter",
     "chapter": "第3章 オブジェクト指向の考え方",
     "section": "3.8 static：クラスに属するメンバー",
-    "location": "第3章 3.8節（chapter03-oop-basics.md）",
+    "location": "第3章 3.8節",
     "keywords": [
       "static：クラスに属するメンバー",
       "staticとは何か",
@@ -940,15 +910,14 @@
       "staticとインスタンスメンバーの違い",
       "staticを使う具体的な場面",
       "staticの設計上の注意点"
-    ],
-    "sourceFile": "chapter03-oop-basics.md"
+    ]
   },
   {
     "id": "ch03-09",
     "type": "chapter",
     "chapter": "第3章 オブジェクト指向の考え方",
     "section": "3.9 オブジェクトの配列",
-    "location": "第3章 3.9節（chapter03-oop-basics.md）",
+    "location": "第3章 3.9節",
     "keywords": [
       "オブジェクトの配列",
       "オブジェクト配列の基本",
@@ -974,15 +943,14 @@
       "オブジェクト配列の操作",
       "オブジェクト配列のnullチェック",
       "クラス型配列とプリミティブ型配列の違い"
-    ],
-    "sourceFile": "chapter03-oop-basics.md"
+    ]
   },
   {
     "id": "ch03-10",
     "type": "chapter",
     "chapter": "第3章 オブジェクト指向の考え方",
     "section": "3.10 実用的なクラス設計例",
-    "location": "第3章 3.10節（chapter03-oop-basics.md）",
+    "location": "第3章 3.10節",
     "keywords": [
       "実用的なクラス設計例",
       "例1：図書管理システム",
@@ -1009,15 +977,14 @@
     "subheadings": [
       "例1：図書管理システム",
       "例2：ショッピングカート"
-    ],
-    "sourceFile": "chapter03-oop-basics.md"
+    ]
   },
   {
     "id": "ch03-11",
     "type": "chapter",
     "chapter": "第3章 オブジェクト指向の考え方",
     "section": "3.11 ==とequalsの違い",
-    "location": "第3章 3.11節（chapter03-oop-basics.md）",
+    "location": "第3章 3.11節",
     "keywords": [
       "==とequalsの違い",
       "equals",
@@ -1034,15 +1001,14 @@
       "Object"
     ],
     "summary": "第2章の「文字列の比較」で、文字列の中身は==ではなくequalsで比べると学びました。 なぜでしょうか。 クラス型の変数が持っているのはオブジェクトそのものではなく、オブジェクトを指す参照です。 ==演算子は、2つの変数が同じオブジェクトを指しているか（参照が同じか）を比べます。 equalsメソッドは、2つのオブジェクトの中身が等しいかを比べます。",
-    "subheadings": [],
-    "sourceFile": "chapter03-oop-basics.md"
+    "subheadings": []
   },
   {
     "id": "ch03-12",
     "type": "chapter",
     "chapter": "第3章 オブジェクト指向の考え方",
     "section": "3.12 モダンJavaにおけるオブジェクト指向",
-    "location": "第3章 3.12節（chapter03-oop-basics.md）",
+    "location": "第3章 3.12節",
     "keywords": [
       "モダンJavaにおけるオブジェクト指向",
       "オブジェクト",
@@ -1055,15 +1021,14 @@
       "record"
     ],
     "summary": "Java 16以降には、本章で学んだクラスを簡潔に、安全に書くための機能が加わっています。 主なものは次の3つです。 どれも、本章で学んだクラスの基本と、第5章で学ぶ継承を土台にした機能です。 instanceofのパターンマッチングは第5章「継承とポリモーフィズム」で、レコードとsealedは第8章「Javaの特殊なクラス形式」で学びます。",
-    "subheadings": [],
-    "sourceFile": "chapter03-oop-basics.md"
+    "subheadings": []
   },
   {
     "id": "ch03-13",
     "type": "chapter",
     "chapter": "第3章 オブジェクト指向の考え方",
     "section": "3.13 よくあるエラーと対処法",
-    "location": "第3章 3.13節（chapter03-oop-basics.md）",
+    "location": "第3章 3.13節",
     "keywords": [
       "よくあるエラーと対処法",
       "new",
@@ -1075,15 +1040,14 @@
       "メソッド"
     ],
     "summary": "オブジェクト指向の考え方に慣れないうちは、クラスとインスタンスの区別や、staticの有無による違いでエラーが起きやすくなります。 本章の内容に関連して出会いやすいエラーは次のとおりです。",
-    "subheadings": [],
-    "sourceFile": "chapter03-oop-basics.md"
+    "subheadings": []
   },
   {
     "id": "ch03-14",
     "type": "chapter",
     "chapter": "第3章 オブジェクト指向の考え方",
     "section": "3.14 まとめ",
-    "location": "第3章 3.14節（chapter03-oop-basics.md）",
+    "location": "第3章 3.14節",
     "keywords": [
       "まとめ",
       "getter",
@@ -1098,15 +1062,14 @@
       "public"
     ],
     "summary": "クラスを書いていて迷ったら、まずフィールドはprivateにし、外から使わせる操作だけをpublicのメソッドにします。 getterとsetterはすべてのフィールドに機械的に作らず、外から読む必要があるものにgetterを、変えてよいものにだけsetterを用意します。 staticを付けるかどうかは責任で決め、オブジェクトの振る舞いはインスタンスメソッドで、…",
-    "subheadings": [],
-    "sourceFile": "chapter03-oop-basics.md"
+    "subheadings": []
   },
   {
     "id": "ch03-15",
     "type": "chapter",
     "chapter": "第3章 オブジェクト指向の考え方",
     "section": "3.15 章末演習",
-    "location": "第3章 3.15節（chapter03-oop-basics.md）",
+    "location": "第3章 3.15節",
     "keywords": [
       "章末演習",
       "演習課題へのアクセス",
@@ -1128,15 +1091,14 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ],
-    "sourceFile": "chapter03-oop-basics.md"
+    ]
   },
   {
     "id": "ch04-01",
     "type": "chapter",
     "chapter": "第4章 カプセル化とクラス設計",
     "section": "4.1 なぜカプセル化が重要なのか",
-    "location": "第4章 4.1節（chapter04-classes-and-instances.md）",
+    "location": "第4章 4.1節",
     "keywords": [
       "なぜカプセル化が重要なのか",
       "銀行口座クラスを一から組み立て直す",
@@ -1151,15 +1113,14 @@
     "summary": "第3章のサンプルコード3-4のBankAccountは、残高をprivateにし、正の金額だけを入金できるようにしていました。 本章では、口座番号・出金・取引の記録を持つ、より実際に近い銀行口座クラスを作ります。 カプセル化のない状態から始めて、第3章で学んだ考え方を1つずつ当てはめ、検証や記録を加えていく過程を見ていきましょう。",
     "subheadings": [
       "銀行口座クラスを一から組み立て直す"
-    ],
-    "sourceFile": "chapter04-classes-and-instances.md"
+    ]
   },
   {
     "id": "ch04-02",
     "type": "chapter",
     "chapter": "第4章 カプセル化とクラス設計",
     "section": "4.2 カプセル化とアクセス制御",
-    "location": "第4章 4.2節（chapter04-classes-and-instances.md）",
+    "location": "第4章 4.2節",
     "keywords": [
       "カプセル化とアクセス制御",
       "カプセル化の基本概念",
@@ -1192,15 +1153,14 @@
       "アクセス修飾子の詳細",
       "getter/setterメソッドのベストプラクティス",
       "データ検証の重要性"
-    ],
-    "sourceFile": "chapter04-classes-and-instances.md"
+    ]
   },
   {
     "id": "ch04-03",
     "type": "chapter",
     "chapter": "第4章 カプセル化とクラス設計",
     "section": "4.3 実践的なクラス設計例",
-    "location": "第4章 4.3節（chapter04-classes-and-instances.md）",
+    "location": "第4章 4.3節",
     "keywords": [
       "実践的なクラス設計例",
       "銀行口座クラスの段階的な改善",
@@ -1224,15 +1184,14 @@
     "subheadings": [
       "銀行口座クラスの段階的な改善",
       "クラス設計のベストプラクティス"
-    ],
-    "sourceFile": "chapter04-classes-and-instances.md"
+    ]
   },
   {
     "id": "ch04-04",
     "type": "chapter",
     "chapter": "第4章 カプセル化とクラス設計",
     "section": "4.4 パッケージシステムとクラスの組織化",
-    "location": "第4章 4.4節（chapter04-classes-and-instances.md）",
+    "location": "第4章 4.4節",
     "keywords": [
       "パッケージシステムとクラスの組織化",
       "パッケージの概念と必要性",
@@ -1261,15 +1220,14 @@
       "import文の種類と注意点",
       "import文の注意点",
       "パッケージ構成のベストプラクティス"
-    ],
-    "sourceFile": "chapter04-classes-and-instances.md"
+    ]
   },
   {
     "id": "ch04-05",
     "type": "chapter",
     "chapter": "第4章 カプセル化とクラス設計",
     "section": "4.5 コンストラクターとthisキーワード",
-    "location": "第4章 4.5節（chapter04-classes-and-instances.md）",
+    "location": "第4章 4.5節",
     "keywords": [
       "コンストラクターとthisキーワード",
       "コンストラクターから別のコンストラクターを呼び出す",
@@ -1292,15 +1250,14 @@
       "高度なコンストラクター設計",
       "thisキーワードの高度な活用 {.advanced}",
       "高度なメソッドオーバーロード設計"
-    ],
-    "sourceFile": "chapter04-classes-and-instances.md"
+    ]
   },
   {
     "id": "ch04-06",
     "type": "chapter",
     "chapter": "第4章 カプセル化とクラス設計",
     "section": "4.6 設計上やってしまいやすい問題とその解決方法",
-    "location": "第4章 4.6節（chapter04-classes-and-instances.md）",
+    "location": "第4章 4.6節",
     "keywords": [
       "設計上やってしまいやすい問題とその解決方法",
       "神クラス（Godクラス）の問題",
@@ -1324,15 +1281,14 @@
       "神クラス（Godクラス）の問題",
       "過度なgetter/setterの使用",
       "防御的プログラミングの欠如"
-    ],
-    "sourceFile": "chapter04-classes-and-instances.md"
+    ]
   },
   {
     "id": "ch04-07",
     "type": "chapter",
     "chapter": "第4章 カプセル化とクラス設計",
     "section": "4.7 よくあるエラーと対処法",
-    "location": "第4章 4.7節（chapter04-classes-and-instances.md）",
+    "location": "第4章 4.7節",
     "keywords": [
       "よくあるエラーと対処法",
       "NullPointerException",
@@ -1346,15 +1302,14 @@
       "m(null)"
     ],
     "summary": "クラスを自分で定義してインスタンスを扱うようになると、コンストラクターや参照に関するエラーが増えます。 なかでもNullPointerExceptionは、Javaでもっとも頻繁に出会う実行時エラーの1つです。 本章の内容に関連して出会いやすいエラーは次のとおりです。",
-    "subheadings": [],
-    "sourceFile": "chapter04-classes-and-instances.md"
+    "subheadings": []
   },
   {
     "id": "ch04-08",
     "type": "chapter",
     "chapter": "第4章 カプセル化とクラス設計",
     "section": "4.8 まとめ",
-    "location": "第4章 4.8節（chapter04-classes-and-instances.md）",
+    "location": "第4章 4.8節",
     "keywords": [
       "まとめ",
       "setter",
@@ -1373,15 +1328,14 @@
       "SecureBankAccount"
     ],
     "summary": "アクセス修飾子に迷ったら、privateから始めます。 publicは外部に公開しなければならないメソッドにだけ付け、protectedは継承を前提に設計したクラスで使います。 パッケージプライベートは、同じパッケージのクラスどうしが密に連携する場面向けです。 値を変える操作は、setBalanceのようにフィールドをそのまま書き換えるsetterにせず、depositやwithdrawのような意味のある操作のメソッドにして、…",
-    "subheadings": [],
-    "sourceFile": "chapter04-classes-and-instances.md"
+    "subheadings": []
   },
   {
     "id": "ch04-09",
     "type": "chapter",
     "chapter": "第4章 カプセル化とクラス設計",
     "section": "4.9 章末演習",
-    "location": "第4章 4.9節（chapter04-classes-and-instances.md）",
+    "location": "第4章 4.9節",
     "keywords": [
       "章末演習",
       "演習課題へのアクセス",
@@ -1405,15 +1359,14 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ],
-    "sourceFile": "chapter04-classes-and-instances.md"
+    ]
   },
   {
     "id": "ch05-01",
     "type": "chapter",
     "chapter": "第5章 継承とポリモーフィズム",
     "section": "5.1 なぜ継承とポリモーフィズムが必要なのか",
-    "location": "第5章 5.1節（chapter05-inheritance-and-polymorphism.md）",
+    "location": "第5章 5.1節",
     "keywords": [
       "なぜ継承とポリモーフィズムが必要なのか",
       "コード重複の問題",
@@ -1431,15 +1384,14 @@
       "コード重複の問題",
       "継承が解決する課題",
       "ポリモーフィズムがもたらす柔軟性"
-    ],
-    "sourceFile": "chapter05-inheritance-and-polymorphism.md"
+    ]
   },
   {
     "id": "ch05-02",
     "type": "chapter",
     "chapter": "第5章 継承とポリモーフィズム",
     "section": "5.2 継承の基本",
-    "location": "第5章 5.2節（chapter05-inheritance-and-polymorphism.md）",
+    "location": "第5章 5.2節",
     "keywords": [
       "継承の基本",
       "継承の書き方：extends",
@@ -1460,15 +1412,14 @@
       "継承の書き方：extends",
       "is-a関係",
       "継承の実践例"
-    ],
-    "sourceFile": "chapter05-inheritance-and-polymorphism.md"
+    ]
   },
   {
     "id": "ch05-03",
     "type": "chapter",
     "chapter": "第5章 継承とポリモーフィズム",
     "section": "5.3 メソッドのオーバーライド",
-    "location": "第5章 5.3節（chapter05-inheritance-and-polymorphism.md）",
+    "location": "第5章 5.3節",
     "keywords": [
       "メソッドのオーバーライド",
       "オーバーライドのルール",
@@ -1498,15 +1449,14 @@
       "@Overrideアノテーション",
       "superキーワード",
       "コンストラクターとsuper()"
-    ],
-    "sourceFile": "chapter05-inheritance-and-polymorphism.md"
+    ]
   },
   {
     "id": "ch05-04",
     "type": "chapter",
     "chapter": "第5章 継承とポリモーフィズム",
     "section": "5.4 ポリモーフィズム（多態性）",
-    "location": "第5章 5.4節（chapter05-inheritance-and-polymorphism.md）",
+    "location": "第5章 5.4節",
     "keywords": [
       "ポリモーフィズム（多態性）",
       "親クラスの型で子クラスのインスタンスを扱う",
@@ -1539,15 +1489,14 @@
       "同じ呼び出しで、異なる振る舞いを実現する",
       "ポリモーフィズムの利点",
       "ポリモーフィズムの実践例：図形描画システム"
-    ],
-    "sourceFile": "chapter05-inheritance-and-polymorphism.md"
+    ]
   },
   {
     "id": "ch05-05",
     "type": "chapter",
     "chapter": "第5章 継承とポリモーフィズム",
     "section": "5.5 instanceof演算子とキャスト",
-    "location": "第5章 5.5節（chapter05-inheritance-and-polymorphism.md）",
+    "location": "第5章 5.5節",
     "keywords": [
       "instanceof演算子とキャスト",
       "instanceof演算子：型の調査",
@@ -1569,15 +1518,14 @@
     "subheadings": [
       "instanceof演算子：型の調査",
       "キャスト：型変換"
-    ],
-    "sourceFile": "chapter05-inheritance-and-polymorphism.md"
+    ]
   },
   {
     "id": "ch05-06",
     "type": "chapter",
     "chapter": "第5章 継承とポリモーフィズム",
     "section": "5.6 Objectクラスのメソッド（toString・equals・hashCode）",
-    "location": "第5章 5.6節（chapter05-inheritance-and-polymorphism.md）",
+    "location": "第5章 5.6節",
     "keywords": [
       "すべてのクラスの親になるObjectクラス",
       "toString：オブジェクトを文字列にする",
@@ -1605,15 +1553,14 @@
       "toString：オブジェクトを文字列にする",
       "equals：中身が等しいかを判定する",
       "hashCode：equalsと組でオーバーライドする"
-    ],
-    "sourceFile": "chapter05-inheritance-and-polymorphism.md"
+    ]
   },
   {
     "id": "ch05-07",
     "type": "chapter",
     "chapter": "第5章 継承とポリモーフィズム",
     "section": "5.7 実践的な継承設計パターン",
-    "location": "第5章 5.7節（chapter05-inheritance-and-polymorphism.md）",
+    "location": "第5章 5.7節",
     "keywords": [
       "実践的な継承設計パターン",
       "継承設計の実践例：決済システム {.advanced}",
@@ -1645,15 +1592,14 @@
       "継承設計の実践例：決済システム {.advanced}",
       "段階的リファクタリング：重複コードから継承へ",
       "継承の誤用例：よくある間違い"
-    ],
-    "sourceFile": "chapter05-inheritance-and-polymorphism.md"
+    ]
   },
   {
     "id": "ch05-08",
     "type": "chapter",
     "chapter": "第5章 継承とポリモーフィズム",
     "section": "5.8 よくあるエラーと対処法",
-    "location": "第5章 5.8節（chapter05-inheritance-and-polymorphism.md）",
+    "location": "第5章 5.8節",
     "keywords": [
       "よくあるエラーと対処法",
       "ClassCastException",
@@ -1664,15 +1610,14 @@
       "super(...)"
     ],
     "summary": "継承を使うと、親クラスと子クラスのあいだの約束事を守らないことによるエラーが起きます。本章の内容に関連して出会いやすいエラーは次のとおりです。",
-    "subheadings": [],
-    "sourceFile": "chapter05-inheritance-and-polymorphism.md"
+    "subheadings": []
   },
   {
     "id": "ch05-09",
     "type": "chapter",
     "chapter": "第5章 継承とポリモーフィズム",
     "section": "5.9 まとめ",
-    "location": "第5章 5.9節（chapter05-inheritance-and-polymorphism.md）",
+    "location": "第5章 5.9節",
     "keywords": [
       "まとめ",
       "オーバーライド",
@@ -1681,15 +1626,14 @@
       "act"
     ],
     "summary": "継承を使うかどうか迷ったら、まず「子は親の一種である」（is-a）と言えるかを確かめます。 「〜を持つ」（has-a）の関係なら、継承せずにフィールドとして持ちます（コンポジション）。 自分で設計するときは継承を親と子の1段までにし、2段目が欲しくなったらフィールドに持てないかを考えます。 is-aに見えても、親クラスの型で扱っている箇所に子クラスのインスタンスを渡して正しく動くかを考え、…",
-    "subheadings": [],
-    "sourceFile": "chapter05-inheritance-and-polymorphism.md"
+    "subheadings": []
   },
   {
     "id": "ch05-10",
     "type": "chapter",
     "chapter": "第5章 継承とポリモーフィズム",
     "section": "5.10 章末演習",
-    "location": "第5章 5.10節（chapter05-inheritance-and-polymorphism.md）",
+    "location": "第5章 5.10節",
     "keywords": [
       "章末演習",
       "演習課題へのアクセス",
@@ -1713,15 +1657,14 @@
       "基礎課題のヒント",
       "実装のポイント",
       "次のステップ"
-    ],
-    "sourceFile": "chapter05-inheritance-and-polymorphism.md"
+    ]
   },
   {
     "id": "ch06-01",
     "type": "chapter",
     "chapter": "第6章 不変性とfinalキーワード",
     "section": "6.1 不変性の概念と重要性",
-    "location": "第6章 6.1節（chapter06-immutability-and-final.md）",
+    "location": "第6章 6.1節",
     "keywords": [
       "不変性の概念と重要性",
       "なぜ不変性が重要なのか",
@@ -1743,15 +1686,14 @@
     "subheadings": [
       "なぜ不変性が重要なのか",
       "不変オブジェクトによる解決"
-    ],
-    "sourceFile": "chapter06-immutability-and-final.md"
+    ]
   },
   {
     "id": "ch06-02",
     "type": "chapter",
     "chapter": "第6章 不変性とfinalキーワード",
     "section": "6.2 finalキーワードの3つの用途",
-    "location": "第6章 6.2節（chapter06-immutability-and-final.md）",
+    "location": "第6章 6.2節",
     "keywords": [
       "finalキーワードの3つの用途",
       "final変数（定数と不変フィールド）",
@@ -1776,15 +1718,14 @@
       "final変数（定数と不変フィールド）",
       "finalメソッド（オーバーライドの禁止）",
       "finalクラス（継承の禁止）"
-    ],
-    "sourceFile": "chapter06-immutability-and-final.md"
+    ]
   },
   {
     "id": "ch06-03",
     "type": "chapter",
     "chapter": "第6章 不変性とfinalキーワード",
     "section": "6.3 不変オブジェクトの設計パターン",
-    "location": "第6章 6.3節（chapter06-immutability-and-final.md）",
+    "location": "第6章 6.3節",
     "keywords": [
       "不変オブジェクトの設計パターン",
       "不変クラスの基本ルール",
@@ -1812,15 +1753,14 @@
       "実践例：不変なImmutablePersonクラス",
       "不変オブジェクトの使用例",
       "Recordで不変なクラスを簡潔に書く"
-    ],
-    "sourceFile": "chapter06-immutability-and-final.md"
+    ]
   },
   {
     "id": "ch06-04",
     "type": "chapter",
     "chapter": "第6章 不変性とfinalキーワード",
     "section": "6.4 防御的コピーとビルダーパターン",
-    "location": "第6章 6.4節（chapter06-immutability-and-final.md）",
+    "location": "第6章 6.4節",
     "keywords": [
       "防御的コピーとビルダーパターン",
       "何をコピーするか",
@@ -1846,15 +1786,14 @@
       "何をコピーするか",
       "ビルダーパターンによる不変オブジェクトの構築",
       "ビルダーパターンの使用例"
-    ],
-    "sourceFile": "chapter06-immutability-and-final.md"
+    ]
   },
   {
     "id": "ch06-05",
     "type": "chapter",
     "chapter": "第6章 不変性とfinalキーワード",
     "section": "6.5 日付と時刻（java.time）",
-    "location": "第6章 6.5節（chapter06-immutability-and-final.md）",
+    "location": "第6章 6.5節",
     "keywords": [
       "日付と時刻（java.time）",
       "古いDateとCalendarの問題",
@@ -1884,15 +1823,14 @@
       "作成と計算",
       "日付と時刻の差",
       "表示と読み取り"
-    ],
-    "sourceFile": "chapter06-immutability-and-final.md"
+    ]
   },
   {
     "id": "ch06-06",
     "type": "chapter",
     "chapter": "第6章 不変性とfinalキーワード",
     "section": "6.6 数値の正確な計算（BigDecimal）",
-    "location": "第6章 6.6節（chapter06-immutability-and-final.md）",
+    "location": "第6章 6.6節",
     "keywords": [
       "数値の正確な計算（BigDecimal）",
       "doubleで計算すると何が起こるか",
@@ -1921,15 +1859,14 @@
       "値の比較",
       "大きな整数（BigInteger） {.advanced}",
       "どの型を使うか"
-    ],
-    "sourceFile": "chapter06-immutability-and-final.md"
+    ]
   },
   {
     "id": "ch06-07",
     "type": "chapter",
     "chapter": "第6章 不変性とfinalキーワード",
     "section": "6.7 よくあるエラーと対処法",
-    "location": "第6章 6.7節（chapter06-immutability-and-final.md）",
+    "location": "第6章 6.7節",
     "keywords": [
       "よくあるエラーと対処法",
       "BigDecimal",
@@ -1942,15 +1879,14 @@
       "2.00"
     ],
     "summary": "不変性を意識したコードでは、コンパイラーが検出するエラーよりも、コンパイルは通るのに不変性が崩れている誤りのほうが問題になります。本章の内容に関連して出会いやすい誤りは次のとおりです。",
-    "subheadings": [],
-    "sourceFile": "chapter06-immutability-and-final.md"
+    "subheadings": []
   },
   {
     "id": "ch06-08",
     "type": "chapter",
     "chapter": "第6章 不変性とfinalキーワード",
     "section": "6.8 まとめ",
-    "location": "第6章 6.8節（chapter06-immutability-and-final.md）",
+    "location": "第6章 6.8節",
     "keywords": [
       "まとめ",
       "BigDecimal",
@@ -1965,15 +1901,14 @@
       "Calendar"
     ],
     "summary": "クラスを不変にするときは、フィールドの型を1つずつ見て扱いを決めます。 StringやLocalDateのような不変オブジェクトはそのまま持ちます。 リストはコンストラクターでList.copyOfを使ってコピーしておけば、getterではそのまま返せます。 配列は受け取るときと返すときにコピーします。 要素まで可変なら、要素も1つずつコピーする深いコピーにします。 金額は、…",
-    "subheadings": [],
-    "sourceFile": "chapter06-immutability-and-final.md"
+    "subheadings": []
   },
   {
     "id": "ch06-09",
     "type": "chapter",
     "chapter": "第6章 不変性とfinalキーワード",
     "section": "6.9 章末演習",
-    "location": "第6章 6.9節（chapter06-immutability-and-final.md）",
+    "location": "第6章 6.9節",
     "keywords": [
       "章末演習",
       "演習課題へのアクセス",
@@ -1990,15 +1925,14 @@
       "演習課題へのアクセス",
       "課題の概要",
       "次のステップ"
-    ],
-    "sourceFile": "chapter06-immutability-and-final.md"
+    ]
   },
   {
     "id": "ch07-01",
     "type": "chapter",
     "chapter": "第7章 抽象クラスとインターフェイス",
     "section": "7.1 抽象化の必要性",
-    "location": "第7章 7.1節（chapter07-abstract-classes-and-interfaces.md）",
+    "location": "第7章 7.1節",
     "keywords": [
       "抽象化の必要性",
       "インターフェイス",
@@ -2007,15 +1941,14 @@
       "Circle"
     ],
     "summary": "第5章の図形描画システム（サンプルコード5-11）では、親クラスのShapeにcalculateArea()を置き、Circleなどの子クラスでオーバーライドしました。 このときShapeのcalculateArea()は、どの図形でもないのに0を返していました。 円の面積は「半径 × 半径 × π」、長方形は「幅 × 高さ」と図形ごとに計算方法が異なり、親クラスの段階では決められないからです。",
-    "subheadings": [],
-    "sourceFile": "chapter07-abstract-classes-and-interfaces.md"
+    "subheadings": []
   },
   {
     "id": "ch07-02",
     "type": "chapter",
     "chapter": "第7章 抽象クラスとインターフェイス",
     "section": "7.2 抽象クラスと抽象メソッド",
-    "location": "第7章 7.2節（chapter07-abstract-classes-and-interfaces.md）",
+    "location": "第7章 7.2節",
     "keywords": [
       "抽象クラスと抽象メソッド",
       "抽象クラスのルール",
@@ -2035,15 +1968,14 @@
       "実践例：Shape抽象クラス",
       "抽象クラスの継承",
       "抽象クラスの利用"
-    ],
-    "sourceFile": "chapter07-abstract-classes-and-interfaces.md"
+    ]
   },
   {
     "id": "ch07-03",
     "type": "chapter",
     "chapter": "第7章 抽象クラスとインターフェイス",
     "section": "7.3 インターフェイス：振る舞いの契約",
-    "location": "第7章 7.3節（chapter07-abstract-classes-and-interfaces.md）",
+    "location": "第7章 7.3節",
     "keywords": [
       "インターフェイス：振る舞いの契約",
       "インターフェイスのルール",
@@ -2068,15 +2000,14 @@
       "インターフェイスのルール",
       "実践例：ExportableとArchivableインターフェイス",
       "インターフェイスの実装"
-    ],
-    "sourceFile": "chapter07-abstract-classes-and-interfaces.md"
+    ]
   },
   {
     "id": "ch07-04",
     "type": "chapter",
     "chapter": "第7章 抽象クラスとインターフェイス",
     "section": "7.4 抽象クラス vs インターフェイス",
-    "location": "第7章 7.4節（chapter07-abstract-classes-and-interfaces.md）",
+    "location": "第7章 7.4節",
     "keywords": [
       "抽象クラス vs インターフェイス",
       "経験則",
@@ -2088,15 +2019,14 @@
     "summary": "どちらも「メソッドの実装を、継承・実装するクラスに強制する」という点で似ていますが、明確な使い分けがあります。",
     "subheadings": [
       "経験則"
-    ],
-    "sourceFile": "chapter07-abstract-classes-and-interfaces.md"
+    ]
   },
   {
     "id": "ch07-05",
     "type": "chapter",
     "chapter": "第7章 抽象クラスとインターフェイス",
     "section": "7.5 Java 8以降のインターフェイス進化",
-    "location": "第7章 7.5節（chapter07-abstract-classes-and-interfaces.md）",
+    "location": "第7章 7.5節",
     "keywords": [
       "Java 8以降のインターフェイス進化",
       "defaultメソッドの活用",
@@ -2124,15 +2054,14 @@
       "多重継承問題の解決",
       "staticメソッドの活用",
       "実践的な活用例：防御的プログラミング"
-    ],
-    "sourceFile": "chapter07-abstract-classes-and-interfaces.md"
+    ]
   },
   {
     "id": "ch07-06",
     "type": "chapter",
     "chapter": "第7章 抽象クラスとインターフェイス",
     "section": "7.6 高度な設計パターン {.advanced}",
-    "location": "第7章 7.6節（chapter07-abstract-classes-and-interfaces.md）",
+    "location": "第7章 7.6節",
     "keywords": [
       "高度な設計パターン {.advanced}",
       "Comparable",
@@ -2142,15 +2071,14 @@
       "Mixinパターン"
     ],
     "summary": "Java 8のdefaultメソッドにより、インターフェイスを使った設計の幅が広がりました。 小さな機能を持つインターフェイスをいくつも実装してクラスに機能を足すMixinパターンや、標準ライブラリのComparableインターフェイスのように1つの能力を最小限の抽象メソッドから組み立てるトレイトパターンがその例です。 使わないメソッドに依存させないようにインターフェイスを役割ごとに分けるインターフェイス分離原則（ISP）や、…",
-    "subheadings": [],
-    "sourceFile": "chapter07-abstract-classes-and-interfaces.md"
+    "subheadings": []
   },
   {
     "id": "ch07-07",
     "type": "chapter",
     "chapter": "第7章 抽象クラスとインターフェイス",
     "section": "7.7 Factoryパターン：オブジェクト生成の抽象化",
-    "location": "第7章 7.7節（chapter07-abstract-classes-and-interfaces.md）",
+    "location": "第7章 7.7節",
     "keywords": [
       "Factoryパターン：オブジェクト生成の抽象化",
       "Factoryパターンとは",
@@ -2177,15 +2105,14 @@
       "Simple Factoryパターン",
       "Factory Methodパターン",
       "Factoryパターンの利点"
-    ],
-    "sourceFile": "chapter07-abstract-classes-and-interfaces.md"
+    ]
   },
   {
     "id": "ch07-08",
     "type": "chapter",
     "chapter": "第7章 抽象クラスとインターフェイス",
     "section": "7.8 よくあるエラーと対処法",
-    "location": "第7章 7.8節（chapter07-abstract-classes-and-interfaces.md）",
+    "location": "第7章 7.8節",
     "keywords": [
       "よくあるエラーと対処法",
       "インターフェイス",
@@ -2194,15 +2121,14 @@
       "Override"
     ],
     "summary": "抽象クラスとインターフェイスは、実装すべきメソッドの約束を定めるしくみです。そのため、約束を満たしていないことによるコンパイルエラーが中心になります。本章の内容に関連して出会いやすいエラーは次のとおりです。",
-    "subheadings": [],
-    "sourceFile": "chapter07-abstract-classes-and-interfaces.md"
+    "subheadings": []
   },
   {
     "id": "ch07-09",
     "type": "chapter",
     "chapter": "第7章 抽象クラスとインターフェイス",
     "section": "7.9 まとめ",
-    "location": "第7章 7.9節（chapter07-abstract-classes-and-interfaces.md）",
+    "location": "第7章 7.9節",
     "keywords": [
       "まとめ",
       "インターフェイス",
@@ -2211,15 +2137,14 @@
       "抽象クラスとインターフェイス"
     ],
     "summary": "抽象クラスとインターフェイスは、どちらも「何ができるか」を先に決め、中身を子クラスや実装クラスに任せるしくみです。 どちらにするか迷ったら、まずインターフェイスで考えます。 1つのクラスは複数のインターフェイスを実装できるので、あとから別の親クラスを継承したくなっても困りません。 複数のクラスに共通のフィールドや処理を持たせたくなったら、抽象クラスにします。 処理の順序を子クラスに変えさせたくないときは、…",
-    "subheadings": [],
-    "sourceFile": "chapter07-abstract-classes-and-interfaces.md"
+    "subheadings": []
   },
   {
     "id": "ch07-10",
     "type": "chapter",
     "chapter": "第7章 抽象クラスとインターフェイス",
     "section": "7.10 章末演習",
-    "location": "第7章 7.10節（chapter07-abstract-classes-and-interfaces.md）",
+    "location": "第7章 7.10節",
     "keywords": [
       "章末演習",
       "演習課題へのアクセス",
@@ -2237,15 +2162,14 @@
       "演習課題へのアクセス",
       "課題の概要",
       "次のステップ"
-    ],
-    "sourceFile": "chapter07-abstract-classes-and-interfaces.md"
+    ]
   },
   {
     "id": "ch08-01",
     "type": "chapter",
     "chapter": "第8章 Javaの特殊なクラス形式",
     "section": "8.1 列挙型（Enum）",
-    "location": "第8章 8.1節（chapter08-special-classes.md）",
+    "location": "第8章 8.1節",
     "keywords": [
       "列挙型（Enum）",
       "enumとは？",
@@ -2282,15 +2206,14 @@
       "switch文とenumの組み合わせ",
       "列挙子ごとのメソッド実装",
       "enumを使ったデザインパターン {.advanced}"
-    ],
-    "sourceFile": "chapter08-special-classes.md"
+    ]
   },
   {
     "id": "ch08-02",
     "type": "chapter",
     "chapter": "第8章 Javaの特殊なクラス形式",
     "section": "8.2 レコード（Record）",
-    "location": "第8章 8.2節（chapter08-special-classes.md）",
+    "location": "第8章 8.2節",
     "keywords": [
       "レコード（Record）",
       "Recordとは？",
@@ -2327,15 +2250,14 @@
       "カスタムコンストラクターとバリデーション",
       "追加のコンストラクター",
       "ファクトリメソッド"
-    ],
-    "sourceFile": "chapter08-special-classes.md"
+    ]
   },
   {
     "id": "ch08-03",
     "type": "chapter",
     "chapter": "第8章 Javaの特殊なクラス形式",
     "section": "8.3 EnumとRecordの使い分けと組み合わせ",
-    "location": "第8章 8.3節（chapter08-special-classes.md）",
+    "location": "第8章 8.3節",
     "keywords": [
       "EnumとRecordの使い分けと組み合わせ",
       "使い分けのガイドライン",
@@ -2355,15 +2277,14 @@
       "使い分けのガイドライン",
       "EnumとRecordの組み合わせ",
       "実践的なアプリケーション例"
-    ],
-    "sourceFile": "chapter08-special-classes.md"
+    ]
   },
   {
     "id": "ch08-04",
     "type": "chapter",
     "chapter": "第8章 Javaの特殊なクラス形式",
     "section": "8.4 内部クラス（Inner Classes）",
-    "location": "第8章 8.4節（chapter08-special-classes.md）",
+    "location": "第8章 8.4節",
     "keywords": [
       "内部クラス（Inner Classes）",
       "内部クラスとは？",
@@ -2391,15 +2312,14 @@
       "内部クラスの種類",
       "実践的な使用例：イテレーターパターン {.advanced}",
       "内部クラスのベストプラクティス"
-    ],
-    "sourceFile": "chapter08-special-classes.md"
+    ]
   },
   {
     "id": "ch08-05",
     "type": "chapter",
     "chapter": "第8章 Javaの特殊なクラス形式",
     "section": "8.5 よくあるエラーと対処法",
-    "location": "第8章 8.5節（chapter08-special-classes.md）",
+    "location": "第8章 8.5節",
     "keywords": [
       "よくあるエラーと対処法",
       "Record",
@@ -2418,15 +2338,14 @@
       "ACTIVE"
     ],
     "summary": "列挙型・Record・内部クラスには、それぞれの書き方の決まりがあり、それを外れるとコンパイルエラーになります。本章の内容に関連して出会いやすいエラーは次のとおりです。 列挙型を対象にしたswitch文のcaseには、ACTIVEのように定数名だけを書くのが一般的です。",
-    "subheadings": [],
-    "sourceFile": "chapter08-special-classes.md"
+    "subheadings": []
   },
   {
     "id": "ch08-06",
     "type": "chapter",
     "chapter": "第8章 Javaの特殊なクラス形式",
     "section": "8.6 まとめ",
-    "location": "第8章 8.6節（chapter08-special-classes.md）",
+    "location": "第8章 8.6節",
     "keywords": [
       "まとめ",
       "enum",
@@ -2437,15 +2356,14 @@
       "switch"
     ],
     "summary": "新しく型を作るときは、まず取りうる値が決まっていて、めったに変わらないかを考えます。 そうであればenumにし、実行中や外部のシステムの都合で値が増えるなら、enumは避けます。 作ったあとで値が変わらないデータの入れ物ならRecord、状態が変わっていくオブジェクトや継承が要るものは、ふつうのクラスです。 種類が決まっている複数のデータを1つの型として扱うなら、sealedインターフェイスでRecordをまとめます。…",
-    "subheadings": [],
-    "sourceFile": "chapter08-special-classes.md"
+    "subheadings": []
   },
   {
     "id": "ch08-07",
     "type": "chapter",
     "chapter": "第8章 Javaの特殊なクラス形式",
     "section": "8.7 章末演習",
-    "location": "第8章 8.7節（chapter08-special-classes.md）",
+    "location": "第8章 8.7節",
     "keywords": [
       "章末演習",
       "演習課題へのアクセス",
@@ -2464,15 +2382,14 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ],
-    "sourceFile": "chapter08-special-classes.md"
+    ]
   },
   {
     "id": "ch09-01",
     "type": "chapter",
     "chapter": "第9章 コレクションフレームワーク",
     "section": "9.1 なぜコレクションフレームワークが必要か",
-    "location": "第9章 9.1節（chapter09-collections.md）",
+    "location": "第9章 9.1節",
     "keywords": [
       "なぜコレクションフレームワークが必要か",
       "配列から始めよう",
@@ -2495,15 +2412,14 @@
       "配列から始めよう",
       "配列の限界",
       "コレクションフレームワークの登場"
-    ],
-    "sourceFile": "chapter09-collections.md"
+    ]
   },
   {
     "id": "ch09-02",
     "type": "chapter",
     "chapter": "第9章 コレクションフレームワーク",
     "section": "9.2 コレクションフレームワークの全体像",
-    "location": "第9章 9.2節（chapter09-collections.md）",
+    "location": "第9章 9.2節",
     "keywords": [
       "コレクションフレームワークの全体像",
       "主要インターフェイス",
@@ -2521,15 +2437,14 @@
     "subheadings": [
       "主要インターフェイス",
       "主な実装クラスの一覧"
-    ],
-    "sourceFile": "chapter09-collections.md"
+    ]
   },
   {
     "id": "ch09-03",
     "type": "chapter",
     "chapter": "第9章 コレクションフレームワーク",
     "section": "9.3 List インターフェイス",
-    "location": "第9章 9.3節（chapter09-collections.md）",
+    "location": "第9章 9.3節",
     "keywords": [
       "List インターフェイス",
       "ArrayListの基本的な使い方",
@@ -2558,15 +2473,14 @@
       "ArrayList vs LinkedList",
       "配列とListの相互変換",
       "ラッパークラスとオートボクシング"
-    ],
-    "sourceFile": "chapter09-collections.md"
+    ]
   },
   {
     "id": "ch09-04",
     "type": "chapter",
     "chapter": "第9章 コレクションフレームワーク",
     "section": "9.4 Set インターフェイス",
-    "location": "第9章 9.4節（chapter09-collections.md）",
+    "location": "第9章 9.4節",
     "keywords": [
       "Set インターフェイス",
       "HashSetの基本的な使い方",
@@ -2593,15 +2507,14 @@
       "HashSetの基本的な使い方",
       "HashSet vs TreeSet vs LinkedHashSet",
       "集合演算"
-    ],
-    "sourceFile": "chapter09-collections.md"
+    ]
   },
   {
     "id": "ch09-05",
     "type": "chapter",
     "chapter": "第9章 コレクションフレームワーク",
     "section": "9.5 Map インターフェイス",
-    "location": "第9章 9.5節（chapter09-collections.md）",
+    "location": "第9章 9.5節",
     "keywords": [
       "Map インターフェイス",
       "HashMapの基本的な使い方",
@@ -2630,15 +2543,14 @@
       "HashMapの基本的な使い方",
       "HashMap vs TreeMap vs LinkedHashMap",
       "主な操作"
-    ],
-    "sourceFile": "chapter09-collections.md"
+    ]
   },
   {
     "id": "ch09-06",
     "type": "chapter",
     "chapter": "第9章 コレクションフレームワーク",
     "section": "9.6 イテレーターとfor-each文",
-    "location": "第9章 9.6節（chapter09-collections.md）",
+    "location": "第9章 9.6節",
     "keywords": [
       "イテレーターとfor-each文",
       "イテレーターの基本",
@@ -2659,15 +2571,14 @@
     "subheadings": [
       "イテレーターの基本",
       "拡張for文（for-each）"
-    ],
-    "sourceFile": "chapter09-collections.md"
+    ]
   },
   {
     "id": "ch09-07",
     "type": "chapter",
     "chapter": "第9章 コレクションフレームワーク",
     "section": "9.7 コレクションの選択指針",
-    "location": "第9章 9.7節（chapter09-collections.md）",
+    "location": "第9章 9.7節",
     "keywords": [
       "コレクションの選択指針",
       "パフォーマンス特性 {.advanced}",
@@ -2690,15 +2601,14 @@
     "subheadings": [
       "パフォーマンス特性 {.advanced}",
       "使用場面の例"
-    ],
-    "sourceFile": "chapter09-collections.md"
+    ]
   },
   {
     "id": "ch09-08",
     "type": "chapter",
     "chapter": "第9章 コレクションフレームワーク",
     "section": "9.8 今後の学習へ向けて",
-    "location": "第9章 9.8節（chapter09-collections.md）",
+    "location": "第9章 9.8節",
     "keywords": [
       "今後の学習へ向けて",
       "Java 8以降の進化",
@@ -2728,15 +2638,14 @@
       "Java 8以降の進化",
       "不変コレクション",
       "順序を持つコレクションの共通メソッド"
-    ],
-    "sourceFile": "chapter09-collections.md"
+    ]
   },
   {
     "id": "ch09-09",
     "type": "chapter",
     "chapter": "第9章 コレクションフレームワーク",
     "section": "9.9 よくあるエラーと対処法",
-    "location": "第9章 9.9節（chapter09-collections.md）",
+    "location": "第9章 9.9節",
     "keywords": [
       "よくあるエラーと対処法",
       "ConcurrentModificationException",
@@ -2760,15 +2669,14 @@
       "getOrDefault"
     ],
     "summary": "コレクションを使い始めると、コンパイルは通るのに実行時に例外が発生する場面が増えます。例外の名前から原因の見当をつけられるようにしておくと、修正が早くなります。本章の内容に関連して出会いやすいエラーは次のとおりです。",
-    "subheadings": [],
-    "sourceFile": "chapter09-collections.md"
+    "subheadings": []
   },
   {
     "id": "ch09-10",
     "type": "chapter",
     "chapter": "第9章 コレクションフレームワーク",
     "section": "9.10 まとめ",
-    "location": "第9章 9.10節（chapter09-collections.md）",
+    "location": "第9章 9.10節",
     "keywords": [
       "まとめ",
       "ArrayList",
@@ -2786,15 +2694,14 @@
       "LinkedHashSet"
     ],
     "summary": "コレクションに迷ったら、まずデータの使い方でインターフェイスを決めます。 順番に並べてインデックスで扱うならList、重複をなくしたいならSet、キーで値を引きたいならMapです。 次に実装を選びます。 ListはふだんArrayListを使い、届いた順に処理する待ち行列にはQueueとしてArrayDequeを使います。 SetとMapは、順序が要らなければHashSet・HashMap、…",
-    "subheadings": [],
-    "sourceFile": "chapter09-collections.md"
+    "subheadings": []
   },
   {
     "id": "ch09-11",
     "type": "chapter",
     "chapter": "第9章 コレクションフレームワーク",
     "section": "9.11 章末演習",
-    "location": "第9章 9.11節（chapter09-collections.md）",
+    "location": "第9章 9.11節",
     "keywords": [
       "章末演習",
       "演習課題へのアクセス",
@@ -2814,15 +2721,14 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ],
-    "sourceFile": "chapter09-collections.md"
+    ]
   },
   {
     "id": "ch10-01",
     "type": "chapter",
     "chapter": "第10章 ジェネリクス",
     "section": "10.1 なぜジェネリクスが必要なのか？",
-    "location": "第10章 10.1節（chapter10-generics.md）",
+    "location": "第10章 10.1節",
     "keywords": [
       "なぜジェネリクスが必要なのか？",
       "これまで使ってきた<>の記法",
@@ -2843,15 +2749,14 @@
       "まずは問題を体験してみよう",
       "ジェネリクスによる解決",
       "ジェネリクスの基本概念"
-    ],
-    "sourceFile": "chapter10-generics.md"
+    ]
   },
   {
     "id": "ch10-02",
     "type": "chapter",
     "chapter": "第10章 ジェネリクス",
     "section": "10.2 ジェネリッククラスの作成",
-    "location": "第10章 10.2節（chapter10-generics.md）",
+    "location": "第10章 10.2節",
     "keywords": [
       "ジェネリッククラスの作成",
       "基本的なジェネリッククラス",
@@ -2873,15 +2778,14 @@
       "基本的なジェネリッククラス",
       "複数の型パラメーター",
       "ダイヤモンド演算子"
-    ],
-    "sourceFile": "chapter10-generics.md"
+    ]
   },
   {
     "id": "ch10-03",
     "type": "chapter",
     "chapter": "第10章 ジェネリクス",
     "section": "10.3 ジェネリックメソッド",
-    "location": "第10章 10.3節（chapter10-generics.md）",
+    "location": "第10章 10.3節",
     "keywords": [
       "ジェネリックメソッド",
       "printArray",
@@ -2890,15 +2794,14 @@
       "ジェネリクス"
     ],
     "summary": "クラス全体ではなく、特定のメソッドだけをジェネリックにできます。メソッドの戻り値の型の前に型パラメーターを宣言します。 次のprintArrayは、配列の要素を順に表示するジェネリックメソッドです。 Integerの配列用とStringの配列用に同じ処理のメソッドを2つ書かずに、1つのメソッドで両方の配列を表示できます。",
-    "subheadings": [],
-    "sourceFile": "chapter10-generics.md"
+    "subheadings": []
   },
   {
     "id": "ch10-04",
     "type": "chapter",
     "chapter": "第10章 ジェネリクス",
     "section": "10.4 型制約（境界のある型パラメーター）",
-    "location": "第10章 10.4節（chapter10-generics.md）",
+    "location": "第10章 10.4節",
     "keywords": [
       "型制約（境界のある型パラメーター）",
       "Comparable",
@@ -2914,15 +2817,14 @@
       "でつなぐと、"
     ],
     "summary": "ジェネリクスで使える型を、特定のクラスとそのサブクラスや、特定のインターフェイスを実装したクラスに限定したい場合があります。このような制約を付けた型パラメーターを境界のある型パラメーターと呼び、extendsキーワードを使います。 `と書くと、「TはNumber`クラスまたはそのサブクラス」という制約を課せます。",
-    "subheadings": [],
-    "sourceFile": "chapter10-generics.md"
+    "subheadings": []
   },
   {
     "id": "ch10-05",
     "type": "chapter",
     "chapter": "第10章 ジェネリクス",
     "section": "10.5 ワイルドカード",
-    "location": "第10章 10.5節（chapter10-generics.md）",
+    "location": "第10章 10.5節",
     "keywords": [
       "ワイルドカード",
       "List",
@@ -2941,15 +2843,14 @@
       "extends"
     ],
     "summary": "ワイルドカードが必要になる理由から見ていきます。 IntegerはNumberのサブクラスなので、Number型の変数にはIntegerの値を代入できます。 ところが、List型の引数にListを渡すと、コンパイルエラーになります。 もし渡せたとすると、メソッドのなかでlist.add(3.14)のようにDoubleを追加でき、IntegerだけのはずのリストにDoubleが混ざってしまうからです。 そこで、…",
-    "subheadings": [],
-    "sourceFile": "chapter10-generics.md"
+    "subheadings": []
   },
   {
     "id": "ch10-06",
     "type": "chapter",
     "chapter": "第10章 ジェネリクス",
     "section": "10.6 var型推論とジェネリクス",
-    "location": "第10章 10.6節（chapter10-generics.md）",
+    "location": "第10章 10.6節",
     "keywords": [
       "var型推論とジェネリクス",
       "var型推論の基本概念",
@@ -2980,15 +2881,14 @@
       "可読性の向上とトレードオフ",
       "ジェネリクスとvarの組み合わせ",
       "var型推論の実践的な判断基準"
-    ],
-    "sourceFile": "chapter10-generics.md"
+    ]
   },
   {
     "id": "ch10-07",
     "type": "chapter",
     "chapter": "第10章 ジェネリクス",
     "section": "10.7 よくあるエラーと対処法",
-    "location": "第10章 10.7節（chapter10-generics.md）",
+    "location": "第10章 10.7節",
     "keywords": [
       "よくあるエラーと対処法",
       "ClassCastException",
@@ -3005,15 +2905,14 @@
       "null"
     ],
     "summary": "ジェネリクスに関するエラーの多くは、コンパイル時の警告やエラーとして報告されます。警告を無視せずに読むことが、実行時のClassCastExceptionを防ぐ近道です。本章の内容に関連して出会いやすいエラーは次のとおりです。",
-    "subheadings": [],
-    "sourceFile": "chapter10-generics.md"
+    "subheadings": []
   },
   {
     "id": "ch10-08",
     "type": "chapter",
     "chapter": "第10章 ジェネリクス",
     "section": "10.8 まとめ",
-    "location": "第10章 10.8節（chapter10-generics.md）",
+    "location": "第10章 10.8節",
     "keywords": [
       "まとめ",
       "List",
@@ -3025,15 +2924,14 @@
       "Integer"
     ],
     "summary": "コレクションを使うときは、Listのように必ず型引数を書き、型引数のないraw typeを使いません。 まず身につけたいのは、標準ライブラリのListやMapのような型を読んで使えることです。 型パラメーターを持つクラスやメソッドを自分で書くのは、同じ処理を型ごとに書き分けそうになったときで十分です。 中でdoubleValue()のように特定の型のメソッドを呼びたいなら、`のように境界を付けます。 リストを引数で受け取るときは、…",
-    "subheadings": [],
-    "sourceFile": "chapter10-generics.md"
+    "subheadings": []
   },
   {
     "id": "ch10-09",
     "type": "chapter",
     "chapter": "第10章 ジェネリクス",
     "section": "10.9 章末演習",
-    "location": "第10章 10.9節（chapter10-generics.md）",
+    "location": "第10章 10.9節",
     "keywords": [
       "章末演習",
       "演習課題へのアクセス",
@@ -3049,15 +2947,14 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ],
-    "sourceFile": "chapter10-generics.md"
+    ]
   },
   {
     "id": "ch11-01",
     "type": "chapter",
     "chapter": "第11章 ラムダ式と関数型インターフェイス",
     "section": "11.1 匿名クラスからラムダ式へ",
-    "location": "第11章 11.1節（chapter11-lambda-and-functional-interfaces.md）",
+    "location": "第11章 11.1節",
     "keywords": [
       "匿名クラスからラムダ式へ",
       "ラムダ式への第一歩：簡単な例から始める",
@@ -3078,15 +2975,14 @@
     "summary": "C言語のqsort関数で配列を並べ替えるときは、2つの要素を比べる関数を自分で書き、その関数ポインターをqsortに渡しました。 並べ替えの手順はqsortが持ち、比べ方だけを呼び出す側が渡すわけです。 Javaには関数ポインターがありません。 では、Javaでは処理をどのように渡すのでしょうか。",
     "subheadings": [
       "ラムダ式への第一歩：簡単な例から始める"
-    ],
-    "sourceFile": "chapter11-lambda-and-functional-interfaces.md"
+    ]
   },
   {
     "id": "ch11-02",
     "type": "chapter",
     "chapter": "第11章 ラムダ式と関数型インターフェイス",
     "section": "11.2 関数型インターフェイス",
-    "location": "第11章 11.2節（chapter11-lambda-and-functional-interfaces.md）",
+    "location": "第11章 11.2節",
     "keywords": [
       "関数型インターフェイス",
       "ラムダ式の構文バリエーション",
@@ -3119,15 +3015,14 @@
       "Comparatorによる並べ替え",
       "java.util.function パッケージ",
       "関数の合成"
-    ],
-    "sourceFile": "chapter11-lambda-and-functional-interfaces.md"
+    ]
   },
   {
     "id": "ch11-03",
     "type": "chapter",
     "chapter": "第11章 ラムダ式と関数型インターフェイス",
     "section": "11.3 メソッド参照",
-    "location": "第11章 11.3節（chapter11-lambda-and-functional-interfaces.md）",
+    "location": "第11章 11.3節",
     "keywords": [
       "メソッド参照",
       "ラムダ式とメソッド参照の比較",
@@ -3150,15 +3045,14 @@
     "summary": "ラムダ式が既存のメソッドを呼び出すだけの場合、メソッド参照（Method Reference）という、さらに簡潔な記法が使えます。クラス名::メソッド名や変数名::メソッド名（変数はオブジェクトを指すもの）のように記述します。",
     "subheadings": [
       "ラムダ式とメソッド参照の比較"
-    ],
-    "sourceFile": "chapter11-lambda-and-functional-interfaces.md"
+    ]
   },
   {
     "id": "ch11-04",
     "type": "chapter",
     "chapter": "第11章 ラムダ式と関数型インターフェイス",
     "section": "11.4 ラムダ式の応用例",
-    "location": "第11章 11.4節（chapter11-lambda-and-functional-interfaces.md）",
+    "location": "第11章 11.4節",
     "keywords": [
       "ラムダ式の応用例",
       "スレッドの生成と実行",
@@ -3185,15 +3079,14 @@
       "スレッドの生成と実行",
       "スレッドプールへのタスクの受け渡し",
       "データバリデーション処理の関数型実装"
-    ],
-    "sourceFile": "chapter11-lambda-and-functional-interfaces.md"
+    ]
   },
   {
     "id": "ch11-05",
     "type": "chapter",
     "chapter": "第11章 ラムダ式と関数型インターフェイス",
     "section": "11.5 関数型プログラミングの実践例 {.advanced}",
-    "location": "第11章 11.5節（chapter11-lambda-and-functional-interfaces.md）",
+    "location": "第11章 11.5節",
     "keywords": [
       "関数型プログラミングの実践例 {.advanced}",
       "Strategy",
@@ -3204,15 +3097,14 @@
       "高階関数"
     ],
     "summary": "振る舞いを関数として受け取る高階関数を使えば、Strategyパターンやファクトリのような設計パターンも、振る舞いごとのクラスを作らずに書けます。 ラムダ式が深く入れ子になったら名前を付けたメソッドに分けてメソッド参照で渡し、外の変数を書き換えずに結果を戻り値で返すと、処理を読みやすく保てます。 詳しい説明とコード例は付録C「オブジェクト指向と言語機能の発展的な内容」の「関数型プログラミングの実践例」にあります。 付録Cでは、…",
-    "subheadings": [],
-    "sourceFile": "chapter11-lambda-and-functional-interfaces.md"
+    "subheadings": []
   },
   {
     "id": "ch11-06",
     "type": "chapter",
     "chapter": "第11章 ラムダ式と関数型インターフェイス",
     "section": "11.6 よくあるエラーと対処法",
-    "location": "第11章 11.6節（chapter11-lambda-and-functional-interfaces.md）",
+    "location": "第11章 11.6節",
     "keywords": [
       "よくあるエラーと対処法",
       "Function",
@@ -3223,15 +3115,14 @@
       "return"
     ],
     "summary": "ラムダ式は短く書ける反面、型が省略されているため、エラーメッセージがわかりにくくなることがあります。本章の内容に関連して出会いやすいエラーは次のとおりです。",
-    "subheadings": [],
-    "sourceFile": "chapter11-lambda-and-functional-interfaces.md"
+    "subheadings": []
   },
   {
     "id": "ch11-07",
     "type": "chapter",
     "chapter": "第11章 ラムダ式と関数型インターフェイス",
     "section": "11.7 まとめ",
-    "location": "第11章 11.7節（chapter11-lambda-and-functional-interfaces.md）",
+    "location": "第11章 11.7節",
     "keywords": [
       "まとめ",
       "Comparator",
@@ -3245,15 +3136,14 @@
       "Comparator.comparing"
     ],
     "summary": "ラムダ式を書けるのは、関数型インターフェイスの型が求められる場所です。 自分でインターフェイスを定義する前に、Function・Predicate・Consumer・Supplierなどの標準のインターフェイスで足りるかを確かめます。 既存のメソッドを呼ぶだけなら、ラムダ式よりメソッド参照のほうが短く書けます。 ラムダ式の本体が入れ子になって読みにくくなったら、処理に名前を付けたメソッドに分け、メソッド参照で渡します。…",
-    "subheadings": [],
-    "sourceFile": "chapter11-lambda-and-functional-interfaces.md"
+    "subheadings": []
   },
   {
     "id": "ch11-08",
     "type": "chapter",
     "chapter": "第11章 ラムダ式と関数型インターフェイス",
     "section": "11.8 章末演習",
-    "location": "第11章 11.8節（chapter11-lambda-and-functional-interfaces.md）",
+    "location": "第11章 11.8節",
     "keywords": [
       "章末演習",
       "演習課題へのアクセス",
@@ -3278,15 +3168,14 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ],
-    "sourceFile": "chapter11-lambda-and-functional-interfaces.md"
+    ]
   },
   {
     "id": "ch12-01",
     "type": "chapter",
     "chapter": "第12章 Stream APIと高度なコレクション操作",
     "section": "12.1 Stream APIによる現代的なコレクション操作",
-    "location": "第12章 12.1節（chapter12-advanced-collections.md）",
+    "location": "第12章 12.1節",
     "keywords": [
       "Stream APIによる現代的なコレクション操作",
       "なぜStream APIが必要なのか？",
@@ -3323,15 +3212,14 @@
       "数値のストリーム",
       "sortedによる並べ替え",
       "組み合わせた例"
-    ],
-    "sourceFile": "chapter12-advanced-collections.md"
+    ]
   },
   {
     "id": "ch12-02",
     "type": "chapter",
     "chapter": "第12章 Stream APIと高度なコレクション操作",
     "section": "12.2 Optional型による安全なnull処理",
-    "location": "第12章 12.2節（chapter12-advanced-collections.md）",
+    "location": "第12章 12.2節",
     "keywords": [
       "Optional型による安全なnull処理",
       "null参照の問題",
@@ -3367,15 +3255,14 @@
       "Optionalの変換操作",
       "Stream APIとの連携",
       "実践的な使用例"
-    ],
-    "sourceFile": "chapter12-advanced-collections.md"
+    ]
   },
   {
     "id": "ch12-03",
     "type": "chapter",
     "chapter": "第12章 Stream APIと高度なコレクション操作",
     "section": "12.3 並列ストリームによるパフォーマンス向上",
-    "location": "第12章 12.3節（chapter12-advanced-collections.md）",
+    "location": "第12章 12.3節",
     "keywords": [
       "並列ストリームによるパフォーマンス向上",
       "マルチコア時代のプログラミング",
@@ -3407,15 +3294,14 @@
       "並列ストリームの内部動作 {.advanced}",
       "並列ストリームの注意点",
       "並列ストリームを使うとよい場合"
-    ],
-    "sourceFile": "chapter12-advanced-collections.md"
+    ]
   },
   {
     "id": "ch12-04",
     "type": "chapter",
     "chapter": "第12章 Stream APIと高度なコレクション操作",
     "section": "12.4 高度なStream操作",
-    "location": "第12章 12.4節（chapter12-advanced-collections.md）",
+    "location": "第12章 12.4節",
     "keywords": [
       "高度なStream操作",
       "flatMapによる複雑なデータ変換",
@@ -3451,15 +3337,14 @@
       "早期終了操作の活用",
       "実用的なtoArray操作",
       "複雑な処理パイプラインの実装 {.advanced}"
-    ],
-    "sourceFile": "chapter12-advanced-collections.md"
+    ]
   },
   {
     "id": "ch12-05",
     "type": "chapter",
     "chapter": "第12章 Stream APIと高度なコレクション操作",
     "section": "12.5 よくあるエラーと対処法",
-    "location": "第12章 12.5節（chapter12-advanced-collections.md）",
+    "location": "第12章 12.5節",
     "keywords": [
       "よくあるエラーと対処法",
       "API",
@@ -3480,15 +3365,14 @@
       "Files.readString"
     ],
     "summary": "Stream APIのエラーは、コンパイルエラーよりも、実行はできるのに期待した結果にならない誤りとして現れることが多いです。本章の内容に関連して出会いやすい誤りは次のとおりです。",
-    "subheadings": [],
-    "sourceFile": "chapter12-advanced-collections.md"
+    "subheadings": []
   },
   {
     "id": "ch12-06",
     "type": "chapter",
     "chapter": "第12章 Stream APIと高度なコレクション操作",
     "section": "12.6 まとめ",
-    "location": "第12章 12.6節（chapter12-advanced-collections.md）",
+    "location": "第12章 12.6節",
     "keywords": [
       "まとめ",
       "Optional",
@@ -3497,15 +3381,14 @@
       "orElseThrow"
     ],
     "summary": "forループとif文で書いた処理が入れ子になり、何をしたいのかが読み取りにくくなったら、Streamのパイプラインに書き換えます。 短い処理はどちらで書いてもかまいません。 途中でループを抜ける処理や検査例外を投げる処理、添え字を使う処理、外の変数を書き換える処理はfor文のままにします。 値が見つからないことのある結果を返すメソッドは、戻り値の型をOptionalにします。 ただしOptionalはフィールドや引数には使わず、…",
-    "subheadings": [],
-    "sourceFile": "chapter12-advanced-collections.md"
+    "subheadings": []
   },
   {
     "id": "ch12-07",
     "type": "chapter",
     "chapter": "第12章 Stream APIと高度なコレクション操作",
     "section": "12.7 章末演習",
-    "location": "第12章 12.7節（chapter12-advanced-collections.md）",
+    "location": "第12章 12.7節",
     "keywords": [
       "章末演習",
       "演習課題へのアクセス",
@@ -3529,15 +3412,14 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ],
-    "sourceFile": "chapter12-advanced-collections.md"
+    ]
   },
   {
     "id": "ch13-01",
     "type": "chapter",
     "chapter": "第13章 例外処理",
     "section": "13.1 エラーの種類と対処法",
-    "location": "第13章 13.1節（chapter13-exception-handling.md）",
+    "location": "第13章 13.1節",
     "keywords": [
       "エラーの種類と対処法",
       "ソフトウェアの信頼性とエラー処理",
@@ -3550,15 +3432,14 @@
     "summary": "C言語では、fopenでファイルを開けなかったことを、戻り値のNULLで知らせます。 戻り値を確かめ忘れたまま、そのNULLをfgetsなどに渡すと、多くの環境ではセグメンテーション違反でプログラムが止まります。 止まるのは失敗したfopenの行ではなく、あとでポインターを使った行なので、原因を探すのに手間がかかります。 errnoでエラーを伝える関数も同じです。 呼び出し側が確かめなければ、エラーに気づかないまま処理が進みます。…",
     "subheadings": [
       "ソフトウェアの信頼性とエラー処理"
-    ],
-    "sourceFile": "chapter13-exception-handling.md"
+    ]
   },
   {
     "id": "ch13-02",
     "type": "chapter",
     "chapter": "第13章 例外処理",
     "section": "13.2 例外処理の基本：try-catch-finally",
-    "location": "第13章 13.2節（chapter13-exception-handling.md）",
+    "location": "第13章 13.2節",
     "keywords": [
       "例外処理の基本：try-catch-finally",
       "try-catchブロック",
@@ -3585,15 +3466,14 @@
       "try-catchブロック",
       "finallyブロック",
       "try-with-resources文（推奨）"
-    ],
-    "sourceFile": "chapter13-exception-handling.md"
+    ]
   },
   {
     "id": "ch13-03",
     "type": "chapter",
     "chapter": "第13章 例外処理",
     "section": "13.3 検査例外と非検査例外",
-    "location": "第13章 13.3節（chapter13-exception-handling.md）",
+    "location": "第13章 13.3節",
     "keywords": [
       "検査例外と非検査例外",
       "例外クラスの階層構造",
@@ -3622,15 +3502,14 @@
       "非検査例外（Unchecked Exception）",
       "オーバーライドとthrows",
       "ラムダ式のなかの検査例外"
-    ],
-    "sourceFile": "chapter13-exception-handling.md"
+    ]
   },
   {
     "id": "ch13-04",
     "type": "chapter",
     "chapter": "第13章 例外処理",
     "section": "13.4 独自例外と例外の連鎖",
-    "location": "第13章 13.4節（chapter13-exception-handling.md）",
+    "location": "第13章 13.4節",
     "keywords": [
       "独自例外と例外の連鎖",
       "独自例外の作成とスロー",
@@ -3652,15 +3531,14 @@
     "subheadings": [
       "独自例外の作成とスロー",
       "例外の連鎖（Exception Chaining）"
-    ],
-    "sourceFile": "chapter13-exception-handling.md"
+    ]
   },
   {
     "id": "ch13-05",
     "type": "chapter",
     "chapter": "第13章 例外処理",
     "section": "13.5 実践的な例外処理パターン",
-    "location": "第13章 13.5節（chapter13-exception-handling.md）",
+    "location": "第13章 13.5節",
     "keywords": [
       "実践的な例外処理パターン",
       "リトライパターン（一時的な障害への対処）",
@@ -3687,15 +3565,14 @@
       "リトライパターン（一時的な障害への対処）",
       "失敗が続いたら呼び出しを止める",
       "例外の集約と報告"
-    ],
-    "sourceFile": "chapter13-exception-handling.md"
+    ]
   },
   {
     "id": "ch13-06",
     "type": "chapter",
     "chapter": "第13章 例外処理",
     "section": "13.6 リソース管理の実践例",
-    "location": "第13章 13.6節（chapter13-exception-handling.md）",
+    "location": "第13章 13.6節",
     "keywords": [
       "リソース管理の実践例",
       "複数リソースのtry-with-resources",
@@ -3716,15 +3593,14 @@
     "subheadings": [
       "複数リソースのtry-with-resources",
       "カスタムAutoCloseableの実装"
-    ],
-    "sourceFile": "chapter13-exception-handling.md"
+    ]
   },
   {
     "id": "ch13-07",
     "type": "chapter",
     "chapter": "第13章 例外処理",
     "section": "13.7 例外処理とログ記録",
-    "location": "第13章 13.7節（chapter13-exception-handling.md）",
+    "location": "第13章 13.7節",
     "keywords": [
       "例外処理とログ記録",
       "効果的なログレベルの選択",
@@ -3742,15 +3618,14 @@
     "subheadings": [
       "効果的なログレベルの選択",
       "例外情報の構造化記録 {.advanced}"
-    ],
-    "sourceFile": "chapter13-exception-handling.md"
+    ]
   },
   {
     "id": "ch13-08",
     "type": "chapter",
     "chapter": "第13章 例外処理",
     "section": "13.8 業務アプリケーションでの例外設計",
-    "location": "第13章 13.8節（chapter13-exception-handling.md）",
+    "location": "第13章 13.8節",
     "keywords": [
       "業務アプリケーションでの例外設計",
       "ビジネス例外とシステム例外の分離",
@@ -3770,15 +3645,14 @@
       "ビジネス例外とシステム例外の分離",
       "エラーコードとメッセージの管理",
       "例外処理戦略の実装例 {.advanced}"
-    ],
-    "sourceFile": "chapter13-exception-handling.md"
+    ]
   },
   {
     "id": "ch13-09",
     "type": "chapter",
     "chapter": "第13章 例外処理",
     "section": "13.9 例外処理のベストプラクティス",
-    "location": "第13章 13.9節（chapter13-exception-handling.md）",
+    "location": "第13章 13.9節",
     "keywords": [
       "例外処理のベストプラクティス",
       "Exception",
@@ -3787,15 +3661,14 @@
       "try"
     ],
     "summary": "ここまでの内容から、例外処理で守りたい心がけをまとめます。",
-    "subheadings": [],
-    "sourceFile": "chapter13-exception-handling.md"
+    "subheadings": []
   },
   {
     "id": "ch13-10",
     "type": "chapter",
     "chapter": "第13章 例外処理",
     "section": "13.10 よくあるエラーと対処法",
-    "location": "第13章 13.10節（chapter13-exception-handling.md）",
+    "location": "第13章 13.10節",
     "keywords": [
       "よくあるエラーと対処法",
       "catch文",
@@ -3804,15 +3677,14 @@
       "e.printStackTrace"
     ],
     "summary": "例外処理の誤りは、コンパイルエラーにならず、障害が起きたときに原因を追えなくなるという形で表面化します。本章の内容に関連して出会いやすい誤りは次のとおりです。",
-    "subheadings": [],
-    "sourceFile": "chapter13-exception-handling.md"
+    "subheadings": []
   },
   {
     "id": "ch13-11",
     "type": "chapter",
     "chapter": "第13章 例外処理",
     "section": "13.11 まとめ",
-    "location": "第13章 13.11節（chapter13-exception-handling.md）",
+    "location": "第13章 13.11節",
     "keywords": [
       "まとめ",
       "上巻を終えるにあたって",
@@ -3825,15 +3697,14 @@
     "summary": "例外を受け止めるか呼び出し元に伝えるかに迷ったら、そのメソッドで意味のある対処ができるかを考えます。 対処できる具体的な例外だけをcatchし、対処できないものはthrowsで呼び出し元に伝えます。 自分で例外のクラスを作るときは、利用者に伝えて対処できる誤りなら検査例外、コードを直すべき誤りなら非検査例外にします。 別の例外に包み直すときは、元の例外を原因として渡します。 ログは、…",
     "subheadings": [
       "上巻を終えるにあたって"
-    ],
-    "sourceFile": "chapter13-exception-handling.md"
+    ]
   },
   {
     "id": "ch13-12",
     "type": "chapter",
     "chapter": "第13章 例外処理",
     "section": "13.12 章末演習",
-    "location": "第13章 13.12節（chapter13-exception-handling.md）",
+    "location": "第13章 13.12節",
     "keywords": [
       "章末演習",
       "演習課題へのアクセス",
@@ -3853,15 +3724,14 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ],
-    "sourceFile": "chapter13-exception-handling.md"
+    ]
   },
   {
     "id": "ch14-01",
     "type": "chapter",
     "chapter": "第14章 ファイルI/O",
     "section": "14.1 ファイルI/Oの基礎とストリーム",
-    "location": "第14章 14.1節（chapter14-file-io.md）",
+    "location": "第14章 14.1節",
     "keywords": [
       "ファイルI/Oの基礎とストリーム",
       "try-with-resourcesでストリームを閉じる",
@@ -3890,15 +3760,14 @@
     "summary": "プログラムが外部のファイルとデータをやり取りすることをファイル入出力（I/O）と呼びます。Javaでは、このデータの流れをストリーム（Stream）という統一された概念で扱います。 ファイルなどからプログラムへデータを読み込む流れを入力ストリーム、プログラムからファイルなどへデータを書き出す流れを出力ストリームと呼びます。",
     "subheadings": [
       "try-with-resourcesでストリームを閉じる"
-    ],
-    "sourceFile": "chapter14-file-io.md"
+    ]
   },
   {
     "id": "ch14-02",
     "type": "chapter",
     "chapter": "第14章 ファイルI/O",
     "section": "14.2 テキストファイルの読み書き",
-    "location": "第14章 14.2節（chapter14-file-io.md）",
+    "location": "第14章 14.2節",
     "keywords": [
       "テキストファイルの読み書き",
       "テキストファイルの読み込み",
@@ -3931,15 +3800,14 @@
       "Scannerクラスによる柔軟な入力処理",
       "テキストファイルの書き込み",
       "文字エンコーディングの指定"
-    ],
-    "sourceFile": "chapter14-file-io.md"
+    ]
   },
   {
     "id": "ch14-03",
     "type": "chapter",
     "chapter": "第14章 ファイルI/O",
     "section": "14.3 バイナリファイルの読み書き",
-    "location": "第14章 14.3節（chapter14-file-io.md）",
+    "location": "第14章 14.3節",
     "keywords": [
       "バイナリファイルの読み書き",
       "ストリームを重ねて機能を組み合わせる",
@@ -3969,15 +3837,14 @@
     "summary": "画像やゲームのセーブデータのように、文字ではないデータを収めたファイルをバイナリファイルと呼びます。 バイナリファイルはバイトストリームで読み書きしますが、FileOutputStreamのwriteが書けるのはバイトだけです。 intやdoubleなどのプリミティブ型の値を、文字列に変換せずにそのまま保存するには、値をバイト列に分けるDataOutputStreamを使います。 読み戻すときは、…",
     "subheadings": [
       "ストリームを重ねて機能を組み合わせる"
-    ],
-    "sourceFile": "chapter14-file-io.md"
+    ]
   },
   {
     "id": "ch14-04",
     "type": "chapter",
     "chapter": "第14章 ファイルI/O",
     "section": "14.4 オブジェクトの直列化（シリアライズ） {.advanced}",
-    "location": "第14章 14.4節（chapter14-file-io.md）",
+    "location": "第14章 14.4節",
     "keywords": [
       "オブジェクトの直列化（シリアライズ） {.advanced}",
       "CSV",
@@ -3989,15 +3856,14 @@
       "transient"
     ],
     "summary": "オブジェクトの状態をそのままバイト列にして保存するしくみを直列化、バイト列からオブジェクトを復元することを非直列化と呼びます。 Serializableインターフェイスを実装したクラスのオブジェクトをObjectOutputStreamで書き、ObjectInputStreamで読み戻します。 パスワードのように保存したくないフィールドにはtransientを付けます。 ただし、…",
-    "subheadings": [],
-    "sourceFile": "chapter14-file-io.md"
+    "subheadings": []
   },
   {
     "id": "ch14-05",
     "type": "chapter",
     "chapter": "第14章 ファイルI/O",
     "section": "14.5 ファイルシステムの操作（NIO.2）",
-    "location": "第14章 14.5節（chapter14-file-io.md）",
+    "location": "第14章 14.5節",
     "keywords": [
       "ファイルシステムの操作（NIO.2）",
       "File",
@@ -4015,15 +3881,14 @@
       "Files.delete"
     ],
     "summary": "Java 7で導入されたjava.nio.fileパッケージ（NIO.2）を使うと、ファイルやディレクトリをPathで表し、Filesクラスのメソッドで簡潔に操作できます。 古いコードでは、PathをPaths.getで作っていることがあります。 本書ではPath.ofを使います。",
-    "subheadings": [],
-    "sourceFile": "chapter14-file-io.md"
+    "subheadings": []
   },
   {
     "id": "ch14-06",
     "type": "chapter",
     "chapter": "第14章 ファイルI/O",
     "section": "14.6 実践的なファイル処理例",
-    "location": "第14章 14.6節（chapter14-file-io.md）",
+    "location": "第14章 14.6節",
     "keywords": [
       "実践的なファイル処理例",
       "CSVファイルの処理",
@@ -4037,15 +3902,14 @@
     "summary": "CSV（Comma-Separated Values）形式は、表計算データやデータベースのエクスポート・インポートでよく使われるテキスト形式です。 自分のプログラムが書き出し、値にカンマや改行を含めないと決めたCSVなら、標準ライブラリとsplit(\",\")で読めます。 Excelやほかのシステムが作ったCSVは、引用符やBOMが入りうるので、第26章のようにApache Commons CSVなどのライブラリで読みます。 次は、…",
     "subheadings": [
       "CSVファイルの処理"
-    ],
-    "sourceFile": "chapter14-file-io.md"
+    ]
   },
   {
     "id": "ch14-07",
     "type": "chapter",
     "chapter": "第14章 ファイルI/O",
     "section": "14.7 GUIでのファイル選択：JFileChooser",
-    "location": "第14章 14.7節（chapter14-file-io.md）",
+    "location": "第14章 14.7節",
     "keywords": [
       "GUIでのファイル選択：JFileChooser",
       "File",
@@ -4058,15 +3922,14 @@
       "SwingUtilities.invokeLater"
     ],
     "summary": "GUIのアプリケーションでユーザーにファイルを選択させるには、SwingのJFileChooserを使います。 JFileChooserが返すのは、NIO.2より前からあるjava.io.Fileクラスのオブジェクトです。 本章のFilesのメソッドで使うときは、toPath()でPathに変換します。 Swingを使ったGUIプログラミングは第17章「GUIプログラミングの基礎」から学びます。 ここでは、…",
-    "subheadings": [],
-    "sourceFile": "chapter14-file-io.md"
+    "subheadings": []
   },
   {
     "id": "ch14-08",
     "type": "chapter",
     "chapter": "第14章 ファイルI/O",
     "section": "14.8 Text Blocks：複数行の文字列を読みやすく書く",
-    "location": "第14章 14.8節（chapter14-file-io.md）",
+    "location": "第14章 14.8節",
     "keywords": [
       "Text Blocks：複数行の文字列を読みやすく書く",
       "従来の文字列連結の問題点",
@@ -4095,15 +3958,14 @@
       "エスケープシーケンスの簡略化",
       "実践例：構造化データの生成と保存 {.advanced}",
       "Text Blocksのベストプラクティス"
-    ],
-    "sourceFile": "chapter14-file-io.md"
+    ]
   },
   {
     "id": "ch14-09",
     "type": "chapter",
     "chapter": "第14章 ファイルI/O",
     "section": "14.9 よくあるエラーと対処法",
-    "location": "第14章 14.9節（chapter14-file-io.md）",
+    "location": "第14章 14.9節",
     "keywords": [
       "よくあるエラーと対処法",
       "Path",
@@ -4112,15 +3974,14 @@
       "OutOfMemoryError"
     ],
     "summary": "ファイルI/Oのエラーの多くは、プログラムの外にあるファイルシステムやOSの状態が原因で起こります。そのため、開発した環境では動いたのに、別の環境では動かないという形で現れることがあります。本章の内容に関連して出会いやすい問題は次のとおりです。",
-    "subheadings": [],
-    "sourceFile": "chapter14-file-io.md"
+    "subheadings": []
   },
   {
     "id": "ch14-10",
     "type": "chapter",
     "chapter": "第14章 ファイルI/O",
     "section": "14.10 まとめ",
-    "location": "第14章 14.10節（chapter14-file-io.md）",
+    "location": "第14章 14.10節",
     "keywords": [
       "まとめ",
       "BufferedReader",
@@ -4138,15 +3999,14 @@
       "try-with-resources"
     ],
     "summary": "ファイルを扱うときは、まず中身がテキストかバイナリかで、文字ストリームとバイトストリームのどちらを使うかを決めます。 テキストの読み書きでは、文字コードの指定が欠かせません。 小さなファイルはFiles.readAllLinesとFiles.writeStringで読み書きし、大きなファイルはOutOfMemoryErrorにならないようBufferedReaderで1行ずつ読みます。 データを保存する形式を自分で決めるときは、…",
-    "subheadings": [],
-    "sourceFile": "chapter14-file-io.md"
+    "subheadings": []
   },
   {
     "id": "ch14-11",
     "type": "chapter",
     "chapter": "第14章 ファイルI/O",
     "section": "14.11 章末演習",
-    "location": "第14章 14.11節（chapter14-file-io.md）",
+    "location": "第14章 14.11節",
     "keywords": [
       "章末演習",
       "演習課題へのアクセス",
@@ -4175,15 +4035,14 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ],
-    "sourceFile": "chapter14-file-io.md"
+    ]
   },
   {
     "id": "ch15-01",
     "type": "chapter",
     "chapter": "第15章 マルチスレッドプログラミング",
     "section": "15.1 並行処理の世界への招待",
-    "location": "第15章 15.1節（chapter15-multithreading.md）",
+    "location": "第15章 15.1節",
     "keywords": [
       "並行処理の世界への招待",
       "なぜマルチスレッドが必要なのか",
@@ -4198,15 +4057,14 @@
       "なぜマルチスレッドが必要なのか",
       "身近な例で理解する並行処理",
       "Javaでの簡単な例"
-    ],
-    "sourceFile": "chapter15-multithreading.md"
+    ]
   },
   {
     "id": "ch15-02",
     "type": "chapter",
     "chapter": "第15章 マルチスレッドプログラミング",
     "section": "15.2 マルチスレッドプログラミングの基礎",
-    "location": "第15章 15.2節（chapter15-multithreading.md）",
+    "location": "第15章 15.2節",
     "keywords": [
       "マルチスレッドプログラミングの基礎",
       "マルチスレッドが役立つ場面",
@@ -4232,15 +4090,14 @@
       "マルチスレッドが役立つ場面",
       "スレッドの作成と実行",
       "Runnableインターフェイスの実装（推奨）"
-    ],
-    "sourceFile": "chapter15-multithreading.md"
+    ]
   },
   {
     "id": "ch15-03",
     "type": "chapter",
     "chapter": "第15章 マルチスレッドプログラミング",
     "section": "15.3 共有リソースと同期制御",
-    "location": "第15章 15.3節（chapter15-multithreading.md）",
+    "location": "第15章 15.3節",
     "keywords": [
       "共有リソースと同期制御",
       "synchronizedによる排他制御",
@@ -4274,15 +4131,14 @@
       "Atomicクラスによるロックフリーなアトミック操作",
       "並行処理用のコレクション",
       "スレッドセーフにする方法の整理"
-    ],
-    "sourceFile": "chapter15-multithreading.md"
+    ]
   },
   {
     "id": "ch15-04",
     "type": "chapter",
     "chapter": "第15章 マルチスレッドプログラミング",
     "section": "15.4 Executorフレームワークと非同期処理",
-    "location": "第15章 15.4節（chapter15-multithreading.md）",
+    "location": "第15章 15.4節",
     "keywords": [
       "Executorフレームワークと非同期処理",
       "ExecutorServiceとスレッドプール",
@@ -4313,15 +4169,14 @@
       "スレッドプールの設計 {.advanced}",
       "FutureとCallableを使った非同期処理",
       "CompletableFutureによる非同期処理"
-    ],
-    "sourceFile": "chapter15-multithreading.md"
+    ]
   },
   {
     "id": "ch15-05",
     "type": "chapter",
     "chapter": "第15章 マルチスレッドプログラミング",
     "section": "15.5 スレッド間の協調",
-    "location": "第15章 15.5節（chapter15-multithreading.md）",
+    "location": "第15章 15.5節",
     "keywords": [
       "スレッド間の協調",
       "プロデューサー・コンシューマーパターンの実装",
@@ -4346,15 +4201,14 @@
     "subheadings": [
       "プロデューサー・コンシューマーパターンの実装",
       "Semaphoreによる同時実行数の制限"
-    ],
-    "sourceFile": "chapter15-multithreading.md"
+    ]
   },
   {
     "id": "ch15-06",
     "type": "chapter",
     "chapter": "第15章 マルチスレッドプログラミング",
     "section": "15.6 並列化の効果を確かめる",
-    "location": "第15章 15.6節（chapter15-multithreading.md）",
+    "location": "第15章 15.6節",
     "keywords": [
       "並列化の効果を確かめる",
       "Fork/Joinフレームワーク",
@@ -4368,15 +4222,14 @@
       "Arrays.parallelSort"
     ],
     "summary": "複数のスレッドで処理を分けても、データ量や処理の内容によっては速くならないことがあります。 処理を分けて各スレッドへ受け渡す手間や、結果をまとめる手間がかかるからです。 効果は、System.nanoTime()で処理の前後の時刻を取り、実際に時間を測って確かめます（直列と並列のストリームで時間を比べる例は付録C「オブジェクト指向と言語機能の発展的な内容」の「並列ストリームの内部動作」にあります）。",
-    "subheadings": [],
-    "sourceFile": "chapter15-multithreading.md"
+    "subheadings": []
   },
   {
     "id": "ch15-07",
     "type": "chapter",
     "chapter": "第15章 マルチスレッドプログラミング",
     "section": "15.7 新しい並行処理のしくみ",
-    "location": "第15章 15.7節（chapter15-multithreading.md）",
+    "location": "第15章 15.7節",
     "keywords": [
       "新しい並行処理のしくみ",
       "仮想スレッド",
@@ -4401,15 +4254,14 @@
       "仮想スレッド",
       "構造化並行性",
       "スコープ値"
-    ],
-    "sourceFile": "chapter15-multithreading.md"
+    ]
   },
   {
     "id": "ch15-08",
     "type": "chapter",
     "chapter": "第15章 マルチスレッドプログラミング",
     "section": "15.8 よくあるエラーと対処法",
-    "location": "第15章 15.8節（chapter15-multithreading.md）",
+    "location": "第15章 15.8節",
     "keywords": [
       "よくあるエラーと対処法",
       "ExecutorService",
@@ -4424,15 +4276,14 @@
       "shutdown"
     ],
     "summary": "マルチスレッドのエラーは、実行するたびに結果が変わったり、まれにしか発生しなかったりするため、再現と原因の特定が難しいのが特徴です。本章の内容に関連して出会いやすいエラーは次のとおりです。",
-    "subheadings": [],
-    "sourceFile": "chapter15-multithreading.md"
+    "subheadings": []
   },
   {
     "id": "ch15-09",
     "type": "chapter",
     "chapter": "第15章 マルチスレッドプログラミング",
     "section": "15.9 まとめ",
-    "location": "第15章 15.9節（chapter15-multithreading.md）",
+    "location": "第15章 15.9節",
     "keywords": [
       "まとめ",
       "AtomicInteger",
@@ -4445,15 +4296,14 @@
       "count++"
     ],
     "summary": "複数のスレッドで共有するデータの守り方に迷ったら、節「スレッドセーフにする方法の整理」に挙げた順に考えます。 まず、データをスレッドごとに持たせて共有せずに済むか、不変オブジェクトにして書き換えずに済むかを検討します。 どちらも難しいときは、synchronizedによる排他制御を既定にしてください。 変数1つを増やすだけならAtomicInteger、…",
-    "subheadings": [],
-    "sourceFile": "chapter15-multithreading.md"
+    "subheadings": []
   },
   {
     "id": "ch15-10",
     "type": "chapter",
     "chapter": "第15章 マルチスレッドプログラミング",
     "section": "15.10 章末演習",
-    "location": "第15章 15.10節（chapter15-multithreading.md）",
+    "location": "第15章 15.10節",
     "keywords": [
       "章末演習",
       "演習課題へのアクセス",
@@ -4477,15 +4327,14 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ],
-    "sourceFile": "chapter15-multithreading.md"
+    ]
   },
   {
     "id": "ch16-01",
     "type": "chapter",
     "chapter": "第16章 ネットワークプログラミング",
     "section": "16.1 はじめに",
-    "location": "第16章 16.1節（chapter16-network-programming.md）",
+    "location": "第16章 16.1節",
     "keywords": [
       "はじめに",
       "UDP",
@@ -4493,15 +4342,14 @@
       "ネットワークプログラミング"
     ],
     "summary": "本章では、受け取った文字列をそのまま返すエコーサーバーからはじめ、第15章のスレッドプールを使って複数のクライアントを同時に扱うサーバーへ進みます。 続いて、Webのサーバーに要求を送るHTTPクライアント、UDPの通信、複数人で話せるチャットを作ります。 後半で扱うのは、JSONのデータを受け取るAPIクライアントと、通信を暗号化するTLSです。 ふだん使うチャットアプリやオンラインゲームも、…",
-    "subheadings": [],
-    "sourceFile": "chapter16-network-programming.md"
+    "subheadings": []
   },
   {
     "id": "ch16-02",
     "type": "chapter",
     "chapter": "第16章 ネットワークプログラミング",
     "section": "16.2 ネットワークプログラミングの基礎",
-    "location": "第16章 16.2節（chapter16-network-programming.md）",
+    "location": "第16章 16.2節",
     "keywords": [
       "ネットワークプログラミングの基礎",
       "TCP/IPの階層",
@@ -4529,15 +4377,14 @@
       "TCPとUDP",
       "IPアドレスとポート番号",
       "ソケットとクライアント・サーバー"
-    ],
-    "sourceFile": "chapter16-network-programming.md"
+    ]
   },
   {
     "id": "ch16-03",
     "type": "chapter",
     "chapter": "第16章 ネットワークプログラミング",
     "section": "16.3 ソケットプログラミングの基礎",
-    "location": "第16章 16.3節（chapter16-network-programming.md）",
+    "location": "第16章 16.3節",
     "keywords": [
       "ソケットプログラミングの基礎",
       "基本的なTCPクライアント",
@@ -4560,15 +4407,14 @@
     "subheadings": [
       "基本的なTCPクライアント",
       "基本的なTCPサーバー"
-    ],
-    "sourceFile": "chapter16-network-programming.md"
+    ]
   },
   {
     "id": "ch16-04",
     "type": "chapter",
     "chapter": "第16章 ネットワークプログラミング",
     "section": "16.4 マルチスレッドサーバーの実装",
-    "location": "第16章 16.4節（chapter16-network-programming.md）",
+    "location": "第16章 16.4節",
     "keywords": [
       "マルチスレッドサーバーの実装",
       "スレッドベースのサーバー",
@@ -4581,15 +4427,14 @@
     "summary": "そこで、接続ごとの処理を別のスレッドに任せ、メインのスレッドはすぐに次のaccept()へ戻るようにします。 スレッドプールを使えば、スレッドの数に上限を設けて、接続が増えてもスレッドを作りすぎないようにできます。",
     "subheadings": [
       "スレッドベースのサーバー"
-    ],
-    "sourceFile": "chapter16-network-programming.md"
+    ]
   },
   {
     "id": "ch16-05",
     "type": "chapter",
     "chapter": "第16章 ネットワークプログラミング",
     "section": "16.5 HTTPクライアントの実装",
-    "location": "第16章 16.5節（chapter16-network-programming.md）",
+    "location": "第16章 16.5節",
     "keywords": [
       "HTTPクライアントの実装",
       "HTTPプロトコルの基礎",
@@ -4616,15 +4461,14 @@
       "簡単なHTTPクライアント",
       "HttpURLConnectionの使用",
       "非同期HTTPクライアント（Java 11+） {.advanced}"
-    ],
-    "sourceFile": "chapter16-network-programming.md"
+    ]
   },
   {
     "id": "ch16-06",
     "type": "chapter",
     "chapter": "第16章 ネットワークプログラミング",
     "section": "16.6 UDP通信の実装",
-    "location": "第16章 16.6節（chapter16-network-programming.md）",
+    "location": "第16章 16.6節",
     "keywords": [
       "UDP通信の実装",
       "UDPサーバー",
@@ -4638,15 +4482,14 @@
     "subheadings": [
       "UDPサーバー",
       "UDPクライアント"
-    ],
-    "sourceFile": "chapter16-network-programming.md"
+    ]
   },
   {
     "id": "ch16-07",
     "type": "chapter",
     "chapter": "第16章 ネットワークプログラミング",
     "section": "16.7 実践的な例：チャットアプリケーション",
-    "location": "第16章 16.7節（chapter16-network-programming.md）",
+    "location": "第16章 16.7節",
     "keywords": [
       "実践的な例：チャットアプリケーション",
       "チャットサーバー",
@@ -4668,15 +4511,14 @@
     "subheadings": [
       "チャットサーバー",
       "チャットクライアント"
-    ],
-    "sourceFile": "chapter16-network-programming.md"
+    ]
   },
   {
     "id": "ch16-08",
     "type": "chapter",
     "chapter": "第16章 ネットワークプログラミング",
     "section": "16.8 JSON APIクライアントの実装",
-    "location": "第16章 16.8節（chapter16-network-programming.md）",
+    "location": "第16章 16.8節",
     "keywords": [
       "JSON APIクライアントの実装",
       "HttpClient",
@@ -4687,15 +4529,14 @@
       "readBody"
     ],
     "summary": "現代のWebアプリケーションでは、JSON形式でのデータ交換が標準的です。 JSONは、第7章の脚注で触れたとおり、{\"name\": \"田中\", \"age\": 20}のように名前と値の組でデータを書き表す文字列の形式です。 JavaでJSON APIを扱う方法を学びます。",
-    "subheadings": [],
-    "sourceFile": "chapter16-network-programming.md"
+    "subheadings": []
   },
   {
     "id": "ch16-09",
     "type": "chapter",
     "chapter": "第16章 ネットワークプログラミング",
     "section": "16.9 セキュリティの考慮事項",
-    "location": "第16章 16.9節（chapter16-network-programming.md）",
+    "location": "第16章 16.9節",
     "keywords": [
       "セキュリティの考慮事項",
       "基本的なセキュリティ対策",
@@ -4714,15 +4555,14 @@
     "subheadings": [
       "基本的なセキュリティ対策",
       "セキュアな通信の実装"
-    ],
-    "sourceFile": "chapter16-network-programming.md"
+    ]
   },
   {
     "id": "ch16-10",
     "type": "chapter",
     "chapter": "第16章 ネットワークプログラミング",
     "section": "16.10 多数の接続を1つのスレッドで扱う",
-    "location": "第16章 16.10節（chapter16-network-programming.md）",
+    "location": "第16章 16.10節",
     "keywords": [
       "多数の接続を1つのスレッドで扱う",
       "Selector",
@@ -4730,15 +4570,14 @@
       "ネットワークプログラミング"
     ],
     "summary": "本章のマルチスレッドサーバーは、接続ごとにスレッドプールのスレッドを1つ使います。 同時に接続するクライアントが数千に増えると、スレッドの数とメモリが足りなくなるのが難点です。 java.nioパッケージの、待たずにすぐ戻る（ノンブロッキング）チャネルとSelectorを使うと、1つのスレッドで多数の接続を扱えます。 Selectorが、接続の受け付けや読み取りができるようになったチャネルを教えてくれるので、…",
-    "subheadings": [],
-    "sourceFile": "chapter16-network-programming.md"
+    "subheadings": []
   },
   {
     "id": "ch16-11",
     "type": "chapter",
     "chapter": "第16章 ネットワークプログラミング",
     "section": "16.11 よくあるエラーと対処法",
-    "location": "第16章 16.11節（chapter16-network-programming.md）",
+    "location": "第16章 16.11節",
     "keywords": [
       "よくあるエラーと対処法",
       "HttpClient",
@@ -4750,15 +4589,14 @@
       "getResponseCode"
     ],
     "summary": "ネットワークプログラムでは、相手のサーバーや通信経路といった、プログラムの外の要因によってエラーが起こります。本章の内容に関連して出会いやすいエラーは次のとおりです。",
-    "subheadings": [],
-    "sourceFile": "chapter16-network-programming.md"
+    "subheadings": []
   },
   {
     "id": "ch16-12",
     "type": "chapter",
     "chapter": "第16章 ネットワークプログラミング",
     "section": "16.12 まとめ",
-    "location": "第16章 16.12節（chapter16-network-programming.md）",
+    "location": "第16章 16.12節",
     "keywords": [
       "まとめ",
       "この章の先にある技術",
@@ -4772,15 +4610,14 @@
     "summary": "通信を書くときは、まずデータが欠けてはいけないかどうかで、TCPとUDPのどちらを使うかを決めます。 Web APIのようにHTTPで話す相手なら、ソケットを直接使わずにHttpClientを使います。 HttpURLConnectionは、古いコードを読むための知識として押さえておけば十分です。 どの方法でも、接続と応答にはタイムアウトを設定し、その値は、この処理は何秒までなら待てるかという要件から決めます。…",
     "subheadings": [
       "この章の先にある技術"
-    ],
-    "sourceFile": "chapter16-network-programming.md"
+    ]
   },
   {
     "id": "ch16-13",
     "type": "chapter",
     "chapter": "第16章 ネットワークプログラミング",
     "section": "16.13 章末演習",
-    "location": "第16章 16.13節（chapter16-network-programming.md）",
+    "location": "第16章 16.13節",
     "keywords": [
       "章末演習",
       "演習課題へのアクセス",
@@ -4798,15 +4635,14 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ],
-    "sourceFile": "chapter16-network-programming.md"
+    ]
   },
   {
     "id": "ch17-01",
     "type": "chapter",
     "chapter": "第17章 GUIプログラミングの基礎",
     "section": "17.1 基本コンポーネントとレイアウト",
-    "location": "第17章 17.1節（chapter17-gui-basics.md）",
+    "location": "第17章 17.1節",
     "keywords": [
       "基本コンポーネントとレイアウト",
       "はじめてのGUIプログラム",
@@ -4838,15 +4674,14 @@
       "レイアウトマネージャーの基礎",
       "さまざまなコンポーネント",
       "パネルを使った複雑なレイアウト"
-    ],
-    "sourceFile": "chapter17-gui-basics.md"
+    ]
   },
   {
     "id": "ch17-02",
     "type": "chapter",
     "chapter": "第17章 GUIプログラミングの基礎",
     "section": "17.2 カスタムコンポーネントの作成",
-    "location": "第17章 17.2節（chapter17-gui-basics.md）",
+    "location": "第17章 17.2節",
     "keywords": [
       "カスタムコンポーネントの作成",
       "基底クラスの選択",
@@ -4870,15 +4705,14 @@
     "subheadings": [
       "基底クラスの選択",
       "paintComponent()による独自の描画"
-    ],
-    "sourceFile": "chapter17-gui-basics.md"
+    ]
   },
   {
     "id": "ch17-03",
     "type": "chapter",
     "chapter": "第17章 GUIプログラミングの基礎",
     "section": "17.3 よくあるエラーと対処法",
-    "location": "第17章 17.3節（chapter17-gui-basics.md）",
+    "location": "第17章 17.3節",
     "keywords": [
       "よくあるエラーと対処法",
       "GUI",
@@ -4898,15 +4732,14 @@
       "setEditable(false)"
     ],
     "summary": "GUIプログラムでは、例外が発生するよりも、画面が思ったとおりに表示されないという形で問題が現れることがほとんどです。本章の内容に関連して出会いやすい問題は次のとおりです。 最初の4項目は、講義でつまずく人がとくに多いものです。",
-    "subheadings": [],
-    "sourceFile": "chapter17-gui-basics.md"
+    "subheadings": []
   },
   {
     "id": "ch17-04",
     "type": "chapter",
     "chapter": "第17章 GUIプログラミングの基礎",
     "section": "17.4 まとめ",
-    "location": "第17章 17.4節（chapter17-gui-basics.md）",
+    "location": "第17章 17.4節",
     "keywords": [
       "まとめ",
       "レイアウトマネージャー",
@@ -4917,15 +4750,14 @@
       "paintComponent"
     ],
     "summary": "部品の位置は座標で決めず、レイアウトマネージャーに任せます。 上にツールバー、中央に主な表示、下にステータスバーを置く画面ならBorderLayoutを選びます。 電卓のボタンのように同じ大きさの部品を格子に並べるならGridLayout、ボタンやラベルを横に並べるだけならFlowLayoutです。 1つのレイアウトに収まらない画面は、JPanelで区画に分け、区画ごとにレイアウトを選んで組み合わせます。…",
-    "subheadings": [],
-    "sourceFile": "chapter17-gui-basics.md"
+    "subheadings": []
   },
   {
     "id": "ch17-05",
     "type": "chapter",
     "chapter": "第17章 GUIプログラミングの基礎",
     "section": "17.5 章末演習",
-    "location": "第17章 17.5節（chapter17-gui-basics.md）",
+    "location": "第17章 17.5節",
     "keywords": [
       "章末演習",
       "演習課題へのアクセス",
@@ -4938,15 +4770,14 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ],
-    "sourceFile": "chapter17-gui-basics.md"
+    ]
   },
   {
     "id": "ch18-01",
     "type": "chapter",
     "chapter": "第18章 基本的なイベント処理",
     "section": "18.1 イベント駆動プログラミングの理解",
-    "location": "第18章 18.1節（chapter18-event-basics.md）",
+    "location": "第18章 18.1節",
     "keywords": [
       "イベント駆動プログラミングの理解",
       "従来のプログラミングとの違い",
@@ -4963,15 +4794,14 @@
       "従来のプログラミングとの違い",
       "イベント処理の3要素",
       "イベントディスパッチスレッド（EDT）"
-    ],
-    "sourceFile": "chapter18-event-basics.md"
+    ]
   },
   {
     "id": "ch18-02",
     "type": "chapter",
     "chapter": "第18章 基本的なイベント処理",
     "section": "18.2 ボタンクリックの実装",
-    "location": "第18章 18.2節（chapter18-event-basics.md）",
+    "location": "第18章 18.2節",
     "keywords": [
       "ボタンクリックの実装",
       "ActionListenerの基本",
@@ -4992,15 +4822,14 @@
       "ActionListenerの基本",
       "リスナーの登録",
       "匿名クラスの使用"
-    ],
-    "sourceFile": "chapter18-event-basics.md"
+    ]
   },
   {
     "id": "ch18-03",
     "type": "chapter",
     "chapter": "第18章 基本的なイベント処理",
     "section": "18.3 ラムダ式による簡潔な記述",
-    "location": "第18章 18.3節（chapter18-event-basics.md）",
+    "location": "第18章 18.3節",
     "keywords": [
       "ラムダ式による簡潔な記述",
       "ラムダ式の導入",
@@ -5018,15 +4847,14 @@
       "ラムダ式の導入",
       "簡単なアプリケーション：挨拶プログラム",
       "状態を持つアプリケーション：カウンター"
-    ],
-    "sourceFile": "chapter18-event-basics.md"
+    ]
   },
   {
     "id": "ch18-04",
     "type": "chapter",
     "chapter": "第18章 基本的なイベント処理",
     "section": "18.4 代表的なイベントの種類",
-    "location": "第18章 18.4節（chapter18-event-basics.md）",
+    "location": "第18章 18.4節",
     "keywords": [
       "代表的なイベントの種類",
       "イベントとリスナーの対応",
@@ -5059,15 +4887,14 @@
       "ItemListenerによる選択状態の監視",
       "FocusListenerによるフォーカス管理",
       "ChangeListenerによる値の変更監視"
-    ],
-    "sourceFile": "chapter18-event-basics.md"
+    ]
   },
   {
     "id": "ch18-05",
     "type": "chapter",
     "chapter": "第18章 基本的なイベント処理",
     "section": "18.5 イベント処理のベストプラクティス",
-    "location": "第18章 18.5節（chapter18-event-basics.md）",
+    "location": "第18章 18.5節",
     "keywords": [
       "イベント処理のベストプラクティス",
       "EDT上での実行",
@@ -5094,15 +4921,14 @@
       "EDT上での実行",
       "長時間処理の回避",
       "定期的な処理：javax.swing.Timer"
-    ],
-    "sourceFile": "chapter18-event-basics.md"
+    ]
   },
   {
     "id": "ch18-06",
     "type": "chapter",
     "chapter": "第18章 基本的なイベント処理",
     "section": "18.6 よくあるエラーと対処法",
-    "location": "第18章 18.6節（chapter18-event-basics.md）",
+    "location": "第18章 18.6節",
     "keywords": [
       "よくあるエラーと対処法",
       "javax.swing",
@@ -5113,15 +4939,14 @@
       "HeadlessException"
     ],
     "summary": "イベント処理では、コンパイルエラーよりも「エラーは出ないのに期待どおりに動かない」誤りに出会いがちです。 本章の内容に関連して出会いやすいエラーと、その原因は次のとおりです。",
-    "subheadings": [],
-    "sourceFile": "chapter18-event-basics.md"
+    "subheadings": []
   },
   {
     "id": "ch18-07",
     "type": "chapter",
     "chapter": "第18章 基本的なイベント処理",
     "section": "18.7 まとめ",
-    "location": "第18章 18.7節（chapter18-event-basics.md）",
+    "location": "第18章 18.7節",
     "keywords": [
       "まとめ",
       "javax.swing",
@@ -5130,15 +4955,14 @@
       "Timer"
     ],
     "summary": "イベント処理を書くときは、まず、どの部品のどの操作に応えたいかを決め、その操作を知らせるリスナーを選びます。 ボタンならActionListener、チェックボックスやラジオボタンの選択ならItemListener、スライダーの値ならChangeListenerです。 リスナーはラムダ式で書き、中身が3行を超えたらメソッドに分けて呼びます。 イベントをまたいで覚えておく値の置き場所は、フィールドです。…",
-    "subheadings": [],
-    "sourceFile": "chapter18-event-basics.md"
+    "subheadings": []
   },
   {
     "id": "ch18-08",
     "type": "chapter",
     "chapter": "第18章 基本的なイベント処理",
     "section": "18.8 章末演習",
-    "location": "第18章 18.8節（chapter18-event-basics.md）",
+    "location": "第18章 18.8節",
     "keywords": [
       "章末演習",
       "演習課題へのアクセス",
@@ -5153,15 +4977,14 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ],
-    "sourceFile": "chapter18-event-basics.md"
+    ]
   },
   {
     "id": "ch19-01",
     "type": "chapter",
     "chapter": "第19章 高度なイベント処理パターン",
     "section": "19.1 詳細なイベント処理の実装",
-    "location": "第19章 19.1節（chapter19-event-advanced.md）",
+    "location": "第19章 19.1節",
     "keywords": [
       "詳細なイベント処理の実装",
       "マウスイベントの詳しい処理",
@@ -5185,15 +5008,14 @@
       "マウスイベントの詳しい処理",
       "キーボードイベントの高度な処理",
       "DocumentListenerによるテキスト変更の監視"
-    ],
-    "sourceFile": "chapter19-event-advanced.md"
+    ]
   },
   {
     "id": "ch19-02",
     "type": "chapter",
     "chapter": "第19章 高度なイベント処理パターン",
     "section": "19.2 カスタムイベントとObserverパターン",
-    "location": "第19章 19.2節（chapter19-event-advanced.md）",
+    "location": "第19章 19.2節",
     "keywords": [
       "カスタムイベントとObserverパターン",
       "カスタムイベントの作成",
@@ -5215,15 +5037,14 @@
     "subheadings": [
       "カスタムイベントの作成",
       "標準のしくみを使う：PropertyChangeSupport {.advanced}"
-    ],
-    "sourceFile": "chapter19-event-advanced.md"
+    ]
   },
   {
     "id": "ch19-03",
     "type": "chapter",
     "chapter": "第19章 高度なイベント処理パターン",
     "section": "19.3 ドラッグ&ドロップ {.advanced}",
-    "location": "第19章 19.3節（chapter19-event-advanced.md）",
+    "location": "第19章 19.3節",
     "keywords": [
       "ドラッグ&ドロップ {.advanced}",
       "TransferHandler",
@@ -5235,15 +5056,14 @@
       "DropTarget"
     ],
     "summary": "Swingの部品どうしのドラッグ&ドロップは、TransferHandlerで実装します。 JListやJTextAreaなどの部品は、setDragEnabled(true)でドラッグを始められます。受け取る側のTransferHandlerが、ドロップされたデータを受け入れるか（canImport）と、どう取り込むか（importData）を決めます。 デスクトップからのファイルのドロップは、…",
-    "subheadings": [],
-    "sourceFile": "chapter19-event-advanced.md"
+    "subheadings": []
   },
   {
     "id": "ch19-04",
     "type": "chapter",
     "chapter": "第19章 高度なイベント処理パターン",
     "section": "19.4 パフォーマンスの最適化",
-    "location": "第19章 19.4節（chapter19-event-advanced.md）",
+    "location": "第19章 19.4節",
     "keywords": [
       "パフォーマンスの最適化",
       "イベントの処理回数を減らす {.advanced}",
@@ -5266,15 +5086,14 @@
     "subheadings": [
       "イベントの処理回数を減らす {.advanced}",
       "SwingWorkerによる非同期処理"
-    ],
-    "sourceFile": "chapter19-event-advanced.md"
+    ]
   },
   {
     "id": "ch19-05",
     "type": "chapter",
     "chapter": "第19章 高度なイベント処理パターン",
     "section": "19.5 よくあるエラーと対処法",
-    "location": "第19章 19.5節（chapter19-event-advanced.md）",
+    "location": "第19章 19.5節",
     "keywords": [
       "よくあるエラーと対処法",
       "SwingWorker",
@@ -5289,15 +5108,14 @@
       "DropTarget"
     ],
     "summary": "高度なイベント処理では、スレッドの使い分けや、リスナーの登録と解除の管理を誤ることで問題が起こります。本章の内容に関連して出会いやすい問題は次のとおりです。",
-    "subheadings": [],
-    "sourceFile": "chapter19-event-advanced.md"
+    "subheadings": []
   },
   {
     "id": "ch19-06",
     "type": "chapter",
     "chapter": "第19章 高度なイベント処理パターン",
     "section": "19.6 まとめ",
-    "location": "第19章 19.6節（chapter19-event-advanced.md）",
+    "location": "第19章 19.6節",
     "keywords": [
       "まとめ",
       "SwingWorker",
@@ -5309,15 +5127,14 @@
       "done"
     ],
     "summary": "時間のかかる処理を画面から切り離すとき、結果を表示するだけなら、第18章のThreadとinvokeLater()の組み合わせで書けます。 進捗を途中で表示したり、処理を途中で止めたりしたくなったら、SwingWorkerを使います。 ショートカットキーは、KeyListenerにif文を並べるより、キーバインディングで登録するほうが、キーと処理の対応を管理しやすくなります。 キーを集合で追跡するのは、…",
-    "subheadings": [],
-    "sourceFile": "chapter19-event-advanced.md"
+    "subheadings": []
   },
   {
     "id": "ch19-07",
     "type": "chapter",
     "chapter": "第19章 高度なイベント処理パターン",
     "section": "19.7 章末演習",
-    "location": "第19章 19.7節（chapter19-event-advanced.md）",
+    "location": "第19章 19.7節",
     "keywords": [
       "章末演習",
       "演習課題へのアクセス",
@@ -5331,15 +5148,14 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ],
-    "sourceFile": "chapter19-event-advanced.md"
+    ]
   },
   {
     "id": "ch20-01",
     "type": "chapter",
     "chapter": "第20章 JTable・JList・JTree",
     "section": "20.1 JTableのしくみと基本",
-    "location": "第20章 20.1節（chapter20-advanced-gui.md）",
+    "location": "第20章 20.1節",
     "keywords": [
       "JTableのしくみと基本",
       "基本的なJTableの作成",
@@ -5353,15 +5169,14 @@
     "summary": "JTableは、表形式のデータを表示・編集するためのコンポーネントで、仕事を複数の部品に分けています。 セルの値はTableModelが持ち、セルの描画はTableCellRenderer、セルの編集はTableCellEditor、並べ替えと絞り込みはTableRowSorterが受け持ちます。 JTableはこれらを組み合わせて表を表示するしくみです。",
     "subheadings": [
       "基本的なJTableの作成"
-    ],
-    "sourceFile": "chapter20-advanced-gui.md"
+    ]
   },
   {
     "id": "ch20-02",
     "type": "chapter",
     "chapter": "第20章 JTable・JList・JTree",
     "section": "20.2 テーブルのソートとフィルタリング",
-    "location": "第20章 20.2節（chapter20-advanced-gui.md）",
+    "location": "第20章 20.2節",
     "keywords": [
       "テーブルのソートとフィルタリング",
       "JTable",
@@ -5378,15 +5193,14 @@
       "addPerson"
     ],
     "summary": "JTableは組み込みのソート機能を提供しています。",
-    "subheadings": [],
-    "sourceFile": "chapter20-advanced-gui.md"
+    "subheadings": []
   },
   {
     "id": "ch20-03",
     "type": "chapter",
     "chapter": "第20章 JTable・JList・JTree",
     "section": "20.3 セルの編集に使う部品を変える {.advanced}",
-    "location": "第20章 20.3節（chapter20-advanced-gui.md）",
+    "location": "第20章 20.3節",
     "keywords": [
       "セルの編集に使う部品を変える {.advanced}",
       "JTable",
@@ -5399,15 +5213,14 @@
       "TableCellEditor"
     ],
     "summary": "JTableのセルを編集するときの入力部品は、列ごとに変えられます。 選択肢から選ばせる列にはnew DefaultCellEditor(new JComboBox<>(選択肢))を、TableColumnのsetCellEditorで設定します。 列の型がBooleanなら、getColumnClassでBoolean.classを返すだけで、チェックボックスで編集できます。 色を選ぶダイアログのように、…",
-    "subheadings": [],
-    "sourceFile": "chapter20-advanced-gui.md"
+    "subheadings": []
   },
   {
     "id": "ch20-04",
     "type": "chapter",
     "chapter": "第20章 JTable・JList・JTree",
     "section": "20.4 JTreeの実装",
-    "location": "第20章 20.4節（chapter20-advanced-gui.md）",
+    "location": "第20章 20.4節",
     "keywords": [
       "JTreeの実装",
       "基本的なJTreeの作成",
@@ -5423,15 +5236,14 @@
     "subheadings": [
       "基本的なJTreeの作成",
       "表示したあとにノードを追加・削除する {.advanced}"
-    ],
-    "sourceFile": "chapter20-advanced-gui.md"
+    ]
   },
   {
     "id": "ch20-05",
     "type": "chapter",
     "chapter": "第20章 JTable・JList・JTree",
     "section": "20.5 JListの高度な使用法",
-    "location": "第20章 20.5節（chapter20-advanced-gui.md）",
+    "location": "第20章 20.5節",
     "keywords": [
       "JListの高度な使用法",
       "カスタムレンダラーを使ったJList",
@@ -5451,15 +5263,14 @@
     "summary": "第17章のサンプルコード17-11では、文字列の配列からJListを作り、setSelectionMode()で選択のしかたを決めました。 本節では、JListの項目をモデルで管理し、カスタムレンダラーで項目の表示を作り込みます。",
     "subheadings": [
       "カスタムレンダラーを使ったJList"
-    ],
-    "sourceFile": "chapter20-advanced-gui.md"
+    ]
   },
   {
     "id": "ch20-06",
     "type": "chapter",
     "chapter": "第20章 JTable・JList・JTree",
     "section": "20.6 実践的なアプリケーション例",
-    "location": "第20章 20.6節（chapter20-advanced-gui.md）",
+    "location": "第20章 20.6節",
     "keywords": [
       "実践的なアプリケーション例",
       "統合型データ管理アプリケーション",
@@ -5476,15 +5287,14 @@
     "summary": "表・リスト・ツリーは、第17章で学んだJSplitPaneで画面を分けて並べると、左のツリーで選んだ項目の中身を右の表やリストに出す画面になります。 選ばれたノードは、addTreeSelectionListenerで登録したリスナーのなかでgetLastSelectedPathComponent()を呼んで受け取ります。 そのノードに対応するデータで、…",
     "subheadings": [
       "統合型データ管理アプリケーション"
-    ],
-    "sourceFile": "chapter20-advanced-gui.md"
+    ]
   },
   {
     "id": "ch20-07",
     "type": "chapter",
     "chapter": "第20章 JTable・JList・JTree",
     "section": "20.7 よくあるエラーと対処法",
-    "location": "第20章 20.7節（chapter20-advanced-gui.md）",
+    "location": "第20章 20.7節",
     "keywords": [
       "よくあるエラーと対処法",
       "JTable",
@@ -5501,15 +5311,14 @@
       "isSelected"
     ],
     "summary": "表・リスト・ツリーの部品では、モデルとビューの役割分担を誤ると、表示が変わらなかったり別の行を操作したりする問題が起きます。本章の内容に関連して出会いやすい問題は次のとおりです。",
-    "subheadings": [],
-    "sourceFile": "chapter20-advanced-gui.md"
+    "subheadings": []
   },
   {
     "id": "ch20-08",
     "type": "chapter",
     "chapter": "第20章 JTable・JList・JTree",
     "section": "20.8 まとめ",
-    "location": "第20章 20.8節（chapter20-advanced-gui.md）",
+    "location": "第20章 20.8節",
     "keywords": [
       "まとめ",
       "DefaultListModel",
@@ -5520,15 +5329,14 @@
       "DefaultTreeModel"
     ],
     "summary": "表を作るとき、表示したあとにデータが変わらないなら、2次元配列をJTableに渡す書き方で足ります。 行を足したり消したりするなら、AbstractTableModelを継承したモデルにデータを持たせ、変えるたびにfireTableRowsInserted()などで表に知らせます。 文字列を並べるだけのリストなら、知らせを内部で送るDefaultListModelを使えば、自分でfire〜メソッドを呼ばずに済みます。…",
-    "subheadings": [],
-    "sourceFile": "chapter20-advanced-gui.md"
+    "subheadings": []
   },
   {
     "id": "ch20-09",
     "type": "chapter",
     "chapter": "第20章 JTable・JList・JTree",
     "section": "20.9 章末演習",
-    "location": "第20章 20.9節（chapter20-advanced-gui.md）",
+    "location": "第20章 20.9節",
     "keywords": [
       "章末演習",
       "演習課題へのアクセス",
@@ -5543,15 +5351,14 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ],
-    "sourceFile": "chapter20-advanced-gui.md"
+    ]
   },
   {
     "id": "ch21-01",
     "type": "chapter",
     "chapter": "第21章 ユニットテストと品質保証",
     "section": "21.1 単体テストの基礎",
-    "location": "第21章 21.1節（chapter21-unit-testing.md）",
+    "location": "第21章 21.1節",
     "keywords": [
       "単体テストの基礎",
       "単体テストとは",
@@ -5564,15 +5371,14 @@
     "subheadings": [
       "単体テストとは",
       "品質の高いソフトウェアのための4つのメリット"
-    ],
-    "sourceFile": "chapter21-unit-testing.md"
+    ]
   },
   {
     "id": "ch21-02",
     "type": "chapter",
     "chapter": "第21章 ユニットテストと品質保証",
     "section": "21.2 テストの基本形（AAAパターン）",
-    "location": "第21章 21.2節（chapter21-unit-testing.md）",
+    "location": "第21章 21.2節",
     "keywords": [
       "テストの基本形（AAAパターン）",
       "テスト対象のクラス",
@@ -5588,15 +5394,14 @@
     "subheadings": [
       "テスト対象のクラス",
       "テストコードの実践"
-    ],
-    "sourceFile": "chapter21-unit-testing.md"
+    ]
   },
   {
     "id": "ch21-03",
     "type": "chapter",
     "chapter": "第21章 ユニットテストと品質保証",
     "section": "21.3 テストを妨げる「依存関係」",
-    "location": "第21章 21.3節（chapter21-unit-testing.md）",
+    "location": "第21章 21.3節",
     "keywords": [
       "テストを妨げる「依存関係」",
       "テストしにくいコードの例",
@@ -5610,15 +5415,14 @@
     "subheadings": [
       "テストしにくいコードの例",
       "なぜ密結合コードはテストが難しいのか？"
-    ],
-    "sourceFile": "chapter21-unit-testing.md"
+    ]
   },
   {
     "id": "ch21-04",
     "type": "chapter",
     "chapter": "第21章 ユニットテストと品質保証",
     "section": "21.4 疎結合設計（Dependency Injection）",
-    "location": "第21章 21.4節（chapter21-unit-testing.md）",
+    "location": "第21章 21.4節",
     "keywords": [
       "疎結合設計（Dependency Injection）",
       "解決策としての「疎結合」",
@@ -5640,15 +5444,14 @@
       "解決策としての「疎結合」",
       "Dependency Injection（DI）とは",
       "DIの主な種類"
-    ],
-    "sourceFile": "chapter21-unit-testing.md"
+    ]
   },
   {
     "id": "ch21-05",
     "type": "chapter",
     "chapter": "第21章 ユニットテストと品質保証",
     "section": "21.5 DIによるテスト容易性の向上",
-    "location": "第21章 21.5節（chapter21-unit-testing.md）",
+    "location": "第21章 21.5節",
     "keywords": [
       "DIによるテスト容易性の向上",
       "依存関係の差し替え",
@@ -5662,15 +5465,14 @@
     "subheadings": [
       "依存関係の差し替え",
       "スタブを使った単体テストの実践"
-    ],
-    "sourceFile": "chapter21-unit-testing.md"
+    ]
   },
   {
     "id": "ch21-06",
     "type": "chapter",
     "chapter": "第21章 ユニットテストと品質保証",
     "section": "21.6 JUnitによる効率的なテスト",
-    "location": "第21章 21.6節（chapter21-unit-testing.md）",
+    "location": "第21章 21.6節",
     "keywords": [
       "JUnitによる効率的なテスト",
       "JUnitの基本的な使い方",
@@ -5699,15 +5501,14 @@
     "subheadings": [
       "JUnitの基本的な使い方",
       "モックフレームワークの活用"
-    ],
-    "sourceFile": "chapter21-unit-testing.md"
+    ]
   },
   {
     "id": "ch21-07",
     "type": "chapter",
     "chapter": "第21章 ユニットテストと品質保証",
     "section": "21.7 テスト駆動開発（TDD）",
-    "location": "第21章 21.7節（chapter21-unit-testing.md）",
+    "location": "第21章 21.7節",
     "keywords": [
       "テスト駆動開発（TDD）",
       "TDDの基本サイクル",
@@ -5728,15 +5529,14 @@
     "subheadings": [
       "TDDの基本サイクル",
       "TDDの実践例"
-    ],
-    "sourceFile": "chapter21-unit-testing.md"
+    ]
   },
   {
     "id": "ch21-08",
     "type": "chapter",
     "chapter": "第21章 ユニットテストと品質保証",
     "section": "21.8 テストのベストプラクティス",
-    "location": "第21章 21.8節（chapter21-unit-testing.md）",
+    "location": "第21章 21.8節",
     "keywords": [
       "テストのベストプラクティス",
       "よいテストの特徴（FIRST原則）",
@@ -5753,15 +5553,14 @@
     "subheadings": [
       "よいテストの特徴（FIRST原則）",
       "テストの構造化"
-    ],
-    "sourceFile": "chapter21-unit-testing.md"
+    ]
   },
   {
     "id": "ch21-09",
     "type": "chapter",
     "chapter": "第21章 ユニットテストと品質保証",
     "section": "21.9 継続的インテグレーション（CI）との統合",
-    "location": "第21章 21.9節（chapter21-unit-testing.md）",
+    "location": "第21章 21.9節",
     "keywords": [
       "継続的インテグレーション（CI）との統合",
       "自動テストの重要性",
@@ -5785,15 +5584,14 @@
     "subheadings": [
       "自動テストの重要性",
       "テストカバレッジ"
-    ],
-    "sourceFile": "chapter21-unit-testing.md"
+    ]
   },
   {
     "id": "ch21-10",
     "type": "chapter",
     "chapter": "第21章 ユニットテストと品質保証",
     "section": "21.10 よくあるエラーと対処法",
-    "location": "第21章 21.10節（chapter21-unit-testing.md）",
+    "location": "第21章 21.10節",
     "keywords": [
       "よくあるエラーと対処法",
       "DI",
@@ -5804,15 +5602,14 @@
       "UnnecessaryStubbingException"
     ],
     "summary": "テストの誤りは、テストが成功しているのにバグを見逃している、という形で現れるため気づきにくいものです。本章の内容に関連して出会いやすい誤りは次のとおりです。",
-    "subheadings": [],
-    "sourceFile": "chapter21-unit-testing.md"
+    "subheadings": []
   },
   {
     "id": "ch21-11",
     "type": "chapter",
     "chapter": "第21章 ユニットテストと品質保証",
     "section": "21.11 まとめ",
-    "location": "第21章 21.11節（chapter21-unit-testing.md）",
+    "location": "第21章 21.11節",
     "keywords": [
       "まとめ",
       "Mockito",
@@ -5821,15 +5618,14 @@
       "ユニットテストと品質保証"
     ],
     "summary": "テストを書こうとして手が止まったら、テストしたいクラスが依存先を内部で生成していないかを見ます。 生成していれば、依存先をインターフェイスにし、コンストラクターで受け取る形に直します。 セッターで受け取るのは、なくても動く依存か、あとで差し替えたい依存のときだけです。 差し替える偽物は2種類です。 決まった値を返せば足りるならスタブ、依存先のメソッドが正しい引数で呼ばれたかまで確かめたいならMockitoのモックにします。",
-    "subheadings": [],
-    "sourceFile": "chapter21-unit-testing.md"
+    "subheadings": []
   },
   {
     "id": "ch21-12",
     "type": "chapter",
     "chapter": "第21章 ユニットテストと品質保証",
     "section": "21.12 章末演習",
-    "location": "第21章 21.12節（chapter21-unit-testing.md）",
+    "location": "第21章 21.12節",
     "keywords": [
       "章末演習",
       "演習課題へのアクセス",
@@ -5849,15 +5645,14 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ],
-    "sourceFile": "chapter21-unit-testing.md"
+    ]
   },
   {
     "id": "ch22-01",
     "type": "chapter",
     "chapter": "第22章 ドキュメントと外部ライブラリ",
     "section": "22.1 Javadocによるドキュメント",
-    "location": "第22章 22.1節（chapter22-documentation-and-libraries.md）",
+    "location": "第22章 22.1節",
     "keywords": [
       "Javadocによるドキュメント",
       "Javadocコメントの書き方",
@@ -5890,15 +5685,14 @@
       "主要なJavadocタグ",
       "実践的なJavadocの例",
       "Javadocの生成方法"
-    ],
-    "sourceFile": "chapter22-documentation-and-libraries.md"
+    ]
   },
   {
     "id": "ch22-02",
     "type": "chapter",
     "chapter": "第22章 ドキュメントと外部ライブラリ",
     "section": "22.2 外部ライブラリの利用",
-    "location": "第22章 22.2節（chapter22-documentation-and-libraries.md）",
+    "location": "第22章 22.2節",
     "keywords": [
       "外部ライブラリの利用",
       "オープンソースエコシステムの歴史 {.advanced}",
@@ -5935,15 +5729,14 @@
       "Jackson - 多機能なJSONライブラリ",
       "Apache Commons - ユーティリティライブラリ集 {.advanced}",
       "そのほかのよく使われるライブラリ"
-    ],
-    "sourceFile": "chapter22-documentation-and-libraries.md"
+    ]
   },
   {
     "id": "ch22-03",
     "type": "chapter",
     "chapter": "第22章 ドキュメントと外部ライブラリ",
     "section": "22.3 よくあるエラーと対処法",
-    "location": "第22章 22.3節（chapter22-documentation-and-libraries.md）",
+    "location": "第22章 22.3節",
     "keywords": [
       "よくあるエラーと対処法",
       "API",
@@ -5955,15 +5748,14 @@
       "ClassNotFoundException"
     ],
     "summary": "ドキュメントの生成や外部ライブラリの利用では、コードそのものではなく、コメントの書き方や依存関係、クラスパスの設定が原因でエラーが起こります。本章の内容に関連して出会いやすいエラーは次のとおりです。",
-    "subheadings": [],
-    "sourceFile": "chapter22-documentation-and-libraries.md"
+    "subheadings": []
   },
   {
     "id": "ch22-04",
     "type": "chapter",
     "chapter": "第22章 ドキュメントと外部ライブラリ",
     "section": "22.4 まとめ",
-    "location": "第22章 22.4節（chapter22-documentation-and-libraries.md）",
+    "location": "第22章 22.4節",
     "keywords": [
       "まとめ",
       "API",
@@ -5977,15 +5769,14 @@
       "throws"
     ],
     "summary": "Javadocはpublicなクラスとメソッドに、何をするかの1文と@param・@return・@throwsを書けば十分です。",
-    "subheadings": [],
-    "sourceFile": "chapter22-documentation-and-libraries.md"
+    "subheadings": []
   },
   {
     "id": "ch22-05",
     "type": "chapter",
     "chapter": "第22章 ドキュメントと外部ライブラリ",
     "section": "22.5 章末演習",
-    "location": "第22章 22.5節（chapter22-documentation-and-libraries.md）",
+    "location": "第22章 22.5節",
     "keywords": [
       "章末演習",
       "演習課題へのアクセス",
@@ -6005,15 +5796,14 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ],
-    "sourceFile": "chapter22-documentation-and-libraries.md"
+    ]
   },
   {
     "id": "ch23-01",
     "type": "chapter",
     "chapter": "第23章 ビルドとデプロイ",
     "section": "23.1 なぜビルドと配布が必要か",
-    "location": "第23章 23.1節（chapter23-build-and-deploy.md）",
+    "location": "第23章 23.1節",
     "keywords": [
       "なぜビルドと配布が必要か",
       "ビルドプロセスの技術的意味",
@@ -6023,15 +5813,14 @@
     "summary": "作ったアプリケーションを友人のパソコンで動かしてもらおうと、IntelliJ IDEAのプロジェクトフォルダーをそのまま渡したとします。 友人のパソコンにはIDEもJDKも入っていないので、ソースコードを開いても実行できず、「Javaが入っていないから動かない」と言われてしまいます。 これまでの章では、IDEから直接ソースコードを実行してきました。 しかし、自分のパソコンで動いても、配った先で同じように動くとは限りません。",
     "subheadings": [
       "ビルドプロセスの技術的意味"
-    ],
-    "sourceFile": "chapter23-build-and-deploy.md"
+    ]
   },
   {
     "id": "ch23-02",
     "type": "chapter",
     "chapter": "第23章 ビルドとデプロイ",
     "section": "23.2 実行可能JARファイルの作成",
-    "location": "第23章 23.2節（chapter23-build-and-deploy.md）",
+    "location": "第23章 23.2節",
     "keywords": [
       "実行可能JARファイルの作成",
       "ステップ1: サンプルアプリケーションの準備",
@@ -6068,15 +5857,14 @@
       "複数のクラスファイルを含むアプリケーションの例",
       "外部ライブラリを使うアプリケーションのJAR",
       "リソースファイルを含むJARの作成"
-    ],
-    "sourceFile": "chapter23-build-and-deploy.md"
+    ]
   },
   {
     "id": "ch23-03",
     "type": "chapter",
     "chapter": "第23章 ビルドとデプロイ",
     "section": "23.3 jpackageによるネイティブアプリケーション化",
-    "location": "第23章 23.3節（chapter23-build-and-deploy.md）",
+    "location": "第23章 23.3節",
     "keywords": [
       "jpackageによるネイティブアプリケーション化",
       "jpackageを使うための準備：入力と出力の分離",
@@ -6101,15 +5889,14 @@
       "jpackageを使うための準備：入力と出力の分離",
       "jpackageの実行例",
       "各OSに向けた基本的なパッケージング例"
-    ],
-    "sourceFile": "chapter23-build-and-deploy.md"
+    ]
   },
   {
     "id": "ch23-04",
     "type": "chapter",
     "chapter": "第23章 ビルドとデプロイ",
     "section": "23.4 よくあるエラーと対処法",
-    "location": "第23章 23.4節（chapter23-build-and-deploy.md）",
+    "location": "第23章 23.4節",
     "keywords": [
       "よくあるエラーと対処法",
       "jpackage",
@@ -6123,15 +5910,14 @@
       "UnsupportedClassVersionError"
     ],
     "summary": "ビルドと配布のエラーは、コードではなく、JARの中身やマニフェスト、実行する環境の違いが原因で起こります。 本章の内容に関連して出会いやすいエラーと、その原因は次のとおりです。",
-    "subheadings": [],
-    "sourceFile": "chapter23-build-and-deploy.md"
+    "subheadings": []
   },
   {
     "id": "ch23-05",
     "type": "chapter",
     "chapter": "第23章 ビルドとデプロイ",
     "section": "23.5 まとめ",
-    "location": "第23章 23.5節（chapter23-build-and-deploy.md）",
+    "location": "第23章 23.5節",
     "keywords": [
       "まとめ",
       "ビルド技術の進化 {.advanced}",
@@ -6146,15 +5932,14 @@
     "subheadings": [
       "ビルド技術の進化 {.advanced}",
       "今後の学習に向けて"
-    ],
-    "sourceFile": "chapter23-build-and-deploy.md"
+    ]
   },
   {
     "id": "ch23-06",
     "type": "chapter",
     "chapter": "第23章 ビルドとデプロイ",
     "section": "23.6 章末演習",
-    "location": "第23章 23.6節（chapter23-build-and-deploy.md）",
+    "location": "第23章 23.6節",
     "keywords": [
       "章末演習",
       "演習課題へのアクセス",
@@ -6169,15 +5954,14 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ],
-    "sourceFile": "chapter23-build-and-deploy.md"
+    ]
   },
   {
     "id": "ch24-01",
     "type": "chapter",
     "chapter": "第24章 データベースプログラミング",
     "section": "24.1 データベースを使う準備",
-    "location": "第24章 24.1節（chapter24-database-programming.md）",
+    "location": "第24章 24.1節",
     "keywords": [
       "データベースを使う準備",
       "なぜデータベースを使うのか",
@@ -6202,15 +5986,14 @@
     "subheadings": [
       "なぜデータベースを使うのか",
       "H2を使う"
-    ],
-    "sourceFile": "chapter24-database-programming.md"
+    ]
   },
   {
     "id": "ch24-02",
     "type": "chapter",
     "chapter": "第24章 データベースプログラミング",
     "section": "24.2 SQLの基本",
-    "location": "第24章 24.2節（chapter24-database-programming.md）",
+    "location": "第24章 24.2節",
     "keywords": [
       "SQLの基本",
       "表を定義する",
@@ -6232,15 +6015,14 @@
     "subheadings": [
       "表を定義する",
       "行を追加・検索・更新・削除する"
-    ],
-    "sourceFile": "chapter24-database-programming.md"
+    ]
   },
   {
     "id": "ch24-03",
     "type": "chapter",
     "chapter": "第24章 データベースプログラミング",
     "section": "24.3 JDBCのしくみ",
-    "location": "第24章 24.3節（chapter24-database-programming.md）",
+    "location": "第24章 24.3節",
     "keywords": [
       "JDBCのしくみ",
       "JDBCとドライバー",
@@ -6264,15 +6046,14 @@
     "subheadings": [
       "JDBCとドライバー",
       "データベースに接続する"
-    ],
-    "sourceFile": "chapter24-database-programming.md"
+    ]
   },
   {
     "id": "ch24-04",
     "type": "chapter",
     "chapter": "第24章 データベースプログラミング",
     "section": "24.4 行を操作する",
-    "location": "第24章 24.4節（chapter24-database-programming.md）",
+    "location": "第24章 24.4節",
     "keywords": [
       "行を操作する",
       "PreparedStatementでCRUDを書く",
@@ -6297,15 +6078,14 @@
     "subheadings": [
       "PreparedStatementでCRUDを書く",
       "SQLインジェクションを防ぐ"
-    ],
-    "sourceFile": "chapter24-database-programming.md"
+    ]
   },
   {
     "id": "ch24-05",
     "type": "chapter",
     "chapter": "第24章 データベースプログラミング",
     "section": "24.5 DAOパターン",
-    "location": "第24章 24.5節（chapter24-database-programming.md）",
+    "location": "第24章 24.5節",
     "keywords": [
       "DAOパターン",
       "SQLを1か所に集める",
@@ -6330,15 +6110,14 @@
     "subheadings": [
       "SQLを1か所に集める",
       "JDBCで実装する"
-    ],
-    "sourceFile": "chapter24-database-programming.md"
+    ]
   },
   {
     "id": "ch24-06",
     "type": "chapter",
     "chapter": "第24章 データベースプログラミング",
     "section": "24.6 日付と時刻の列とjava.time",
-    "location": "第24章 24.6節（chapter24-database-programming.md）",
+    "location": "第24章 24.6節",
     "keywords": [
       "日付と時刻の列とjava.time",
       "java.time",
@@ -6356,15 +6135,14 @@
       "LocalTime"
     ],
     "summary": "日付と時刻の列は、java.timeパッケージのクラスで直接読み書きできます。 書き込むときはPreparedStatementのsetObjectに値を渡し、読み出すときはResultSetのgetObject(列名, クラス)で受け取ります。 次の例は、4月の予定を検索します。",
-    "subheadings": [],
-    "sourceFile": "chapter24-database-programming.md"
+    "subheadings": []
   },
   {
     "id": "ch24-07",
     "type": "chapter",
     "chapter": "第24章 データベースプログラミング",
     "section": "24.7 トランザクション",
-    "location": "第24章 24.7節（chapter24-database-programming.md）",
+    "location": "第24章 24.7節",
     "keywords": [
       "トランザクション",
       "複数の更新をまとめて確定する",
@@ -6382,15 +6160,14 @@
     "summary": "口座1から口座2へ送金するには、口座1の残高を減らす更新と、口座2の残高を増やす更新の2つが必要です。 1つ目だけが成功して2つ目が失敗すると、お金が消えてしまいます。 複数の操作を「すべて成功したら確定し、1つでも失敗したらすべて取り消す」ひとまとまりとして扱うしくみを、トランザクションと呼びます。",
     "subheadings": [
       "複数の更新をまとめて確定する"
-    ],
-    "sourceFile": "chapter24-database-programming.md"
+    ]
   },
   {
     "id": "ch24-08",
     "type": "chapter",
     "chapter": "第24章 データベースプログラミング",
     "section": "24.8 コネクションプールとバッチ処理",
-    "location": "第24章 24.8節（chapter24-database-programming.md）",
+    "location": "第24章 24.8節",
     "keywords": [
       "コネクションプールとバッチ処理",
       "コネクションプール {.advanced}",
@@ -6409,15 +6186,14 @@
     "subheadings": [
       "コネクションプール {.advanced}",
       "バッチ処理"
-    ],
-    "sourceFile": "chapter24-database-programming.md"
+    ]
   },
   {
     "id": "ch24-09",
     "type": "chapter",
     "chapter": "第24章 データベースプログラミング",
     "section": "24.9 よくあるエラーと対処法",
-    "location": "第24章 24.9節（chapter24-database-programming.md）",
+    "location": "第24章 24.9節",
     "keywords": [
       "よくあるエラーと対処法",
       "JDBC",
@@ -6432,15 +6208,14 @@
       "ResultSet"
     ],
     "summary": "データベースを使うプログラムで出会いやすいエラーと、その原因は次のとおりです。 エラーメッセージの例と修正したコード（コンパイルできる全文を含む）は、GitHubリポジトリにまとめています。 https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/common-errors/chapters/chapter24.md",
-    "subheadings": [],
-    "sourceFile": "chapter24-database-programming.md"
+    "subheadings": []
   },
   {
     "id": "ch24-10",
     "type": "chapter",
     "chapter": "第24章 データベースプログラミング",
     "section": "24.10 まとめ",
-    "location": "第24章 24.10節（chapter24-database-programming.md）",
+    "location": "第24章 24.10節",
     "keywords": [
       "まとめ",
       "DAO",
@@ -6449,15 +6224,14 @@
       "トランザクション"
     ],
     "summary": "データをファイルに保存するかデータベースにするかは、自分で書くことになる処理で決めます。 条件に合う行を探す・並べ替える・数える、すべて成功したら確定して失敗したら取り消す、といった処理が要るなら、データベースの出番です。 データベースを使うと決めたら、SQLはDAOのクラスに集め、一緒に確定すべき複数の更新はトランザクションにまとめます。",
-    "subheadings": [],
-    "sourceFile": "chapter24-database-programming.md"
+    "subheadings": []
   },
   {
     "id": "ch24-11",
     "type": "chapter",
     "chapter": "第24章 データベースプログラミング",
     "section": "24.11 章末演習",
-    "location": "第24章 24.11節（chapter24-database-programming.md）",
+    "location": "第24章 24.11節",
     "keywords": [
       "章末演習",
       "演習課題へのアクセス",
@@ -6479,15 +6253,14 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ],
-    "sourceFile": "chapter24-database-programming.md"
+    ]
   },
   {
     "id": "ch25-01",
     "type": "chapter",
     "chapter": "第25章 統合プロジェクトの設計",
     "section": "25.1 統合プロジェクトの全体像",
-    "location": "第25章 25.1節（chapter25-integrated-project-design.md）",
+    "location": "第25章 25.1節",
     "keywords": [
       "統合プロジェクトの全体像",
       "題材：学生管理システム",
@@ -6501,15 +6274,14 @@
       "題材：学生管理システム",
       "6つのフェーズと本書の章",
       "本章と第26章の分担"
-    ],
-    "sourceFile": "chapter25-integrated-project-design.md"
+    ]
   },
   {
     "id": "ch25-02",
     "type": "chapter",
     "chapter": "第25章 統合プロジェクトの設計",
     "section": "25.2 要求を整理する",
-    "location": "第25章 25.2節（chapter25-integrated-project-design.md）",
+    "location": "第25章 25.2節",
     "keywords": [
       "要求を整理する",
       "「何を作るか」を言葉にする",
@@ -6528,15 +6300,14 @@
       "機能の要求と、それ以外の要求",
       "作らないものを決める",
       "曖昧な言葉を確かめる：GPAの例"
-    ],
-    "sourceFile": "chapter25-integrated-project-design.md"
+    ]
   },
   {
     "id": "ch25-03",
     "type": "chapter",
     "chapter": "第25章 統合プロジェクトの設計",
     "section": "25.3 設計判断を記録する",
-    "location": "第25章 25.3節（chapter25-integrated-project-design.md）",
+    "location": "第25章 25.3節",
     "keywords": [
       "設計判断を記録する",
       "設計判断記録の書き方",
@@ -6550,15 +6321,14 @@
     "subheadings": [
       "設計判断記録の書き方",
       "記録の例：GPAの計算方法"
-    ],
-    "sourceFile": "chapter25-integrated-project-design.md"
+    ]
   },
   {
     "id": "ch25-04",
     "type": "chapter",
     "chapter": "第25章 統合プロジェクトの設計",
     "section": "25.4 事例1：クラスの候補を見つけて責務を割り当てる",
-    "location": "第25章 25.4節（chapter25-integrated-project-design.md）",
+    "location": "第25章 25.4節",
     "keywords": [
       "事例1：クラスの候補を見つけて責務を割り当てる",
       "名詞と動詞から候補を拾う",
@@ -6570,15 +6340,14 @@
     "subheadings": [
       "名詞と動詞から候補を拾う",
       "責務を割り当てる"
-    ],
-    "sourceFile": "chapter25-integrated-project-design.md"
+    ]
   },
   {
     "id": "ch25-05",
     "type": "chapter",
     "chapter": "第25章 統合プロジェクトの設計",
     "section": "25.5 事例2：継承か合成か",
-    "location": "第25章 25.5節（chapter25-integrated-project-design.md）",
+    "location": "第25章 25.5節",
     "keywords": [
       "事例2：継承か合成か",
       "初版の継承階層",
@@ -6606,15 +6375,14 @@
       "判断の分かれ目",
       "合成による設計",
       "継承が向いている場面"
-    ],
-    "sourceFile": "chapter25-integrated-project-design.md"
+    ]
   },
   {
     "id": "ch25-06",
     "type": "chapter",
     "chapter": "第25章 統合プロジェクトの設計",
     "section": "25.6 事例3：計算で求められる値を保存するか",
-    "location": "第25章 25.6節（chapter25-integrated-project-design.md）",
+    "location": "第25章 25.6節",
     "keywords": [
       "事例3：計算で求められる値を保存するか",
       "初版のGPAの持ち方",
@@ -6635,15 +6403,14 @@
       "初版のGPAの持ち方",
       "計算して返す設計",
       "保存したほうがよい場合"
-    ],
-    "sourceFile": "chapter25-integrated-project-design.md"
+    ]
   },
   {
     "id": "ch25-07",
     "type": "chapter",
     "chapter": "第25章 統合プロジェクトの設計",
     "section": "25.7 事例4：層に分けて依存の向きを決める",
-    "location": "第25章 25.7節（chapter25-integrated-project-design.md）",
+    "location": "第25章 25.7節",
     "keywords": [
       "事例4：層に分けて依存の向きを決める",
       "初版の層構造",
@@ -6670,15 +6437,14 @@
       "初版のフェーズ6で起きたこと",
       "保存の方法を差し替えられるようにする",
       "データ構造の選択：MapとListの二重管理"
-    ],
-    "sourceFile": "chapter25-integrated-project-design.md"
+    ]
   },
   {
     "id": "ch25-08",
     "type": "chapter",
     "chapter": "第25章 統合プロジェクトの設計",
     "section": "25.8 事例5：例外をどこで投げ、どこで受け止めるか",
-    "location": "第25章 25.8節（chapter25-integrated-project-design.md）",
+    "location": "第25章 25.8節",
     "keywords": [
       "事例5：例外をどこで投げ、どこで受け止めるか",
       "誤りの種類を分ける",
@@ -6701,15 +6467,14 @@
       "誤りの種類を分ける",
       "1件の失敗で全体を止めない",
       "受け止める場所"
-    ],
-    "sourceFile": "chapter25-integrated-project-design.md"
+    ]
   },
   {
     "id": "ch25-09",
     "type": "chapter",
     "chapter": "第25章 統合プロジェクトの設計",
     "section": "25.9 段階的に作る計画を立てる",
-    "location": "第25章 25.9節（chapter25-integrated-project-design.md）",
+    "location": "第25章 25.9節",
     "keywords": [
       "段階的に作る計画を立てる",
       "動くものを保ちながら育てる",
@@ -6725,30 +6490,28 @@
     "subheadings": [
       "動くものを保ちながら育てる",
       "確認のプログラムを残す"
-    ],
-    "sourceFile": "chapter25-integrated-project-design.md"
+    ]
   },
   {
     "id": "ch25-10",
     "type": "chapter",
     "chapter": "第25章 統合プロジェクトの設計",
     "section": "25.10 設計でよくある失敗",
-    "location": "第25章 25.10節（chapter25-integrated-project-design.md）",
+    "location": "第25章 25.10節",
     "keywords": [
       "設計でよくある失敗",
       "設計判断記録",
       "統合プロジェクトの設計"
     ],
     "summary": "学生管理システムのような小さなアプリケーションでも、設計の段階で次のような失敗が起こりがちです。 最初の3項目は要求の確かめ方の失敗で、作る人と使う人が別になる実際のシステム開発では、手戻りの原因としてとくによく起こります。",
-    "subheadings": [],
-    "sourceFile": "chapter25-integrated-project-design.md"
+    "subheadings": []
   },
   {
     "id": "ch25-11",
     "type": "chapter",
     "chapter": "第25章 統合プロジェクトの設計",
     "section": "25.11 まとめ",
-    "location": "第25章 25.11節（chapter25-integrated-project-design.md）",
+    "location": "第25章 25.11節",
     "keywords": [
       "まとめ",
       "合成",
@@ -6756,15 +6519,14 @@
       "統合プロジェクトの設計"
     ],
     "summary": "設計で迷ったら、まず要求に戻ります。 GPAの計算方法のように言葉の意味がはっきりしないときは、自分で決めずに使う人に確かめ、決めたことを設計判断記録に残します。 クラスの形で迷ったら、まず合成で考え、継承でなければ表せない理由があるときに継承を選びます。 計算で求められる値は保存せずに計算して返し、あえて保存するなら書き込む場所を1か所に限ります。 小さな課題でも画面と計算のクラスは分け、作る順番は機能ごとに縦に切って計画します。",
-    "subheadings": [],
-    "sourceFile": "chapter25-integrated-project-design.md"
+    "subheadings": []
   },
   {
     "id": "ch25-12",
     "type": "chapter",
     "chapter": "第25章 統合プロジェクトの設計",
     "section": "25.12 章末演習",
-    "location": "第25章 25.12節（chapter25-integrated-project-design.md）",
+    "location": "第25章 25.12節",
     "keywords": [
       "章末演習",
       "演習課題へのアクセス",
@@ -6780,15 +6542,14 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ],
-    "sourceFile": "chapter25-integrated-project-design.md"
+    ]
   },
   {
     "id": "ch26-01",
     "type": "chapter",
     "chapter": "第26章 統合プロジェクトの技術選定と実装",
     "section": "26.1 技術を選ぶ前に考えること",
-    "location": "第26章 26.1節（chapter26-integrated-project-technology.md）",
+    "location": "第26章 26.1節",
     "keywords": [
       "技術を選ぶ前に考えること",
       "標準APIで足りるかを先に調べる",
@@ -6810,15 +6571,14 @@
       "依存を1つ増やすことの重さ",
       "選定の流れ",
       "評価の観点と確かめ方"
-    ],
-    "sourceFile": "chapter26-integrated-project-technology.md"
+    ]
   },
   {
     "id": "ch26-02",
     "type": "chapter",
     "chapter": "第26章 統合プロジェクトの技術選定と実装",
     "section": "26.2 事例1：データをどこに保存するか",
-    "location": "第26章 26.2節（chapter26-integrated-project-technology.md）",
+    "location": "第26章 26.2節",
     "keywords": [
       "事例1：データをどこに保存するか",
       "要求から観点を決める",
@@ -6849,15 +6609,14 @@
       "候補を比べる",
       "SQLiteとH2を比べる",
       "保存先を取り替えられる形で実装する"
-    ],
-    "sourceFile": "chapter26-integrated-project-technology.md"
+    ]
   },
   {
     "id": "ch26-03",
     "type": "chapter",
     "chapter": "第26章 統合プロジェクトの技術選定と実装",
     "section": "26.3 事例2：CSVを自分で読むか、ライブラリを使うか",
-    "location": "第26章 26.3節（chapter26-integrated-project-technology.md）",
+    "location": "第26章 26.3節",
     "keywords": [
       "事例2：CSVを自分で読むか、ライブラリを使うか",
       "初版の読み方が崩れる場面",
@@ -6886,15 +6645,14 @@
       "候補を比べる",
       "試作で確かめる",
       "ライブラリを1つのクラスに閉じ込める"
-    ],
-    "sourceFile": "chapter26-integrated-project-technology.md"
+    ]
   },
   {
     "id": "ch26-04",
     "type": "chapter",
     "chapter": "第26章 統合プロジェクトの技術選定と実装",
     "section": "26.4 事例3：画面を何で作るか",
-    "location": "第26章 26.4節（chapter26-integrated-project-technology.md）",
+    "location": "第26章 26.4節",
     "keywords": [
       "事例3：画面を何で作るか",
       "CSV",
@@ -6903,15 +6661,14 @@
       "統合プロジェクトの技術選定と実装"
     ],
     "summary": "学生管理システムの画面の作り方には、次の候補がありました。 要求の「サーバーを用意しない」から、Webアプリケーションは外れます。 SwingとJavaFXはどちらも要求を満たしますが、追加の部品が要らないことと、本書で学んだ知識だけで作れることを重視して、Swingを選びました。",
-    "subheadings": [],
-    "sourceFile": "chapter26-integrated-project-technology.md"
+    "subheadings": []
   },
   {
     "id": "ch26-05",
     "type": "chapter",
     "chapter": "第26章 統合プロジェクトの技術選定と実装",
     "section": "26.5 事例4：ログを何で出すか",
-    "location": "第26章 26.5節（chapter26-integrated-project-technology.md）",
+    "location": "第26章 26.5節",
     "keywords": [
       "事例4：ログを何で出すか",
       "java.util.logging",
@@ -6923,15 +6680,14 @@
       "System.Logger"
     ],
     "summary": "初版のフェーズ4からは、java.util.loggingでログを出しています。 ログの出し方の候補は次のとおりです。 学生管理システムは単独で動くアプリケーションで、ほかのプログラムに組み込まれることはありません。 そこで、依存を増やさずに重要度と出力先を扱えるjava.util.loggingを選びました。",
-    "subheadings": [],
-    "sourceFile": "chapter26-integrated-project-technology.md"
+    "subheadings": []
   },
   {
     "id": "ch26-06",
     "type": "chapter",
     "chapter": "第26章 統合プロジェクトの技術選定と実装",
     "section": "26.6 事例5：テストに何を使うか",
-    "location": "第26章 26.6節（chapter26-integrated-project-technology.md）",
+    "location": "第26章 26.6節",
     "keywords": [
       "事例5：テストに何を使うか",
       "テストの道具を選ぶ",
@@ -6952,15 +6708,14 @@
     "subheadings": [
       "テストの道具を選ぶ",
       "メモリ上の実装でサービスをテストする"
-    ],
-    "sourceFile": "chapter26-integrated-project-technology.md"
+    ]
   },
   {
     "id": "ch26-07",
     "type": "chapter",
     "chapter": "第26章 統合プロジェクトの技術選定と実装",
     "section": "26.7 事例6：できあがったアプリケーションをどう配るか",
-    "location": "第26章 26.7節（chapter26-integrated-project-technology.md）",
+    "location": "第26章 26.7節",
     "keywords": [
       "事例6：できあがったアプリケーションをどう配るか",
       "CSV",
@@ -6974,15 +6729,14 @@
       "jdbc:sqlite:student_management.db"
     ],
     "summary": "第25章の非機能要求には、「Windows・macOS・Linuxのどれでも動く」と「ファイルをコピーするだけで使い始められる」がありました。 第23章では、JARとlibディレクトリをまとめて渡す方法と、jpackageで配る方法を学びました。 これに、依存ライブラリを1つのJARにまとめる方法を加えた3つを比べます。 学生管理システムはSQLiteのドライバーとCommons CSVを使うので、…",
-    "subheadings": [],
-    "sourceFile": "chapter26-integrated-project-technology.md"
+    "subheadings": []
   },
   {
     "id": "ch26-08",
     "type": "chapter",
     "chapter": "第26章 統合プロジェクトの技術選定と実装",
     "section": "26.8 初版から改善版へ移す",
-    "location": "第26章 26.8節（chapter26-integrated-project-technology.md）",
+    "location": "第26章 26.8節",
     "keywords": [
       "初版から改善版へ移す",
       "一度に書き換えない",
@@ -7006,15 +6760,14 @@
       "一度に書き換えない",
       "移す手順の例",
       "移している間の画面とデータ"
-    ],
-    "sourceFile": "chapter26-integrated-project-technology.md"
+    ]
   },
   {
     "id": "ch26-09",
     "type": "chapter",
     "chapter": "第26章 統合プロジェクトの技術選定と実装",
     "section": "26.9 作ったものを振り返る",
-    "location": "第26章 26.9節（chapter26-integrated-project-technology.md）",
+    "location": "第26章 26.9節",
     "keywords": [
       "作ったものを振り返る",
       "改善版の全体像",
@@ -7036,15 +6789,14 @@
       "振り返りの観点",
       "初版に残る課題",
       "次に学ぶこと"
-    ],
-    "sourceFile": "chapter26-integrated-project-technology.md"
+    ]
   },
   {
     "id": "ch26-10",
     "type": "chapter",
     "chapter": "第26章 統合プロジェクトの技術選定と実装",
     "section": "26.10 技術選定と実装でよくある失敗",
-    "location": "第26章 26.10節（chapter26-integrated-project-technology.md）",
+    "location": "第26章 26.10節",
     "keywords": [
       "技術選定と実装でよくある失敗",
       "BOM",
@@ -7053,15 +6805,14 @@
       "統合プロジェクトの技術選定と実装"
     ],
     "summary": "技術の選定と実装の進め方では、次のような失敗が起こりがちです。（人気だけでライブラリを選ぶ、自分の入力データで試作し、要求に合うかを確かめてから選ぶ、数行で済む処理のためにライブラリを入れる）",
-    "subheadings": [],
-    "sourceFile": "chapter26-integrated-project-technology.md"
+    "subheadings": []
   },
   {
     "id": "ch26-11",
     "type": "chapter",
     "chapter": "第26章 統合プロジェクトの技術選定と実装",
     "section": "26.11 まとめ",
-    "location": "第26章 26.11節（chapter26-integrated-project-technology.md）",
+    "location": "第26章 26.11節",
     "keywords": [
       "まとめ",
       "本書を終えるにあたって",
@@ -7071,15 +6822,14 @@
     "summary": "技術を選ぶときは、まずやりたいことを、候補が満たすべき条件がわかるまで具体的に書きます。 そのうえで標準APIで足りるかを調べ、足りなければ、自作する手間とライブラリを1つ加える負担を比べます。 CSVやJSONのように仕様が文書で決まっていて例外の多い処理と、セキュリティにかかわる処理はライブラリに任せ、それ以外で数十行で書けて自分でテストできる処理は自作します。 学習中の課題では、その章で学ぶ処理は自分で書き、…",
     "subheadings": [
       "本書を終えるにあたって"
-    ],
-    "sourceFile": "chapter26-integrated-project-technology.md"
+    ]
   },
   {
     "id": "ch26-12",
     "type": "chapter",
     "chapter": "第26章 統合プロジェクトの技術選定と実装",
     "section": "26.12 章末演習",
-    "location": "第26章 26.12節（chapter26-integrated-project-technology.md）",
+    "location": "第26章 26.12節",
     "keywords": [
       "章末演習",
       "演習課題へのアクセス",
@@ -7096,15 +6846,14 @@
     "subheadings": [
       "演習課題へのアクセス",
       "課題構成"
-    ],
-    "sourceFile": "chapter26-integrated-project-technology.md"
+    ]
   },
   {
     "id": "app-a-01",
     "type": "appendix",
     "chapter": "付録A 開発環境の構築",
     "section": "A.1 付録Aについて",
-    "location": "付録A「開発環境の構築」 付録Aについて（appendix-environment-setup.md）",
+    "location": "付録A「開発環境の構築」 付録Aについて",
     "keywords": [
       "付録Aについて",
       "内容",
@@ -7120,15 +6869,14 @@
       "内容",
       "関連する章",
       "オンライン資料"
-    ],
-    "sourceFile": "appendix-environment-setup.md"
+    ]
   },
   {
     "id": "app-b-01",
     "type": "appendix",
     "chapter": "付録B JVMアーキテクチャとバイトコード",
     "section": "B.1 付録Bについて",
-    "location": "付録B「JVMアーキテクチャとバイトコード」 付録Bについて（appendix-jvm-architecture.md）",
+    "location": "付録B「JVMアーキテクチャとバイトコード」 付録Bについて",
     "keywords": [
       "付録Bについて",
       "内容",
@@ -7144,15 +6892,14 @@
       "内容",
       "関連する章",
       "オンライン資料"
-    ],
-    "sourceFile": "appendix-jvm-architecture.md"
+    ]
   },
   {
     "id": "app-c-01",
     "type": "appendix",
     "chapter": "付録C オブジェクト指向と言語機能の発展的な内容",
     "section": "C.1 付録Cについて",
-    "location": "付録C「オブジェクト指向と言語機能の発展的な内容」 付録Cについて（appendix-language-advanced.md）",
+    "location": "付録C「オブジェクト指向と言語機能の発展的な内容」 付録Cについて",
     "keywords": [
       "付録Cについて",
       "内容",
@@ -7166,15 +6913,14 @@
       "内容",
       "関連する章",
       "オンライン資料"
-    ],
-    "sourceFile": "appendix-language-advanced.md"
+    ]
   },
   {
     "id": "app-d-01",
     "type": "appendix",
     "chapter": "付録D プログラミングパラダイム",
     "section": "D.1 付録Dについて",
-    "location": "付録D「プログラミングパラダイム」 付録Dについて（appendix-programming-paradigms.md）",
+    "location": "付録D「プログラミングパラダイム」 付録Dについて",
     "keywords": [
       "付録Dについて",
       "内容",
@@ -7195,15 +6941,14 @@
       "内容",
       "関連する章",
       "オンライン資料"
-    ],
-    "sourceFile": "appendix-programming-paradigms.md"
+    ]
   },
   {
     "id": "app-e-01",
     "type": "appendix",
     "chapter": "付録E ソフトウェア設計原則",
     "section": "E.1 付録Eについて",
-    "location": "付録E「ソフトウェア設計原則」 付録Eについて（appendix-software-design-principles.md）",
+    "location": "付録E「ソフトウェア設計原則」 付録Eについて",
     "keywords": [
       "付録Eについて",
       "内容",
@@ -7219,15 +6964,14 @@
       "内容",
       "関連する章",
       "オンライン資料"
-    ],
-    "sourceFile": "appendix-software-design-principles.md"
+    ]
   },
   {
     "id": "app-f-01",
     "type": "appendix",
     "chapter": "付録F ソフトウェア工学の理論的基盤",
     "section": "F.1 付録Fについて",
-    "location": "付録F「ソフトウェア工学の理論的基盤」 付録Fについて（appendix-theoretical-foundations.md）",
+    "location": "付録F「ソフトウェア工学の理論的基盤」 付録Fについて",
     "keywords": [
       "付録Fについて",
       "内容",
@@ -7247,15 +6991,14 @@
       "内容",
       "関連する章",
       "オンライン資料"
-    ],
-    "sourceFile": "appendix-theoretical-foundations.md"
+    ]
   },
   {
     "id": "app-g-01",
     "type": "appendix",
     "chapter": "付録G 仮想メソッドテーブル",
     "section": "G.1 付録Gについて",
-    "location": "付録G「仮想メソッドテーブル」 付録Gについて（appendix-virtual-method-table.md）",
+    "location": "付録G「仮想メソッドテーブル」 付録Gについて",
     "keywords": [
       "付録Gについて",
       "内容",
@@ -7273,15 +7016,14 @@
       "内容",
       "関連する章",
       "オンライン資料"
-    ],
-    "sourceFile": "appendix-virtual-method-table.md"
+    ]
   },
   {
     "id": "app-h-01",
     "type": "appendix",
     "chapter": "付録H 不変性の設計パターン",
     "section": "H.1 付録Hについて",
-    "location": "付録H「不変性の設計パターン」 付録Hについて（appendix-immutability-patterns.md）",
+    "location": "付録H「不変性の設計パターン」 付録Hについて",
     "keywords": [
       "付録Hについて",
       "内容",
@@ -7301,15 +7043,14 @@
       "内容",
       "関連する章",
       "オンライン資料"
-    ],
-    "sourceFile": "appendix-immutability-patterns.md"
+    ]
   },
   {
     "id": "app-i-01",
     "type": "appendix",
     "chapter": "付録I インターフェイスの進化",
     "section": "I.1 付録Iについて",
-    "location": "付録I「インターフェイスの進化」 付録Iについて（appendix-interface-evolution.md）",
+    "location": "付録I「インターフェイスの進化」 付録Iについて",
     "keywords": [
       "付録Iについて",
       "内容",
@@ -7328,15 +7069,14 @@
       "内容",
       "関連する章",
       "オンライン資料"
-    ],
-    "sourceFile": "appendix-interface-evolution.md"
+    ]
   },
   {
     "id": "app-j-01",
     "type": "appendix",
     "chapter": "付録J レコードとデータ指向プログラミング",
     "section": "J.1 付録Jについて",
-    "location": "付録J「レコードとデータ指向プログラミング」 付録Jについて（appendix-records-dop.md）",
+    "location": "付録J「レコードとデータ指向プログラミング」 付録Jについて",
     "keywords": [
       "付録Jについて",
       "内容",
@@ -7355,15 +7095,14 @@
       "内容",
       "関連する章",
       "オンライン資料"
-    ],
-    "sourceFile": "appendix-records-dop.md"
+    ]
   },
   {
     "id": "app-k-01",
     "type": "appendix",
     "chapter": "付録K Enumの高度な活用",
     "section": "K.1 付録Kについて",
-    "location": "付録K「Enumの高度な活用」 付録Kについて（appendix-enum-patterns.md）",
+    "location": "付録K「Enumの高度な活用」 付録Kについて",
     "keywords": [
       "付録Kについて",
       "内容",
@@ -7379,15 +7118,14 @@
       "内容",
       "関連する章",
       "オンライン資料"
-    ],
-    "sourceFile": "appendix-enum-patterns.md"
+    ]
   },
   {
     "id": "app-l-01",
     "type": "appendix",
     "chapter": "付録L コレクションの内部実装",
     "section": "L.1 付録Lについて",
-    "location": "付録L「コレクションの内部実装」 付録Lについて（appendix-collection-internals.md）",
+    "location": "付録L「コレクションの内部実装」 付録Lについて",
     "keywords": [
       "付録Lについて",
       "内容",
@@ -7408,15 +7146,14 @@
       "内容",
       "関連する章",
       "オンライン資料"
-    ],
-    "sourceFile": "appendix-collection-internals.md"
+    ]
   },
   {
     "id": "app-m-01",
     "type": "appendix",
     "chapter": "付録M 型消去とジェネリクス",
     "section": "M.1 付録Mについて",
-    "location": "付録M「型消去とジェネリクス」 付録Mについて（appendix-type-erasure-patterns.md）",
+    "location": "付録M「型消去とジェネリクス」 付録Mについて",
     "keywords": [
       "付録Mについて",
       "内容",
@@ -7433,15 +7170,14 @@
       "内容",
       "関連する章",
       "オンライン資料"
-    ],
-    "sourceFile": "appendix-type-erasure-patterns.md"
+    ]
   },
   {
     "id": "app-n-01",
     "type": "appendix",
     "chapter": "付録N Stream APIの内部実装",
     "section": "N.1 付録Nについて",
-    "location": "付録N「Stream APIの内部実装」 付録Nについて（appendix-stream-api-internals.md）",
+    "location": "付録N「Stream APIの内部実装」 付録Nについて",
     "keywords": [
       "付録Nについて",
       "内容",
@@ -7458,15 +7194,14 @@
       "内容",
       "関連する章",
       "オンライン資料"
-    ],
-    "sourceFile": "appendix-stream-api-internals.md"
+    ]
   },
   {
     "id": "app-o-01",
     "type": "appendix",
     "chapter": "付録O 例外処理のパフォーマンス",
     "section": "O.1 付録Oについて",
-    "location": "付録O「例外処理のパフォーマンス」 付録Oについて（appendix-exception-performance.md）",
+    "location": "付録O「例外処理のパフォーマンス」 付録Oについて",
     "keywords": [
       "付録Oについて",
       "内容",
@@ -7483,15 +7218,14 @@
       "内容",
       "関連する章",
       "オンライン資料"
-    ],
-    "sourceFile": "appendix-exception-performance.md"
+    ]
   },
   {
     "id": "app-p-01",
     "type": "appendix",
     "chapter": "付録P Javaのよくあるエラーと対処法",
     "section": "P.1 付録Pについて",
-    "location": "付録P「Javaのよくあるエラーと対処法」 付録Pについて（appendix-common-errors.md）",
+    "location": "付録P「Javaのよくあるエラーと対処法」 付録Pについて",
     "keywords": [
       "付録Pについて",
       "内容",
@@ -7508,15 +7242,14 @@
       "内容",
       "関連する章",
       "オンライン資料"
-    ],
-    "sourceFile": "appendix-common-errors.md"
+    ]
   },
   {
     "id": "app-q-01",
     "type": "appendix",
     "chapter": "付録Q NIO.2の高度な機能",
     "section": "Q.1 付録Qについて",
-    "location": "付録Q「NIO.2の高度な機能」 付録Qについて（appendix-nio2-advanced.md）",
+    "location": "付録Q「NIO.2の高度な機能」 付録Qについて",
     "keywords": [
       "付録Qについて",
       "内容",
@@ -7535,15 +7268,14 @@
       "内容",
       "関連する章",
       "オンライン資料"
-    ],
-    "sourceFile": "appendix-nio2-advanced.md"
+    ]
   },
   {
     "id": "app-r-01",
     "type": "appendix",
     "chapter": "付録R Javaメモリモデル",
     "section": "R.1 付録Rについて",
-    "location": "付録R「Javaメモリモデル」 付録Rについて（appendix-java-memory-model.md）",
+    "location": "付録R「Javaメモリモデル」 付録Rについて",
     "keywords": [
       "付録Rについて",
       "内容",
@@ -7563,15 +7295,14 @@
       "内容",
       "関連する章",
       "オンライン資料"
-    ],
-    "sourceFile": "appendix-java-memory-model.md"
+    ]
   },
   {
     "id": "app-s-01",
     "type": "appendix",
     "chapter": "付録S 並行処理とネットワークの発展的なパターン",
     "section": "S.1 付録Sについて",
-    "location": "付録S「並行処理とネットワークの発展的なパターン」 付録Sについて（appendix-advanced-patterns.md）",
+    "location": "付録S「並行処理とネットワークの発展的なパターン」 付録Sについて",
     "keywords": [
       "付録Sについて",
       "内容",
@@ -7590,15 +7321,14 @@
       "内容",
       "関連する章",
       "オンライン資料"
-    ],
-    "sourceFile": "appendix-advanced-patterns.md"
+    ]
   },
   {
     "id": "app-t-01",
     "type": "appendix",
     "chapter": "付録T Swingの発展的な機能",
     "section": "T.1 付録Tについて",
-    "location": "付録T「Swingの発展的な機能」 付録Tについて（appendix-swing-advanced.md）",
+    "location": "付録T「Swingの発展的な機能」 付録Tについて",
     "keywords": [
       "付録Tについて",
       "内容",
@@ -7616,15 +7346,14 @@
       "内容",
       "関連する章",
       "オンライン資料"
-    ],
-    "sourceFile": "appendix-swing-advanced.md"
+    ]
   },
   {
     "id": "app-u-01",
     "type": "appendix",
     "chapter": "付録U テスト戦略",
     "section": "U.1 付録Uについて",
-    "location": "付録U「テスト戦略」 付録Uについて（appendix-testing-strategies.md）",
+    "location": "付録U「テスト戦略」 付録Uについて",
     "keywords": [
       "付録Uについて",
       "内容",
@@ -7643,15 +7372,14 @@
       "内容",
       "関連する章",
       "オンライン資料"
-    ],
-    "sourceFile": "appendix-testing-strategies.md"
+    ]
   },
   {
     "id": "app-v-01",
     "type": "appendix",
     "chapter": "付録V 高度なビルドとデプロイメント技術",
     "section": "V.1 付録Vについて",
-    "location": "付録V「高度なビルドとデプロイメント技術」 付録Vについて（appendix-build-and-deploy.md）",
+    "location": "付録V「高度なビルドとデプロイメント技術」 付録Vについて",
     "keywords": [
       "付録Vについて",
       "内容",
@@ -7665,15 +7393,14 @@
       "内容",
       "関連する章",
       "オンライン資料"
-    ],
-    "sourceFile": "appendix-build-and-deploy.md"
+    ]
   },
   {
     "id": "app-w-01",
     "type": "appendix",
     "chapter": "付録W 外部ライブラリの使用例",
     "section": "W.1 付録Wについて",
-    "location": "付録W「外部ライブラリの使用例」 付録Wについて（appendix-library-examples.md）",
+    "location": "付録W「外部ライブラリの使用例」 付録Wについて",
     "keywords": [
       "付録Wについて",
       "内容",
@@ -7693,7 +7420,6 @@
       "内容",
       "関連する章",
       "オンライン資料"
-    ],
-    "sourceFile": "appendix-library-examples.md"
+    ]
   }
 ]

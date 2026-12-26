@@ -7,7 +7,6 @@ export interface TextbookEntry {
   keywords: string[];
   summary: string;
   subheadings?: string[];
-  sourceFile: string;
 }
 
 export interface SearchResult {
