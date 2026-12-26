@@ -24,7 +24,8 @@ export function parseFaq(markdown: string): FaqItem[] {
 // 点数（最大2）がこれより低いものは、別の話題のことが多いので使わない
 const MIN_SCORE = 1.3;
 // 候補として並べる下限。学生が選ぶので、低めにする
-const MIN_SUGGEST_SCORE = 0.5;
+const MIN_SUGGEST_SCORE = 0.4;
+const ANSWER_WEIGHT = 1;
 
 const IDENTIFIER_RE = /^[a-z][a-z0-9_]{2,}$/;
 // 「教えて」「どういう意味」のような、話題を表さない語
@@ -34,13 +35,23 @@ const termsOf = (text: string) => new Set([...extractCoreTerms(text), ...tokeniz
 
 /** よくある質問の検索。似たものがなければ何も返さない */
 export class FaqIndex {
-  private readonly items: Array<{ item: FaqItem; terms: Set<string>; phrases: Array<Set<string>> }>;
+  private readonly items: Array<{
+    item: FaqItem;
+    terms: Set<string>;
+    phrases: Array<Set<string>>;
+    answer: Set<string>;
+  }>;
   private readonly df = new Map<string, number>();
 
   constructor(faq: FaqItem[]) {
     this.items = faq.map((item) => {
       const phrases = [item.title, ...item.phrases].map(termsOf);
-      return { item, phrases, terms: new Set(phrases.flatMap((p) => [...p])) };
+      return {
+        item,
+        phrases,
+        terms: new Set(phrases.flatMap((p) => [...p])),
+        answer: termsOf(item.answer),
+      };
     });
     for (const { terms } of this.items) {
       for (const t of terms) this.df.set(t, (this.df.get(t) ?? 0) + 1);
@@ -75,10 +86,22 @@ export class FaqIndex {
       .sort((a, b) => b.score - a.score);
   }
 
-  /** 自信はないが、近そうなもの（最大 limit 件） */
+  /**
+   * 自信はないが、近そうなもの（最大 limit 件）。
+   * 言い回しにない言葉でも、説明の本文に出てくれば手がかりにする
+   */
   suggest(query: string, limit: number): FaqItem[] {
+    const q = [...termsOf(query)];
+    const total = this.sum(q);
+    const answers = new Map(this.items.map((i) => [i.item, i]));
     return this.rank(query)
+      .map(({ item, score }) => {
+        const { terms, answer } = answers.get(item)!;
+        const inAnswer = this.sum(q.filter((t) => !terms.has(t) && answer.has(t)));
+        return { item, score: score + (ANSWER_WEIGHT * inAnswer) / total };
+      })
       .filter((r) => r.score >= MIN_SUGGEST_SCORE)
+      .sort((a, b) => b.score - a.score)
       .slice(0, limit)
       .map((r) => r.item);
   }
