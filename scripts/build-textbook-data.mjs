@@ -57,6 +57,11 @@ function stripMarkdown(text) {
     .trim();
 }
 
+// 見出しの末尾に付くVFMの属性（{.advanced} など）は紙面に出ないので取り除く
+function stripHeading(text) {
+  return stripMarkdown(text.replace(/\s*\{[.#][^}]*\}\s*$/, ''));
+}
+
 function parseH1(rawLine, fallbackTitle) {
   const cleaned = rawLine.replace(/^#\s+/, '').trim();
   const bMatch = cleaned.match(/<b>([^<]+)<\/b>/i);
@@ -161,7 +166,7 @@ function splitMarkdownSections(markdown) {
       if (h2Match) {
         if (current) sections.push(current);
         current = {
-          heading: stripMarkdown(h2Match[1]),
+          heading: stripHeading(h2Match[1]),
           rawHeading: h2Match[1].trim(),
           lines: [],
         };
@@ -242,7 +247,7 @@ function extractSubheadings(linesNoCode) {
   for (const line of linesNoCode) {
     const m = line.match(/^###\s+(.+)$/);
     if (m) {
-      const cleaned = stripMarkdown(m[1]).replace(/^\d+[.\s、）)]+/, '').trim();
+      const cleaned = stripHeading(m[1]).replace(/^\d+[.\s、）)]+/, '').trim();
       if (cleaned && cleaned.length >= 2) subs.push(cleaned);
     }
   }
@@ -509,8 +514,9 @@ function main() {
 
     let sectionIndex = 0;
     for (const sec of sections) {
-      if (shouldSkipSection(sec.heading)) continue;
+      // 紙面の節番号は「本章の学習目標」も数えるので、載せない節でも番号は進める
       sectionIndex += 1;
+      if (shouldSkipSection(sec.heading)) continue;
 
       const linesNoCode = stripCodeBlocks(sec.lines);
       const rawSubheadings = extractSubheadings(linesNoCode);
@@ -562,8 +568,9 @@ function main() {
 
     let sectionIndex = 0;
     for (const sec of sections) {
-      if (shouldSkipSection(sec.heading)) continue;
+      // 紙面の節番号は「本章の学習目標」も数えるので、載せない節でも番号は進める
       sectionIndex += 1;
+      if (shouldSkipSection(sec.heading)) continue;
 
       const linesNoCode = stripCodeBlocks(sec.lines);
       const subheadings = extractSubheadings(linesNoCode);
