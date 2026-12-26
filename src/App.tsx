@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { CopyButton } from './components/CopyButton';
+import { FaqList, type FaqChapter } from './components/FaqList';
 import { Header } from './components/Header';
 import { ResultCard } from './components/ResultCard';
 import faqMarkdown from '../content/faq.md?raw';
 import { FaqIndex, parseFaq } from './lib/faq';
-import { buildGuide } from './lib/guide';
+import { buildGuide, faqGuide } from './lib/guide';
 import { ErrorNoteIndex } from './lib/notes';
 import { TextbookSearchEngine } from './lib/search';
 import { buildQuestionTemplates } from './lib/templates';
@@ -20,6 +21,7 @@ import type {
   AppMode,
   ChatTurn,
   ErrorNote,
+  FaqItem,
   Guide,
   ModelProgress,
   TextbookEntry,
@@ -27,7 +29,19 @@ import type {
 } from './types';
 import styles from './App.module.css';
 
-const FAQ_INDEX = new FaqIndex(parseFaq(faqMarkdown));
+const FAQ = parseFaq(faqMarkdown);
+const FAQ_INDEX = new FaqIndex(FAQ);
+
+/** よくある質問を、案内する節の章でまとめる（content/faq.md の順のまま） */
+function groupFaqByChapter(engine: TextbookSearchEngine): FaqChapter[] {
+  const groups = new Map<string, FaqItem[]>();
+  for (const item of FAQ) {
+    const chapter = engine.getById(item.sectionId)?.chapter;
+    if (!chapter) continue;
+    groups.set(chapter, [...(groups.get(chapter) ?? []), item]);
+  }
+  return [...groups].map(([chapter, items]) => ({ chapter, items }));
+}
 
 const SAMPLE_QUESTIONS = [
   'ループが止まらなくなった',
@@ -59,6 +73,8 @@ export function App() {
   const [input, setInput] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const faqChapters = useMemo(() => (engine ? groupFaqByChapter(engine) : []), [engine]);
+  const faqListRef = useRef<HTMLDetailsElement | null>(null);
   const latestTurnRef = useRef<HTMLDivElement | null>(null);
   const prevTurnCountRef = useRef<number>(0);
 
@@ -159,7 +175,7 @@ export function App() {
   };
 
   /** 説明を表示し、AIモードなら質問文も作る */
-  const showGuide = async (turn: ChatTurn, guide: Guide | undefined) => {
+  const showGuide = async (turn: ChatTurn, guide: Guide | undefined, isPicked = false) => {
     if (!engine) return;
     const { id, query } = turn;
     const update = (patch: Partial<ChatTurn>) =>
@@ -181,6 +197,7 @@ export function App() {
       mode: canUseAI ? 'ai' : 'light',
       results,
       guide,
+      isPicked,
       isChoosing: false,
       templates: buildQuestionTemplates(query, results[0]?.entry),
       aiQuestion: undefined,
@@ -200,10 +217,37 @@ export function App() {
     }
   };
 
+  const handleSelectFaq = async (item: FaqItem) => {
+    if (!engine || isSubmitting) return;
+    setIsSubmitting(true);
+    const turn: ChatTurn = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      query: item.title,
+      timestamp: Date.now(),
+      mode: 'light',
+      results: [],
+      guide: faqGuide(item),
+      choices: [],
+      templates: [],
+    };
+    setTurns((prev) => [...prev, turn]);
+    await showGuide(turn, faqGuide(item), true);
+    setIsSubmitting(false);
+  };
+
+  const openFaqList = () => {
+    const list = faqListRef.current;
+    if (!list) return;
+    list.open = true;
+    list.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    list.querySelector('summary')?.focus({ preventScroll: true });
+  };
+
   const handleChoose = async (turn: ChatTurn, guide: Guide | undefined) => {
     if (isSubmitting) return;
     setIsSubmitting(true);
-    await showGuide(turn, guide);
+    // 「どれも違う」のあとの説明は、検索が自動で選んだもの
+    await showGuide(turn, guide, guide !== turn.fallback);
     setIsSubmitting(false);
   };
 
@@ -261,6 +305,15 @@ export function App() {
               ))}
             </div>
           </div>
+
+          {faqChapters.length > 0 && (
+            <FaqList
+              ref={faqListRef}
+              chapters={faqChapters}
+              disabled={isSubmitting}
+              onSelect={(item) => void handleSelectFaq(item)}
+            />
+          )}
         </section>
 
         {dataError && (
@@ -314,6 +367,11 @@ export function App() {
                     <p className={styles.noResults}>
                       該当する教科書の節が見つかりませんでした。もう少し短いキーワード（例：<code>for</code>、<code>配列</code>、<code>equals</code>、<code>例外</code>）で試してみてください。
                     </p>
+                    <div className={styles.choiceMore}>
+                      <button type="button" className={styles.chip} onClick={openFaqList}>
+                        よくある質問の一覧から探す
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <>
@@ -330,7 +388,9 @@ export function App() {
                               : styles.modeBadgeLight
                           }`}
                         >
-                          {turn.mode === 'ai' && !turn.aiError
+                          {turn.isChoosing
+                            ? '質問の確認'
+                            : turn.mode === 'ai' && !turn.aiError
                             ? turn.isGenerating
                               ? 'AIモード（思考中…）'
                               : 'AIモード（質問文をAIが作成）'
@@ -367,6 +427,13 @@ export function App() {
                             >
                               どれも違う（教科書から探した説明を見る）
                             </button>
+                            <button
+                              type="button"
+                              className={`${styles.choice} ${styles.choiceNone}`}
+                              onClick={openFaqList}
+                            >
+                              よくある質問の一覧から探す
+                            </button>
                           </div>
                         </div>
                       ) : turn.isGenerating ? (
@@ -396,7 +463,7 @@ export function App() {
                                     : '手がかりになる説明（教科書の資料から）'}
                               </span>
                               <p className={styles.explanationText}>{turn.guide.explanation}</p>
-                              {!isRefusal && (
+                              {!isRefusal && (!turn.isPicked || turn.guide.sourceUrl) && (
                                 <p className={styles.explanationNote}>
                                   {turn.guide.sourceUrl && (
                                     <>
@@ -406,7 +473,8 @@ export function App() {
                                       <br />
                                     </>
                                   )}
-                                  ※ 質問の言葉から自動で選んだ説明です。症状と違うときは、下の検索結果のほかの節も見てください。
+                                  {!turn.isPicked &&
+                                    '※ 質問の言葉から自動で選んだ説明です。症状と違うときは、下の検索結果のほかの節も見てください。'}
                                 </p>
                               )}
                             </div>
@@ -433,7 +501,7 @@ export function App() {
                         </>
                       )}
 
-                      {!turn.isChoosing && !turn.isGenerating && otherChoices.length > 0 && (
+                      {!turn.isChoosing && !turn.isGenerating && !isRefusal && (otherChoices.length > 0 || turn.guide?.kind !== 'faq') && (
                         <div className={styles.choiceMore}>
                           <span>知りたいことと違うときは：</span>
                           {otherChoices.map((c) => (
@@ -447,6 +515,9 @@ export function App() {
                               {c.title}
                             </button>
                           ))}
+                          <button type="button" className={styles.chip} onClick={openFaqList}>
+                            一覧から探す
+                          </button>
                         </div>
                       )}
 

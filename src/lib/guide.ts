@@ -120,7 +120,7 @@ const COMMON_ERRORS_URL =
 
 const MAX_CHOICES = 3;
 
-function faqGuide(item: FaqItem): Guide {
+export function faqGuide(item: FaqItem): Guide {
   return { kind: 'faq', title: item.title, explanation: item.answer, matchedId: item.sectionId };
 }
 

@@ -83,6 +83,8 @@ export interface ChatTurn {
   guide?: Guide;
   /** 近い質問の候補。guide があるときは「ほかの近い質問」 */
   choices: Guide[];
+  /** 候補や一覧から学生が選んだ説明（自動で選んだものではない） */
+  isPicked?: boolean;
   /** 学生が候補を選ぶのを待っている */
   isChoosing?: boolean;
   /** 「どれも違う」を選んだときに使う、検索による説明 */
