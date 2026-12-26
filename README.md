@@ -37,6 +37,7 @@ node scripts/build-textbook-data.mjs --source /path/to/techbook-java-primer
 ## よくある質問の説明
 
 `content/faq.md` に、よくある質問への説明を書いています。質問がどれかにはっきり当たれば、検索で選んだ資料より優先して、そのまま表示します。
+章ごとの一覧（`src/components/FaqList.tsx`）にも、このファイルの順に並びます。
 当たりに自信がないときは、近い質問を並べて学生に選んでもらいます（判断の基準は `src/lib/faq.ts` の `MIN_SCORE` と `MIN_SUGGEST_SCORE`）。
 文章を直すだけで反映され、データの作り直しは要りません（書き方はファイルの先頭にあります）。`npm run test:guide` が、案内する節があるかも確かめます。
 
