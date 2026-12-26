@@ -1,5 +1,7 @@
 // アプリと同じ検索とAIの処理を、scripts/eval-llm.mjs から呼べるようにする（開発用）
 import { TextbookSearchEngine } from '../src/lib/search';
+import faqMarkdown from '../content/faq.md?raw';
+import { FaqIndex, parseFaq } from '../src/lib/faq';
 import { buildGuide } from '../src/lib/guide';
 import { ErrorNoteIndex } from '../src/lib/notes';
 import { generateTAQuestion, initWebLLM } from '../src/lib/webllm';
@@ -18,7 +20,7 @@ const api = {
   },
   async ask(query: string) {
     if (!engine) throw new Error('init を先に呼ぶ');
-    const guide = buildGuide(query, engine, noteIndex);
+    const guide = buildGuide(query, engine, noteIndex, new FaqIndex(parseFaq(faqMarkdown)));
     if (!guide || guide.kind === 'refusal') return { guide, question: guide?.question ?? '', ms: 0 };
     const started = performance.now();
     const question = await generateTAQuestion(query, guide);

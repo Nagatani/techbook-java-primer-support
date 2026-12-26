@@ -22,6 +22,14 @@ export interface ErrorNote {
   terms: string;
 }
 
+/** content/faq.md の1件。よくある質問への説明 */
+export interface FaqItem {
+  title: string;
+  sectionId: string;
+  phrases: string[];
+  answer: string;
+}
+
 export interface SearchResult {
   entry: TextbookEntry;
   score: number;
@@ -47,7 +55,7 @@ export interface QuestionTemplate {
 
 /** 検索で選んだ、質問への案内。説明は教科書の資料の原文 */
 export interface Guide {
-  kind: 'note' | 'section' | 'refusal';
+  kind: 'faq' | 'note' | 'section' | 'refusal';
   title?: string;
   explanation: string;
   matchedId?: string;

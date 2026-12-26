@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { CopyButton } from './components/CopyButton';
 import { Header } from './components/Header';
 import { ResultCard } from './components/ResultCard';
+import faqMarkdown from '../content/faq.md?raw';
+import { FaqIndex, parseFaq } from './lib/faq';
 import { buildGuide } from './lib/guide';
 import { ErrorNoteIndex } from './lib/notes';
 import { TextbookSearchEngine } from './lib/search';
@@ -23,6 +25,8 @@ import type {
   WebGPUState,
 } from './types';
 import styles from './App.module.css';
+
+const FAQ_INDEX = new FaqIndex(parseFaq(faqMarkdown));
 
 const SAMPLE_QUESTIONS = [
   'ループが止まらなくなった',
@@ -136,7 +140,7 @@ export function App() {
 
     const useAI = mode === 'ai' && isWebLLMReady();
     const found = engine.search(query, 3);
-    const guide = buildGuide(query, engine, noteIndex) ?? undefined;
+    const guide = buildGuide(query, engine, noteIndex, FAQ_INDEX) ?? undefined;
     // 説明に使った節を先頭に出す（検索の上位3件になければ加える）
     const matchedEntry = guide?.matchedId ? engine.getById(guide.matchedId) : undefined;
     const results = matchedEntry
@@ -333,7 +337,11 @@ export function App() {
                           {turn.guide && (
                             <div className={styles.explanationBox}>
                               <span className={styles.explanationLabel}>
-                                {isRefusal ? 'ご案内' : '手がかりになる説明（教科書の資料から）'}
+                                {isRefusal
+                                  ? 'ご案内'
+                                  : turn.guide.kind === 'faq'
+                                    ? `よくある質問：${turn.guide.title}`
+                                    : '手がかりになる説明（教科書の資料から）'}
                               </span>
                               <p className={styles.explanationText}>{turn.guide.explanation}</p>
                               {!isRefusal && (

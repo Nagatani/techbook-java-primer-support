@@ -1,4 +1,5 @@
 import type { ErrorNote, Guide, TextbookEntry } from '../types';
+import type { FaqIndex } from './faq.ts';
 import { selectMaterials, type AdviceMaterials, type ErrorNoteIndex } from './notes.ts';
 import { extractCoreTerms, tokenizeJapanese, type TextbookSearchEngine } from './search.ts';
 
@@ -121,12 +122,17 @@ const COMMON_ERRORS_URL =
 export function buildGuide(
   query: string,
   engine: TextbookSearchEngine,
-  noteIndex: ErrorNoteIndex | null
+  noteIndex: ErrorNoteIndex | null,
+  faqIndex: FaqIndex | null
 ): Guide | null {
   const refusal = detectRefusal(query);
   if (refusal) {
     return { kind: 'refusal', explanation: REFUSAL_TEXT[refusal], question: REFUSAL_QUESTION[refusal] };
   }
+
+  // 用意した説明があれば、検索で選ぶ資料より優先する
+  const faq = faqIndex?.find(query);
+  if (faq) return { kind: 'faq', title: faq.title, explanation: faq.answer, matchedId: faq.sectionId };
 
   const block = selectBlock(query, selectMaterials(query, engine, noteIndex));
   if (!block) return null;
