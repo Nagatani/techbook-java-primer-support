@@ -1,25 +1,36 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { CopyButton } from './components/CopyButton';
+import { FaqList, type FaqChapter } from './components/FaqList';
 import { Header } from './components/Header';
 import { ResultCard } from './components/ResultCard';
+import faqMarkdown from '../content/faq.md?raw';
+import { FaqIndex, parseFaq } from './lib/faq';
+import { buildGuide, faqGuide } from './lib/guide';
+import { ErrorNoteIndex } from './lib/notes';
 import { TextbookSearchEngine } from './lib/search';
 import { buildQuestionTemplates } from './lib/templates';
-import {
-  DEFAULT_MODEL_ID,
-  detectWebGPU,
-  generateTAQuestion,
-  getLoadedModelId,
-  initWebLLM,
-  isWebLLMReady,
-} from './lib/webllm';
 import type {
-  AppMode,
   ChatTurn,
-  ModelProgress,
+  ErrorNote,
+  FaqItem,
+  Guide,
   TextbookEntry,
-  WebGPUState,
 } from './types';
 import styles from './App.module.css';
+
+const FAQ = parseFaq(faqMarkdown);
+const FAQ_INDEX = new FaqIndex(FAQ);
+
+/** よくある質問を、案内する節の章でまとめる（content/faq.md の順のまま） */
+function groupFaqByChapter(engine: TextbookSearchEngine): FaqChapter[] {
+  const groups = new Map<string, FaqItem[]>();
+  for (const item of FAQ) {
+    const chapter = engine.getById(item.sectionId)?.chapter;
+    if (!chapter) continue;
+    groups.set(chapter, [...(groups.get(chapter) ?? []), item]);
+  }
+  return [...groups].map(([chapter, items]) => ({ chapter, items }));
+}
 
 const SAMPLE_QUESTIONS = [
   'ループが止まらなくなった',
@@ -36,29 +47,18 @@ function formatLocationDisplay(entry: TextbookEntry): string {
 
 export function App() {
   const [engine, setEngine] = useState<TextbookSearchEngine | null>(null);
+  const [noteIndex, setNoteIndex] = useState<ErrorNoteIndex | null>(null);
   const [dataError, setDataError] = useState<string | null>(null);
-  const [mode, setMode] = useState<AppMode>('light');
-  const [webgpuState, setWebgpuState] = useState<WebGPUState>('checking');
-  const [selectedModelId, setSelectedModelId] = useState<string>(DEFAULT_MODEL_ID);
-  const [loadedModelId, setLoadedModelId] = useState<string | null>(null);
-  const [modelProgress, setModelProgress] = useState<ModelProgress>({
-    status: 'idle',
-    percent: 0,
-    text: '',
-  });
   const [turns, setTurns] = useState<ChatTurn[]>([]);
   const [input, setInput] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const faqChapters = useMemo(() => (engine ? groupFaqByChapter(engine) : []), [engine]);
+  const faqListRef = useRef<HTMLDetailsElement | null>(null);
   const latestTurnRef = useRef<HTMLDivElement | null>(null);
   const prevTurnCountRef = useRef<number>(0);
 
   useEffect(() => {
     let active = true;
-
-    detectWebGPU().then((state) => {
-      if (active) setWebgpuState(state);
-    });
 
     const dataUrl = `${import.meta.env.BASE_URL}data/textbook.json`;
     fetch(dataUrl)
@@ -77,6 +77,14 @@ export function App() {
         setDataError(err instanceof Error ? err.message : '教科書データの読み込みに失敗しました');
       });
 
+    // 対処メモが読めなくても、節の検索だけで動く
+    fetch(`${import.meta.env.BASE_URL}data/error-notes.json`)
+      .then((res) => (res.ok ? (res.json() as Promise<ErrorNote[]>) : Promise.reject(new Error(`HTTP ${res.status}`))))
+      .then((notes) => {
+        if (active) setNoteIndex(new ErrorNoteIndex(notes));
+      })
+      .catch((err) => console.warn('対処メモを読み込めませんでした', err));
+
     return () => {
       active = false;
     };
@@ -89,120 +97,82 @@ export function App() {
     prevTurnCountRef.current = turns.length;
   }, [turns.length]);
 
-  const handleEnableAI = async () => {
-    if (webgpuState === 'unsupported' || modelProgress.status === 'loading') return;
-
-    try {
-      await initWebLLM((progress) => {
-        setModelProgress(progress);
-      }, selectedModelId);
-      setLoadedModelId(getLoadedModelId());
-      setMode('ai');
-    } catch {
-      setMode('light');
-    }
+  /** 説明を表示する。説明に使った節を検索結果の先頭に出す（上位3件になければ加える） */
+  const withGuide = (turn: ChatTurn, guide: Guide | undefined, isPicked = false): ChatTurn => {
+    if (!engine) return turn;
+    const found = engine.search(turn.query, 3);
+    const matchedEntry = guide?.matchedId ? engine.getById(guide.matchedId) : undefined;
+    const results = matchedEntry
+      ? [
+          found.find((r) => r.entry.id === matchedEntry.id) ?? { entry: matchedEntry, score: 0 },
+          ...found.filter((r) => r.entry.id !== matchedEntry.id),
+        ].slice(0, 3)
+      : found;
+    return {
+      ...turn,
+      results,
+      guide,
+      isPicked,
+      isChoosing: false,
+      templates: buildQuestionTemplates(turn.query, results[0]?.entry),
+    };
   };
 
-  const handleModeChange = (nextMode: AppMode) => {
-    if (nextMode === 'ai') {
-      if (webgpuState === 'unsupported') return;
-      if (!isWebLLMReady()) {
-        // Explicit confirmation via button avoids accidental 1GB download on campus Wi-Fi
-        void handleEnableAI();
-        return;
-      }
-    }
-    setMode(nextMode);
-  };
+  const newTurn = (query: string): ChatTurn => ({
+    id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    query,
+    timestamp: Date.now(),
+    results: [],
+    choices: [],
+    templates: [],
+  });
 
-  const submitQuery = async (rawQuery: string) => {
+  const submitQuery = (rawQuery: string) => {
     const query = rawQuery.trim();
-    if (!query || !engine || isSubmitting) return;
+    if (!query || !engine) return;
 
     setInput('');
-    setIsSubmitting(true);
+    const { guide, choices, fallback } = buildGuide(query, engine, noteIndex, FAQ_INDEX);
+    const turn: ChatTurn = { ...newTurn(query), choices, fallback: fallback ?? undefined };
+    const isChoosing = guide === null && choices.length > 0;
+    const shown = isChoosing ? { ...turn, isChoosing } : withGuide(turn, guide ?? undefined);
+    setTurns((prev) => [...prev, shown]);
+  };
 
-    const useAI = mode === 'ai' && isWebLLMReady();
-    // Retrieve top 5 candidates in AI mode for reranking; display top 3 cards
-    const candidateResults = engine.search(query, useAI ? 5 : 3);
-    const displayResults = candidateResults.slice(0, 3);
-    const topEntry = displayResults[0]?.entry;
-    const templates = buildQuestionTemplates(query, topEntry);
-    const canUseAI = useAI && candidateResults.length > 0;
-    const turnId = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+  const handleSelectFaq = (item: FaqItem) => {
+    const shown = withGuide(newTurn(item.title), faqGuide(item), true);
+    setTurns((prev) => [...prev, shown]);
+  };
 
-    const initialTurn: ChatTurn = {
-      id: turnId,
-      query,
-      timestamp: Date.now(),
-      mode: canUseAI ? 'ai' : 'light',
-      results: displayResults,
-      templates,
-      isGenerating: canUseAI,
-    };
+  const openFaqList = () => {
+    const list = faqListRef.current;
+    if (!list) return;
+    list.open = true;
+    list.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    list.querySelector('summary')?.focus({ preventScroll: true });
+  };
 
-    setTurns((prev) => [...prev, initialTurn]);
-
-    if (canUseAI) {
-      try {
-        const advice = await generateTAQuestion(
-          query,
-          candidateResults.map((r) => r.entry)
-        );
-        // Ensure the LLM-selected candidate appears in the displayed top-3 cards
-        const picked = candidateResults.find((r) => r.entry.id === advice.matchedId);
-        const reranked = picked
-          ? [picked, ...candidateResults.filter((r) => r.entry.id !== picked.entry.id)].slice(0, 3)
-          : displayResults;
-
-        setTurns((prev) =>
-          prev.map((t) =>
-            t.id === turnId
-              ? { ...t, results: reranked, aiAdvice: advice, isGenerating: false }
-              : t
-          )
-        );
-      } catch (err) {
-        const message =
-          err instanceof Error ? err.message : 'AIの応答生成に失敗したため、軽量モードの結果を表示します。';
-        setTurns((prev) =>
-          prev.map((t) =>
-            t.id === turnId
-              ? { ...t, aiError: message, isGenerating: false }
-              : t
-          )
-        );
-      }
-    }
-
-    setIsSubmitting(false);
+  const handleChoose = (turn: ChatTurn, guide: Guide | undefined) => {
+    // 「どれも違う」のあとの説明は、検索が自動で選んだもの
+    const shown = withGuide(turn, guide, guide !== turn.fallback);
+    setTurns((prev) => prev.map((t) => (t.id === turn.id ? shown : t)));
   };
 
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    void submitQuery(input);
+    submitQuery(input);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
-      void submitQuery(input);
+      submitQuery(input);
     }
   };
 
   return (
     <div className={styles.app}>
-      <Header
-        mode={mode}
-        onModeChange={handleModeChange}
-        webgpuState={webgpuState}
-        modelProgress={modelProgress}
-        selectedModelId={selectedModelId}
-        loadedModelId={loadedModelId}
-        onSelectModel={setSelectedModelId}
-        onEnableAI={() => void handleEnableAI()}
-        indexCount={engine?.count ?? 0}
-      />
+      <Header indexCount={engine?.count ?? 0} />
 
       <main className={styles.main}>
         <section className={styles.intro}>
@@ -213,7 +183,7 @@ export function App() {
           </p>
           <div className={styles.policyBox}>
             <strong>このツールの役割：</strong>
-            課題の完成コードや直接の解答は表示しません。軽量モードでは「教科書の該当箇所」と「TA・講師への質問テンプレート」を、AIモードではそれに加えて「基礎的な考え方のヒント・要点」をサポートします。
+            課題の完成コードや直接の解答は表示しません。「教科書の該当箇所」と「手がかりになる説明」、「TA・講師への質問文」を案内します。
           </div>
 
           <div className={styles.sampleSection}>
@@ -224,14 +194,22 @@ export function App() {
                   key={q}
                   type="button"
                   className={styles.chip}
-                  onClick={() => void submitQuery(q)}
-                  disabled={!engine || isSubmitting}
+                  onClick={() => submitQuery(q)}
+                  disabled={!engine}
                 >
                   {q}
                 </button>
               ))}
             </div>
           </div>
+
+          {faqChapters.length > 0 && (
+            <FaqList
+              ref={faqListRef}
+              chapters={faqChapters}
+              onSelect={(item) => handleSelectFaq(item)}
+            />
+          )}
         </section>
 
         {dataError && (
@@ -252,14 +230,11 @@ export function App() {
 
         <section className={styles.timeline} aria-live="polite">
           {turns.map((turn, turnIndex) => {
-            const topEntry = turn.results[0]?.entry;
-            const matchedEntry =
-              (turn.aiAdvice &&
-                turn.results.find((r) => r.entry.id === turn.aiAdvice?.matchedId)?.entry) ||
-              topEntry;
-
+            const isRefusal = turn.guide?.kind === 'refusal';
+            const otherChoices = turn.choices.filter((c) => c.title !== turn.guide?.title);
+            const matchedEntry = isRefusal ? undefined : turn.results[0]?.entry;
             const primaryQuestion =
-              turn.aiAdvice?.taQuestion || turn.templates[0]?.text || '';
+              turn.guide?.question || turn.templates[0]?.text || '';
             const isLatestTurn = turnIndex === turns.length - 1;
 
             return (
@@ -272,10 +247,10 @@ export function App() {
                   <div className={styles.userBubble}>{turn.query}</div>
                 </div>
 
-                {turn.results.length === 0 ? (
+                {turn.results.length === 0 && !turn.guide && !turn.isChoosing ? (
                   <div className={styles.resultsCard}>
                     <div className={styles.assistantMeta}>
-                      <span className={`${styles.modeBadge} ${styles.modeBadgeLight}`}>
+                      <span className={styles.badge}>
                         検索結果
                       </span>
                       <span>
@@ -288,27 +263,18 @@ export function App() {
                     <p className={styles.noResults}>
                       該当する教科書の節が見つかりませんでした。もう少し短いキーワード（例：<code>for</code>、<code>配列</code>、<code>equals</code>、<code>例外</code>）で試してみてください。
                     </p>
+                    <div className={styles.choiceMore}>
+                      <button type="button" className={styles.chip} onClick={openFaqList}>
+                        よくある質問の一覧から探す
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <>
-                    <div
-                      className={`${styles.aiCard} ${
-                        turn.isGenerating ? styles.aiCardThinking : ''
-                      }`}
-                    >
+                    <div className={styles.guideCard}>
                       <div className={styles.assistantMeta}>
-                        <span
-                          className={`${styles.modeBadge} ${
-                            turn.mode === 'ai' && !turn.aiError
-                              ? styles.modeBadgeAI
-                              : styles.modeBadgeLight
-                          }`}
-                        >
-                          {turn.mode === 'ai' && !turn.aiError
-                            ? turn.isGenerating
-                              ? 'AIモード（思考中…）'
-                              : 'AIモードの回答'
-                            : '軽量モード（定型ガイド）'}
+                        <span className={styles.badge}>
+                          {turn.isChoosing ? '質問の確認' : '教科書からの案内'}
                         </span>
                         <span>
                           {new Date(turn.timestamp).toLocaleTimeString('ja-JP', {
@@ -318,30 +284,62 @@ export function App() {
                         </span>
                       </div>
 
-                      {turn.isGenerating ? (
-                        <div className={styles.generating} role="status" aria-live="polite">
-                          <div className={styles.generatingHeader}>
-                            <span className={styles.thinkingDots} aria-hidden="true">
-                              <span />
-                              <span />
-                              <span />
-                            </span>
-                            <span>教科書の該当箇所をもとに、ヒントと質問文を考えています…</span>
-                          </div>
-                          <div className={styles.shimmerGroup} aria-hidden="true">
-                            <div className={styles.shimmerBar} />
-                            <div className={`${styles.shimmerBar} ${styles.shimmerShort}`} />
+                      {turn.isChoosing ? (
+                        <div className={styles.choiceBox}>
+                          <p className={styles.choiceLead}>近い質問はこちらですか？</p>
+                          <div className={styles.choiceList}>
+                            {turn.choices.map((c) => (
+                              <button
+                                key={c.title}
+                                type="button"
+                                className={styles.choice}
+                                onClick={() => handleChoose(turn, c)}
+                              >
+                                {c.title}
+                              </button>
+                            ))}
+                            <button
+                              type="button"
+                              className={`${styles.choice} ${styles.choiceNone}`}
+                              onClick={() => handleChoose(turn, turn.fallback)}
+                            >
+                              どれも違う（教科書から探した説明を見る）
+                            </button>
+                            <button
+                              type="button"
+                              className={`${styles.choice} ${styles.choiceNone}`}
+                              onClick={openFaqList}
+                            >
+                              よくある質問の一覧から探す
+                            </button>
                           </div>
                         </div>
                       ) : (
                         <>
-                          {turn.aiAdvice?.explanation && (
+                          {turn.guide && (
                             <div className={styles.explanationBox}>
-                              <span className={styles.explanationLabel}>ひとことヒント・要点（AI生成）</span>
-                              <p className={styles.explanationText}>{turn.aiAdvice.explanation}</p>
-                              <p className={styles.explanationNote}>
-                                ※ 小型ローカルAIの生成内容のため、不正確な表現が含まれる場合があります。正確な定義は下の教科書該当箇所で確認してください。
-                              </p>
+                              <span className={styles.explanationLabel}>
+                                {isRefusal
+                                  ? 'ご案内'
+                                  : turn.guide.kind === 'faq'
+                                    ? `よくある質問：${turn.guide.title}`
+                                    : '手がかりになる説明（教科書の資料から）'}
+                              </span>
+                              <p className={styles.explanationText}>{turn.guide.explanation}</p>
+                              {!isRefusal && (!turn.isPicked || turn.guide.sourceUrl) && (
+                                <p className={styles.explanationNote}>
+                                  {turn.guide.sourceUrl && (
+                                    <>
+                                      <a href={turn.guide.sourceUrl} target="_blank" rel="noopener noreferrer">
+                                        コード例と詳しい説明（付録P） ↗
+                                      </a>
+                                      <br />
+                                    </>
+                                  )}
+                                  {!turn.isPicked &&
+                                    '※ 質問の言葉から自動で選んだ説明です。症状と違うときは、下の検索結果のほかの節も見てください。'}
+                                </p>
+                              )}
                             </div>
                           )}
 
@@ -366,13 +364,26 @@ export function App() {
                         </>
                       )}
 
-                      {turn.aiError && (
-                        <p className={styles.aiFallbackNote}>
-                          AI生成をスキップしました（{turn.aiError}）。下の検索結果とテンプレートをご利用ください。
-                        </p>
+                      {!turn.isChoosing && !isRefusal && (otherChoices.length > 0 || turn.guide?.kind !== 'faq') && (
+                        <div className={styles.choiceMore}>
+                          <span>知りたいことと違うときは：</span>
+                          {otherChoices.map((c) => (
+                            <button
+                              key={c.title}
+                              type="button"
+                              className={styles.chip}
+                              onClick={() => handleChoose(turn, c)}
+                            >
+                              {c.title}
+                            </button>
+                          ))}
+                          <button type="button" className={styles.chip} onClick={openFaqList}>
+                            一覧から探す
+                          </button>
+                        </div>
                       )}
 
-                      {(turn.mode === 'light' || turn.aiError) && (
+                      {!isRefusal && !turn.isChoosing && (
                         <div className={styles.templateSection}>
                           <h3 className={styles.sectionHeading}>
                             TA・講師への質問テンプレート（そのままコピーして編集できます）
@@ -392,12 +403,13 @@ export function App() {
                       )}
                     </div>
 
+                    {!isRefusal && !turn.isChoosing && turn.results.length > 0 && (
                     <div className={styles.resultsCard}>
                       <div className={styles.resultsCardHeader}>
                         <h3 className={styles.sectionHeading}>
                           教科書の検索結果（関連度上位{turn.results.length}件）
                         </h3>
-                        <span className={`${styles.modeBadge} ${styles.modeBadgeLight}`}>
+                        <span className={styles.badge}>
                           全文検索
                         </span>
                       </div>
@@ -412,6 +424,7 @@ export function App() {
                         ))}
                       </div>
                     </div>
+                    )}
                   </>
                 )}
               </div>
@@ -430,18 +443,18 @@ export function App() {
             onKeyDown={handleKeyDown}
             placeholder="例：ループが止まらなくなった / 配列の要素を全部表示したい"
             aria-label="困っていることや探したい内容を入力"
-            disabled={!engine || isSubmitting}
+            disabled={!engine}
           />
           <button
             type="submit"
             className={styles.submitBtn}
-            disabled={!engine || !input.trim() || isSubmitting}
+            disabled={!engine || !input.trim()}
           >
             案内を表示
           </button>
         </form>
         <p className={styles.composerHint}>
-          Enterで送信 / Shift+Enterで改行 — 推論・検索はすべてブラウザ内で完結します
+          Enterで送信 / Shift+Enterで改行 — 検索はすべてブラウザ内で完結します
         </p>
       </div>
     </div>

@@ -45,7 +45,9 @@ function stripTags(text) {
 }
 
 function stripMarkdown(text) {
-  return stripTags(text)
+  // `List<String>` のようなインラインコードの山括弧を、HTMLのタグとして消さないように逃がす
+  const guarded = text.replace(/`[^`\n]+`/g, (code) => code.replace(/</g, '&lt;').replace(/>/g, '&gt;'));
+  return stripTags(guarded)
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
     .replace(/`([^`]+)`/g, '$1')
@@ -303,6 +305,98 @@ function parseCommonErrors(sourceDir) {
   }
 
   return byChapter;
+}
+
+const NOTE_SKIP_RE =
+  /^(?:関連する共通エラー|デバッグのヒント|さらに学ぶには|まとめ|共通の対処戦略|トラブルシューティング.*)$/;
+// コードや別の項目がないと意味が通らない文
+const NOTE_SKIP_SENTENCE_RE =
+  /^(?:以下|次)の(?:コード|例)|コード例です|を示しています|を参照してください|で扱います|^コンパイルできる全文|[：:]$/;
+const FIX_MARK_RE = /修正|○|良い例|正しい|方法\d|対処/;
+const JAPANESE_RE = /[\u3040-\u30ff\u4e00-\u9faf]/;
+const MAX_POINTS = 8;
+const MAX_FIXES = 4;
+
+function toSentences(text) {
+  return (text.match(/[^。]+。?/g) ?? [])
+    .map((t) => t.trim())
+    .filter((t) => t.length >= 12 && t.length <= 160 && !NOTE_SKIP_SENTENCE_RE.test(t))
+    .map((t) => (t.endsWith('。') ? t : `${t}。`));
+}
+
+/**
+ * 付録P（よくあるエラーと対処法。公開リポジトリにある資料）の1項目を、対処メモにする。
+ * - points: 原因と対処を説明した文（AIはこの文を選ぶだけで、書き換えない）
+ * - fixes: コードのコメントに書かれている直し方
+ * - terms: コードに出てくる名前（検索だけに使う）
+ */
+function buildErrorNotes(sourceDir, errorSectionIds) {
+  const dir = path.join(sourceDir, 'appendix', 'common-errors', 'chapters');
+  const notes = [];
+  if (!fs.existsSync(dir)) return notes;
+
+  for (const file of fs.readdirSync(dir).filter((f) => /^chapter\d{2}\.md$/.test(f)).sort()) {
+    const chNum = Number(file.slice(7, 9));
+    const sectionId = errorSectionIds.get(chNum);
+    if (!sectionId) continue;
+    const { sections } = splitMarkdownSections(fs.readFileSync(path.join(dir, file), 'utf8'));
+
+    sections.forEach((sec, index) => {
+      if (NOTE_SKIP_RE.test(sec.heading)) return;
+      const points = [];
+      const fixes = [];
+      const terms = new Set();
+      let message = '';
+      let fence = null;
+      let sub = '';
+      let inFix = false;
+
+      for (const raw of sec.lines) {
+        const line = raw.trim();
+        const open = line.match(/^```(\w*)/);
+        if (open) {
+          fence = fence === null ? open[1] || 'text' : null;
+          inFix = /対処|修正/.test(sub) && !/原因/.test(sub);
+          continue;
+        }
+        if (fence === null) {
+          if (line.startsWith('#')) sub = line;
+          else if (line && !line.startsWith('|') && !line.startsWith('<')) {
+            points.push(...toSentences(stripMarkdown(line.replace(/^(?:[-*+]|\d+\.)\s+/, ''))));
+          }
+        } else if (fence === 'text' && /メッセージ/.test(sub)) {
+          if (!message && line) message = line.slice(0, 160);
+        } else if (fence === 'java') {
+          const [code, ...rest] = line.split('//');
+          for (const m of code.matchAll(/[A-Za-z_][\w.]*/g)) {
+            terms.add(m[0]);
+            for (const part of m[0].split('.')) if (part.length >= 2) terms.add(part);
+          }
+          const comment = rest.join('//').trim();
+          if (!JAPANESE_RE.test(comment)) continue;
+          if (FIX_MARK_RE.test(comment)) inFix = true;
+          else if (/エラー例|×|悪い例|誤った/.test(comment)) inFix = false;
+          if (!inFix) continue;
+          const fix = comment
+            .replace(/^(?:○\s*)?(?:(?:修正版|修正例|修正|方法|良い例)\s*\d*\s*[：:（]?\s*)?/, '')
+            .replace(/（[^）]*）?$/, '')
+            .trim();
+          if (fix.length >= 8 && !/エラー|^\d/.test(fix)) fixes.push(fix.replace(/。$/, ''));
+        }
+      }
+      if (points.length === 0 && fixes.length === 0) return;
+      notes.push({
+        id: `note-${String(chNum).padStart(2, '0')}-${String(index + 1).padStart(2, '0')}`,
+        sectionId,
+        title: sec.heading,
+        ...(message ? { message } : {}),
+        points: [...new Set(points)].slice(0, MAX_POINTS),
+        fixes: [...new Set(fixes)].slice(0, MAX_FIXES),
+        terms: [...terms].filter((t) => t.length >= 2).join(' '),
+      });
+    });
+  }
+  return notes;
 }
 
 function isMetaHeading(heading) {
@@ -603,6 +697,17 @@ function main() {
 
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
   fs.writeFileSync(outputPath, `${JSON.stringify(items, null, 2)}\n`, 'utf8');
+
+  const errorSectionIds = new Map();
+  for (const item of items) {
+    if (item.type === 'chapter' && /よくある(?:エラー|失敗)/.test(item.section)) {
+      errorSectionIds.set(Number(item.id.slice(2, 4)), item.id);
+    }
+  }
+  const notes = buildErrorNotes(sourceDir, errorSectionIds);
+  const notesPath = path.join(path.dirname(outputPath), 'error-notes.json');
+  fs.writeFileSync(notesPath, `${JSON.stringify(notes, null, 1)}\n`, 'utf8');
+  console.log(`Generated ${notesPath}: ${notes.length} notes, ${(fs.statSync(notesPath).size / 1024).toFixed(1)} KB`);
 
   const chCount = items.filter((i) => i.type === 'chapter').length;
   const appCount = items.filter((i) => i.type === 'appendix').length;

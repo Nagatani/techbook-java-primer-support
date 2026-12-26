@@ -218,7 +218,7 @@ export function tokenizeJapanese(text: string): string[] {
 }
 
 /**
- * Returns core technical/content terms extracted from the query (for LLM guardrails).
+ * Returns core technical/content terms extracted from the query.
  */
 export function extractCoreTerms(rawQuery: string): string[] {
   const normalized = normalizeText(rawQuery);
@@ -308,6 +308,10 @@ export function preprocessQuery(rawQuery: string): string {
       extras.push(...rule.expand);
     }
   }
+
+  // 記号は単語として切り出されないので、意味のわかる語に置き換える
+  if (/\d\s*\/\s*\d/.test(qLower)) extras.push('割り算', '型変換', '整数');
+  if (qLower.includes('==')) extras.push('==とequalsの違い', 'equals', '参照');
 
   if (extras.length === 0) return baseQuery;
   return `${baseQuery} ${extras.join(' ')}`;

@@ -101,7 +101,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  scroll-margin-top: 132px;
+  scroll-margin-top: 88px;
 }
 
 .userBubbleWrap {
@@ -121,7 +121,7 @@
   word-break: break-word;
 }
 
-.aiCard {
+.guideCard {
   background: var(--color-surface);
   border: 1px solid var(--color-accent-border);
   border-left: 4px solid var(--color-accent);
@@ -131,14 +131,6 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.aiCardThinking {
-  border-color: var(--color-primary-border);
-  border-left-color: var(--color-primary);
-  background: linear-gradient(135deg, #f8fbff 0%, #f1f7fe 50%, #f8fbff 100%);
-  box-shadow: 0 4px 16px rgba(31, 95, 153, 0.1);
 }
 
 .resultsCard {
@@ -168,23 +160,14 @@
   color: var(--color-text-muted);
 }
 
-.modeBadge {
+.badge {
   font-weight: 700;
   padding: 2px 8px;
   border-radius: var(--radius-pill);
   font-size: 11.5px;
-}
-
-.modeBadgeLight {
   background: var(--color-surface-subtle);
   color: var(--color-text-secondary);
   border: 1px solid var(--color-border);
-}
-
-.modeBadgeAI {
-  background: var(--color-accent-soft);
-  color: var(--color-accent);
-  border: 1px solid var(--color-accent-border);
 }
 
 .guidanceBox {
@@ -223,6 +206,52 @@
 .explanationNote {
   margin: 2px 0 0;
   font-size: 11.5px;
+  color: var(--color-text-muted);
+}
+
+.choiceBox {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.choiceLead {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.choiceList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.choice {
+  border: 1px solid var(--color-primary-border);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  font-size: 14px;
+  text-align: left;
+}
+
+.choice:hover:not(:disabled) {
+  background: var(--color-primary-soft);
+}
+
+.choiceNone {
+  border-color: var(--color-border-strong);
+  color: var(--color-text-muted);
+}
+
+.choiceMore {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
   color: var(--color-text-muted);
 }
 
@@ -305,119 +334,10 @@
   color: var(--color-text);
 }
 
-.resultsSection {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
 .resultsList {
   display: flex;
   flex-direction: column;
   gap: 8px;
-}
-
-.generating {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 12px 14px;
-  border-radius: var(--radius-md);
-  background: var(--color-primary-soft);
-  border: 1px solid var(--color-primary-border);
-}
-
-.generatingHeader {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--color-primary);
-}
-
-.thinkingDots {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.thinkingDots span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--color-primary);
-  animation: dotPulse 1.2s ease-in-out infinite;
-}
-
-.thinkingDots span:nth-child(2) {
-  animation-delay: 0.16s;
-}
-
-.thinkingDots span:nth-child(3) {
-  animation-delay: 0.32s;
-}
-
-@keyframes dotPulse {
-  0%,
-  80%,
-  100% {
-    transform: scale(0.65);
-    opacity: 0.4;
-  }
-  40% {
-    transform: scale(1.05);
-    opacity: 1;
-  }
-}
-
-.shimmerGroup {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.shimmerBar {
-  height: 11px;
-  border-radius: var(--radius-pill);
-  background: linear-gradient(
-    90deg,
-    rgba(31, 95, 153, 0.1) 25%,
-    rgba(31, 95, 153, 0.22) 50%,
-    rgba(31, 95, 153, 0.1) 75%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.6s ease-in-out infinite;
-}
-
-.shimmerShort {
-  width: 62%;
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .thinkingDots span,
-  .shimmerBar {
-    animation: none;
-  }
-}
-
-.aiFallbackNote {
-  margin: 0;
-  font-size: 12.5px;
-  color: var(--color-warning);
-  background: var(--color-warning-soft);
-  border: 1px solid var(--color-warning-border);
-  border-radius: var(--radius-sm);
-  padding: 6px 10px;
 }
 
 .noResults {
@@ -514,8 +434,15 @@
     max-width: 92%;
   }
 
-  .aiCard,
+  .guideCard,
   .resultsCard {
     padding: 13px;
+  }
+}
+
+/* ヘッダーを固定しない幅（Header.module.css と同じ） */
+@media (max-width: 640px) {
+  .turn {
+    scroll-margin-top: 12px;
   }
 }
