@@ -19,6 +19,7 @@ const BENCHMARK = [
   { q: 'NumberFormatExceptionが出た', expect: ['ch01-08', 'ch02-09'] },
 
   // Ch2: Basic syntax
+  { q: 'Integerとintの使い分けについておしえてください', expect: ['ch09-03', 'ch02-01', 'ch02-04'] },
   { q: 'ループが止まらなくなった', expect: ['ch02-05'] },
   { q: '整数同士の割り算で小数にならない', expect: ['ch02-04', 'ch02-03'] },
   { q: '配列の要素を全部表示したい', expect: ['ch02-06'] },

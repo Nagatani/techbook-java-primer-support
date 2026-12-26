@@ -3,9 +3,54 @@ import type { SearchResult, TextbookEntry } from '../types';
 
 const ASCII_WORD_RE = /[a-zA-Z0-9_]+/g;
 const CJK_RUN_RE = /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9faf]+/g;
+const HIRAGANA_ONLY_RE = /^[\u3040-\u309f]+$/;
+
+type SegmenterLike = {
+  segment: (input: string) => Iterable<{ segment: string; isWordLike?: boolean }>;
+};
+
+const jaSegmenter: SegmenterLike | null =
+  typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function'
+    ? new Intl.Segmenter('ja', { granularity: 'word' })
+    : null;
+
+// Conversational stopwords & particles stripped during query preprocessing
+const JP_STOPWORDS = new Set([
+  'の', 'と', 'を', 'は', 'が', 'に', 'で', 'へ', 'も', 'や', 'か', 'ね', 'よ',
+  'から', 'まで', 'より', 'など', 'だけ', 'ほど', 'くらい', 'ぐらい', 'ずつ',
+  'こと', 'もの', 'とき', 'ため', 'よう', 'そう', 'それ', 'これ', 'あれ',
+  'ここ', 'そこ', 'あそこ', 'どこ', 'どれ', 'どの', '何', 'なに', 'なん',
+  'ある', 'いる', 'なる', 'する', 'できる', 'れる', 'られる', 'せる',
+  'です', 'ます', 'ました', 'ません', 'でした', 'たい', 'ない', 'なく',
+  'しない', 'したら', 'すれば', 'なら', 'たら', 'ても', 'でも', 'けど',
+  'ので', 'のに', 'とは', 'には', 'では', 'には', 'という', 'って', 'った',
+  'について', 'お', 'し', 'て', 'た', 'だ', 'な', 'い', 'え', 'えて', 'くだ',
+  'さい', 'ください', 'おしえ', 'おしえて', '教え', '教えて', '分', '分か',
+  'わから', '分からない', 'わからない', '言', 'われ', 'われる', '出', '出た',
+  '結果', 'おかしい', '起き', '起きて', '忘れ', '忘れて', '忘れ', '名', '中',
+]);
+
+// Generic question/intent terms dropped ONLY when specific technical terms exist
+const GENERIC_QUESTION_WORDS = new Set([
+  '使い分け', '使い分ける', '違い', '比較', '方法', 'やり方', '書き方',
+  '使い方', '意味', '理由', '原因', '対処', '確認', '質問', '相談',
+  '問題', '内容', '場合', '部分', '箇所', 'エラー', '出', '出た',
+]);
 
 // Beginner phrasing -> textbook terminology expansion
 const SYNONYMS: Array<{ patterns: string[]; excludePatterns?: string[]; expand: string[] }> = [
+  {
+    patterns: ['クラス名とファイル名', 'ファイル名とクラス名'],
+    expand: ['クラス名とファイル名の不一致', 'よくあるエラーと対処法'],
+  },
+  {
+    patterns: ['範囲外', 'arrayindexoutofboundsexception'],
+    expand: ['ArrayIndexOutOfBoundsException', '配列', '範囲外'],
+  },
+  {
+    patterns: ['integer', 'ラッパー', 'ボクシング', 'オートボクシング'],
+    expand: ['Integer', 'ラッパークラス', 'オートボクシング', 'プリミティブ型', '基本データ型'],
+  },
   {
     patterns: ['ループ', '繰り返し', 'まわす', '回す', '止まらない', '無限'],
     expand: ['制御構造', 'while', 'for', '繰り返し', 'ループ'],
@@ -27,7 +72,7 @@ const SYNONYMS: Array<{ patterns: string[]; excludePatterns?: string[]; expand: 
     expand: ['文字列', 'equals', 'String'],
   },
   {
-    patterns: ['ぬるぽ', 'null', 'NullPointerException'],
+    patterns: ['ぬるぽ', 'null', 'nullpointerexception'],
     expand: ['NullPointerException', 'null', 'エラー'],
   },
   {
@@ -98,7 +143,8 @@ const STOP_BIGRAMS = new Set([
   'ませ', 'せん', 'なか', 'かっ', 'くな', 'られ', 'れる', 'が出', '出た',
   '言わ', 'われ', '起き', 'きて', 'たら', 'なら', 'しま', 'いま', 'まし',
   '方法', 'やり', '方わ', 'わか', 'らな', '教え', 'えて', 'くだ', 'ださ',
-  'さい', '分か', 'なっ', 'てし', 'おか', 'かし', 'しい', '結果',
+  'さい', '分か', 'なっ', 'てし', 'おか', 'かし', 'しい', '結果', 'につ',
+  'つい', 'いて', 'おし', 'しえ',
 ]);
 
 function normalizeText(text: string): string {
@@ -107,19 +153,49 @@ function normalizeText(text: string): string {
 
 /**
  * Custom tokenizer optimized for mixed Japanese + Java identifier text.
- * - Extracts full ASCII words/identifiers (e.g., NullPointerException, ArrayList, if)
- * - Extracts 2-grams from Japanese runs so substring matches work cleanly
+ * - Uses browser-native Intl.Segmenter('ja', { granularity: 'word' }) when available (0 KB overhead)
+ * - Extracts full ASCII words/identifiers (e.g., NullPointerException, Integer, int)
+ * - Adds 2-grams for Japanese compound words so partial matches still work cleanly
  */
 export function tokenizeJapanese(text: string): string[] {
   const normalized = normalizeText(text);
   const tokens: string[] = [];
 
+  if (jaSegmenter) {
+    for (const seg of jaSegmenter.segment(normalized)) {
+      if (!seg.isWordLike) continue;
+      const word = seg.segment.trim();
+      if (!word) continue;
+
+      if (/^[a-z0-9_]+$/.test(word)) {
+        tokens.push(word);
+        continue;
+      }
+
+      if (JP_STOPWORDS.has(word)) continue;
+      if (word.length === 1 && HIRAGANA_ONLY_RE.test(word)) continue;
+
+      tokens.push(word);
+
+      // Also emit 2-grams for longer CJK words so compound mismatches still hit
+      if (word.length >= 3 && CJK_RUN_RE.test(word)) {
+        CJK_RUN_RE.lastIndex = 0;
+        for (let i = 0; i <= word.length - 2; i += 1) {
+          const bg = word.slice(i, i + 2);
+          if (!STOP_BIGRAMS.has(bg)) {
+            tokens.push(bg);
+          }
+        }
+      }
+    }
+    return tokens;
+  }
+
+  // Fallback for environments without Intl.Segmenter
   const asciiMatches = normalized.match(ASCII_WORD_RE);
   if (asciiMatches) {
     for (const word of asciiMatches) {
-      if (word.length >= 1) {
-        tokens.push(word);
-      }
+      if (word.length >= 1) tokens.push(word);
     }
   }
 
@@ -130,15 +206,10 @@ export function tokenizeJapanese(text: string): string[] {
         tokens.push(run);
         continue;
       }
-      // Also include short whole words (2..6 chars) for exact boost
-      if (run.length <= 6) {
-        tokens.push(run);
-      }
+      if (run.length <= 6) tokens.push(run);
       for (let i = 0; i <= run.length - 2; i += 1) {
         const bg = run.slice(i, i + 2);
-        if (!STOP_BIGRAMS.has(bg)) {
-          tokens.push(bg);
-        }
+        if (!STOP_BIGRAMS.has(bg)) tokens.push(bg);
       }
     }
   }
@@ -146,7 +217,46 @@ export function tokenizeJapanese(text: string): string[] {
   return tokens;
 }
 
-function expandQuery(rawQuery: string): string {
+/**
+ * Extracts meaningful query keywords using Japanese word segmentation
+ * before passing to MiniSearch. Generic words like 「使い分け」「教えて」
+ * are dropped whenever specific technical terms are present.
+ */
+export function preprocessQuery(rawQuery: string): string {
+  const normalized = normalizeText(rawQuery);
+  const specificTerms: string[] = [];
+  const genericTerms: string[] = [];
+
+  if (jaSegmenter) {
+    for (const seg of jaSegmenter.segment(normalized)) {
+      if (!seg.isWordLike) continue;
+      const word = seg.segment.trim();
+      if (!word) continue;
+
+      if (/^[a-z0-9_]+$/.test(word)) {
+        specificTerms.push(word);
+        continue;
+      }
+
+      if (JP_STOPWORDS.has(word)) continue;
+      if (word.length === 1 && HIRAGANA_ONLY_RE.test(word)) continue;
+
+      if (GENERIC_QUESTION_WORDS.has(word)) {
+        genericTerms.push(word);
+      } else {
+        specificTerms.push(word);
+      }
+    }
+  }
+
+  const baseTerms =
+    specificTerms.length > 0
+      ? specificTerms
+      : genericTerms.length > 0
+        ? genericTerms
+        : [rawQuery];
+
+  const baseQuery = baseTerms.join(' ');
   const qLower = normalizeText(rawQuery);
   const extras: string[] = [];
 
@@ -162,8 +272,8 @@ function expandQuery(rawQuery: string): string {
     }
   }
 
-  if (extras.length === 0) return rawQuery;
-  return `${rawQuery} ${extras.join(' ')}`;
+  if (extras.length === 0) return baseQuery;
+  return `${baseQuery} ${extras.join(' ')}`;
 }
 
 interface IndexedDoc {
@@ -222,8 +332,8 @@ export class TextbookSearchEngine {
     const trimmed = query.trim();
     if (!trimmed) return [];
 
-    const expanded = expandQuery(trimmed);
-    const rawResults = this.miniSearch.search(expanded);
+    const processed = preprocessQuery(trimmed);
+    const rawResults = this.miniSearch.search(processed);
 
     // Down-rank summary/exercise meta sections so explanatory sections lead
     const adjusted: SearchResult[] = [];
