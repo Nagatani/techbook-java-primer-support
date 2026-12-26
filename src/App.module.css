@@ -120,15 +120,42 @@
   word-break: break-word;
 }
 
-.assistantCard {
+.aiCard {
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-accent-border);
+  border-left: 4px solid var(--color-accent);
   border-radius: 4px 14px 14px 14px;
   padding: 16px;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.aiCardThinking {
+  border-color: var(--color-primary-border);
+  border-left-color: var(--color-primary);
+  background: linear-gradient(135deg, #f8fbff 0%, #f1f7fe 50%, #f8fbff 100%);
+  box-shadow: 0 4px 16px rgba(31, 95, 153, 0.1);
+}
+
+.resultsCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.resultsCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .assistantMeta {
@@ -291,25 +318,94 @@
 
 .generating {
   display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+  border: 1px solid var(--color-primary-border);
+}
+
+.generatingHeader {
+  display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   font-size: 13.5px;
+  font-weight: 600;
   color: var(--color-primary);
-  padding: 8px 0;
 }
 
-.spinner {
-  width: 14px;
-  height: 14px;
-  border: 2px solid var(--color-primary-border);
-  border-top-color: var(--color-primary);
+.thinkingDots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.thinkingDots span {
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  animation: spin 0.8s linear infinite;
+  background: var(--color-primary);
+  animation: dotPulse 1.2s ease-in-out infinite;
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
+.thinkingDots span:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.thinkingDots span:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@keyframes dotPulse {
+  0%,
+  80%,
+  100% {
+    transform: scale(0.65);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+.shimmerGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.shimmerBar {
+  height: 11px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    90deg,
+    rgba(31, 95, 153, 0.1) 25%,
+    rgba(31, 95, 153, 0.22) 50%,
+    rgba(31, 95, 153, 0.1) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+.shimmerShort {
+  width: 62%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thinkingDots span,
+  .shimmerBar {
+    animation: none;
   }
 }
 
@@ -417,7 +513,8 @@
     max-width: 92%;
   }
 
-  .assistantCard {
+  .aiCard,
+  .resultsCard {
     padding: 13px;
   }
 }

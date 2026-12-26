@@ -265,35 +265,66 @@ export function App() {
                   <div className={styles.userBubble}>{turn.query}</div>
                 </div>
 
-                <div className={styles.assistantCard}>
-                  <div className={styles.assistantMeta}>
-                    <span
-                      className={`${styles.modeBadge} ${
-                        turn.mode === 'ai' && !turn.aiError
-                          ? styles.modeBadgeAI
-                          : styles.modeBadgeLight
-                      }`}
-                    >
-                      {turn.mode === 'ai' && !turn.aiError ? 'AIモード' : '軽量モード'}
-                    </span>
-                    <span>
-                      {new Date(turn.timestamp).toLocaleTimeString('ja-JP', {
-                        hour: '2-digit',
-                        minute: '2-digit',
-                      })}
-                    </span>
-                  </div>
-
-                  {turn.results.length === 0 ? (
+                {turn.results.length === 0 ? (
+                  <div className={styles.resultsCard}>
+                    <div className={styles.assistantMeta}>
+                      <span className={`${styles.modeBadge} ${styles.modeBadgeLight}`}>
+                        検索結果
+                      </span>
+                      <span>
+                        {new Date(turn.timestamp).toLocaleTimeString('ja-JP', {
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        })}
+                      </span>
+                    </div>
                     <p className={styles.noResults}>
                       該当する教科書の節が見つかりませんでした。もう少し短いキーワード（例：<code>for</code>、<code>配列</code>、<code>equals</code>、<code>例外</code>）で試してみてください。
                     </p>
-                  ) : (
-                    <>
+                  </div>
+                ) : (
+                  <>
+                    <div
+                      className={`${styles.aiCard} ${
+                        turn.isGenerating ? styles.aiCardThinking : ''
+                      }`}
+                    >
+                      <div className={styles.assistantMeta}>
+                        <span
+                          className={`${styles.modeBadge} ${
+                            turn.mode === 'ai' && !turn.aiError
+                              ? styles.modeBadgeAI
+                              : styles.modeBadgeLight
+                          }`}
+                        >
+                          {turn.mode === 'ai' && !turn.aiError
+                            ? turn.isGenerating
+                              ? 'AIモード（思考中…）'
+                              : 'AIモードの回答'
+                            : '軽量モード（定型ガイド）'}
+                        </span>
+                        <span>
+                          {new Date(turn.timestamp).toLocaleTimeString('ja-JP', {
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          })}
+                        </span>
+                      </div>
+
                       {turn.isGenerating ? (
-                        <div className={styles.generating}>
-                          <span className={styles.spinner} aria-hidden="true" />
-                          <span>基礎的なヒントと、TA・講師への質問文を作成しています…</span>
+                        <div className={styles.generating} role="status" aria-live="polite">
+                          <div className={styles.generatingHeader}>
+                            <span className={styles.thinkingDots} aria-hidden="true">
+                              <span />
+                              <span />
+                              <span />
+                            </span>
+                            <span>教科書の該当箇所をもとに、ヒントと質問文を考えています…</span>
+                          </div>
+                          <div className={styles.shimmerGroup} aria-hidden="true">
+                            <div className={styles.shimmerBar} />
+                            <div className={`${styles.shimmerBar} ${styles.shimmerShort}`} />
+                          </div>
                         </div>
                       ) : (
                         <>
@@ -352,25 +383,30 @@ export function App() {
                           </div>
                         </div>
                       )}
+                    </div>
 
-                      <div className={styles.resultsSection}>
+                    <div className={styles.resultsCard}>
+                      <div className={styles.resultsCardHeader}>
                         <h3 className={styles.sectionHeading}>
-                          教科書の該当箇所（関連度上位{turn.results.length}件）
+                          教科書の検索結果（関連度上位{turn.results.length}件）
                         </h3>
-                        <div className={styles.resultsList}>
-                          {turn.results.map((res, idx) => (
-                            <ResultCard
-                              key={res.entry.id}
-                              entry={res.entry}
-                              rank={idx + 1}
-                              highlighted={matchedEntry?.id === res.entry.id}
-                            />
-                          ))}
-                        </div>
+                        <span className={`${styles.modeBadge} ${styles.modeBadgeLight}`}>
+                          全文検索
+                        </span>
                       </div>
-                    </>
-                  )}
-                </div>
+                      <div className={styles.resultsList}>
+                        {turn.results.map((res, idx) => (
+                          <ResultCard
+                            key={res.entry.id}
+                            entry={res.entry}
+                            rank={idx + 1}
+                            highlighted={matchedEntry?.id === res.entry.id}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  </>
+                )}
               </div>
             );
           })}
