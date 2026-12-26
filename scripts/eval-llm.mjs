@@ -71,7 +71,7 @@ try {
   }
 
   console.log(`\nモデル: ${model}`);
-  for (const s of ['dev', 'test', 'holdout', 'holdout2', 'holdout3']) {
+  for (const s of ['dev', 'test', 'holdout', 'holdout2', 'holdout3', 'holdout4']) {
     const r = rows.filter((x) => x.set === s);
     if (!r.length) continue;
     const times = r.map((x) => x.ms).filter((ms) => ms > 0).sort((a, b) => a - b);

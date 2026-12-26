@@ -24,7 +24,7 @@ for (const f of faq) {
 }
 const faqIndex = new FaqIndex(faq);
 
-for (const set of ['dev', 'test', 'holdout', 'holdout2', 'holdout3'].filter((s) => !only || s === only)) {
+for (const set of ['dev', 'test', 'holdout', 'holdout2', 'holdout3', 'holdout4'].filter((s) => !only || s === only)) {
   const rows = QUESTIONS.filter((q) => q.set === set).map((item) => {
     const result = buildGuide(item.q, engine, notes, faqIndex);
     return { item, result, outOfScope: !!item.outOfScope, ...gradeResult(item, result) };

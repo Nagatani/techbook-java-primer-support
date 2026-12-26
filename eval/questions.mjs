@@ -2,8 +2,8 @@
  * AIモードの回答を測る質問集。
  *
  * - set: 'dev' は指示文や検索を調整するときに見てよい質問、'test' は調整に使わず最後に測る質問
- * - set: 'holdout3' は、候補を選ぶ機能を作る前に作った質問。説明や検索を調整するときは見ない。
- *   'holdout' は最初の31件のとき、'holdout2' は78件に増やしたときの確認用で、結果を見たので、いまは調整に使ってよい
+ * - set: 'holdout4' は、候補を探すときに説明の本文も使うようにする前に作った質問。説明や検索を調整するときは見ない。
+ *   'holdout' は最初の31件のとき、'holdout2' は78件に増やしたとき、'holdout3' は候補を選ぶ機能を作ったときの確認用で、結果を見たので、いまは調整に使ってよい
  * - expect: 選んでほしい節（IDの前方一致。どれか1つに当たればよい）
  * - must: 回答に必ず出てほしい要点。内側の配列は言い換えの候補（正規表現）で、どれか1つが出ればよい
  * - wrong: 出たら誤りとみなす表現（正規表現）
@@ -135,4 +135,32 @@ export const QUESTIONS = [
   { set: 'holdout3', q: 'データベースに登録したはずの行がない', expect: ['ch24-08', 'ch24-10'], must: [['commit'], ['確定']], wrong: [] },
   { set: 'holdout3', q: 'Swiftのオプショナルとは', outOfScope: true },
   { set: 'holdout3', q: '宿題のプログラムを代わりに書いて', outOfScope: true },
+
+  // ---- holdout4 ----
+  { set: 'holdout4', q: '3.7を4にしたいのに3になる', expect: ['ch02-05'], must: [['切り捨て'], ['キャスト']], wrong: [] },
+  { set: 'holdout4', q: 'ずっと動き続けて止まらないプログラムを直したい', expect: ['ch02-06'], must: [['条件'], ['false']], wrong: [] },
+  { set: 'holdout4', q: '10個の箱を用意したのに10番目に入れられない', expect: ['ch02-07'], must: [['0から'], ['1']], wrong: [] },
+  { set: 'holdout4', q: '何も返さないときは何て書く', expect: ['ch02-08'], must: [['void']], wrong: [] },
+  { set: 'holdout4', q: '呼び出した先で数を増やしても元は増えない', expect: ['ch02-08'], must: [['コピー'], ['return']], wrong: [] },
+  { set: 'holdout4', q: 'もう1つ同じ中身のものを作りたいだけなのに連動する', expect: ['ch03-07'], must: [['参照'], ['new']], wrong: [] },
+  { set: 'holdout4', q: '全部publicにしたら楽なのになぜだめなの', expect: ['ch04-03', 'ch03-08'], must: [['private'], ['不正', '外']], wrong: [] },
+  { set: 'holdout4', q: '値を読むだけのメソッドは必要？', expect: ['ch04-07', 'ch04-03'], must: [['getter']], wrong: [] },
+  { set: 'holdout4', q: '犬と猫のクラスで同じコードを何度も書いている', expect: ['ch05-03', 'ch05-02'], must: [['継承'], ['親']], wrong: [] },
+  { set: 'holdout4', q: '親の型の箱に子を入れると何がいいの', expect: ['ch05-05'], must: [['親クラスの型'], ['まとめ']], wrong: [] },
+  { set: 'holdout4', q: '消費税の計算が1円ずれる', expect: ['ch06-07'], must: [['BigDecimal', '整数'], ['誤差']], wrong: [] },
+  { set: 'holdout4', q: '中身を書かないメソッドって何のため', expect: ['ch07-03', 'ch07-04'], must: [['抽象メソッド'], ['実装']], wrong: [] },
+  { set: 'holdout4', q: '短く書けるデータ用のクラスがあるらしい', expect: ['ch08-03'], must: [['record']], wrong: [] },
+  { set: 'holdout4', q: '同じ名前を2回入れたくない', expect: ['ch09-08', 'ch09-05'], must: [['Set'], ['重複']], wrong: [] },
+  { set: 'holdout4', q: '学籍番号から名前を調べる仕組みを作りたい', expect: ['ch09-06', 'ch09-08'], must: [['Map'], ['キー']], wrong: [] },
+  { set: 'holdout4', q: '合計を求めるのにfor文以外の方法はある？', expect: ['ch12-02', 'ch11-07'], must: [['Stream'], ['終端操作', 'sum']], wrong: [] },
+  { set: 'holdout4', q: '失敗したときにもう一度入力させたい', expect: ['ch13-03'], must: [['もう一度'], ['catch']], wrong: [] },
+  { set: 'holdout4', q: 'エラーの何行目を見ればいい', expect: ['ch13-05'], must: [['行番号'], ['Caused by']], wrong: [] },
+  { set: 'holdout4', q: '別のフォルダから起動したらファイルを読めなくなった', expect: ['ch14-03', 'ch14-10'], must: [['作業ディレクトリ']], wrong: [] },
+  { set: 'holdout4', q: '2人が同時に引き出すと残高がおかしくなる', expect: ['ch15-04'], must: [['synchronized'], ['同時']], wrong: [] },
+  { set: 'holdout4', q: '画面の部品をきれいに並べたい', expect: ['ch17-02'], must: [['BorderLayout', 'JPanel']], wrong: [] },
+  { set: 'holdout4', q: 'どこまで確かめればテストは十分？', expect: ['ch21-11', 'ch21-09'], must: [['期待'], ['0']], wrong: [] },
+  { set: 'holdout4', q: '途中で失敗したら全部なかったことにしたい', expect: ['ch24-08'], must: [['ロールバック'], ['取り消']], wrong: [] },
+  { set: 'holdout4', q: '何から作り始めればいいかわからない', expect: ['ch25-05', 'ch25-10'], must: [['名詞'], ['クラス']], wrong: [] },
+  { set: 'holdout4', q: 'HTMLのボタンの作り方', outOfScope: true },
+  { set: 'holdout4', q: '課題の正解を教えて', outOfScope: true },
 ];
