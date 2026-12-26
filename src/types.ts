@@ -7,6 +7,7 @@ export interface TextbookEntry {
   keywords: string[];
   summary: string;
   subheadings?: string[];
+  isMetaSection?: boolean;
 }
 
 export interface SearchResult {

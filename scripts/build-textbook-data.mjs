@@ -249,6 +249,62 @@ function extractSubheadings(linesNoCode) {
   return subs;
 }
 
+function parseCommonErrors(sourceDir) {
+  const byChapter = new Map();
+  const dir = path.join(sourceDir, 'appendix', 'common-errors', 'chapters');
+  if (!fs.existsSync(dir)) return byChapter;
+
+  const files = fs.readdirSync(dir).filter((f) => /^chapter\d{2}\.md$/.test(f));
+  for (const file of files) {
+    const chNum = Number(file.match(/^chapter(\d{2})\.md$/)[1]);
+    const content = fs.readFileSync(path.join(dir, file), 'utf8');
+    const lines = content.split(/\r?\n/);
+
+    const titles = [];
+    const errorTokens = new Set();
+    let inFence = false;
+    let inErrorMsg = false;
+
+    for (const line of lines) {
+      const fence = line.match(/^(`{3,}|~{3,})/);
+      if (fence) {
+        inFence = !inFence;
+        continue;
+      }
+
+      if (!inFence) {
+        const h2 = line.match(/^##\s+(.+)$/);
+        if (h2) {
+          const title = stripMarkdown(h2[1]).trim();
+          if (title) titles.push(title);
+          inErrorMsg = false;
+          continue;
+        }
+        const h3 = line.match(/^###\s+(.+)$/);
+        if (h3) {
+          inErrorMsg = /エラーメッセージ/.test(h3[1]);
+          continue;
+        }
+      } else if (inErrorMsg) {
+        // Extract concise Java error/exception identifiers (no full code dumps)
+        const matches = line.matchAll(/\b([A-Z][a-zA-Z0-9]*(?:Exception|Error)|cannot find symbol|incompatible types|non-static variable|variable .* might not have been initialized|array index out of bounds)\b/g);
+        for (const m of matches) {
+          errorTokens.add(m[1]);
+        }
+      }
+    }
+
+    byChapter.set(chNum, { titles, errorTokens: [...errorTokens] });
+  }
+
+  return byChapter;
+}
+
+function isMetaHeading(heading) {
+  const h = heading.trim();
+  return /^(?:章末の)?まとめ$|^章末演習$|^演習問題$/.test(h);
+}
+
 function buildSummary(linesNoCode, heading, subheadings) {
   const paragraphs = [];
   const bullets = [];
@@ -348,23 +404,26 @@ function buildSummary(linesNoCode, heading, subheadings) {
   return summary;
 }
 
-function buildKeywords({ chapterTitle, heading, subheadings, linesNoCode, rawText, glossaryCandidates }) {
+function buildKeywords({ chapterTitle, heading, subheadings, linesNoCode, rawText, glossaryCandidates, extraKeywords = [] }) {
   const seen = new Set();
   const keywords = [];
 
   const add = (kw) => {
     if (!kw) return;
     const cleaned = kw.trim();
-    if (cleaned.length < 2 || cleaned.length > 36) return;
+    if (cleaned.length < 2 || cleaned.length > 40) return;
     const key = cleaned.toLowerCase();
     if (seen.has(key)) return;
     seen.add(key);
     keywords.push(cleaned);
   };
 
-  // 1. Section heading and cleaned subheadings
+  // 1. Section heading, extra error keywords, and cleaned subheadings
   add(heading);
-  for (const sub of subheadings.slice(0, 8)) {
+  for (const kw of extraKeywords) {
+    add(kw);
+  }
+  for (const sub of subheadings.slice(0, 12)) {
     add(sub);
   }
 
@@ -381,12 +440,12 @@ function buildKeywords({ chapterTitle, heading, subheadings, linesNoCode, rawTex
 
   // 3. Inline code tokens from prose
   const inlineCodeKws = extractInlineCodeKeywords(linesNoCode.join('\n'));
-  for (const kw of inlineCodeKws.slice(0, 12)) {
+  for (const kw of inlineCodeKws.slice(0, 14)) {
     add(kw);
   }
 
   // 4. Fallback: inline code from raw text (including code blocks) if still sparse
-  if (keywords.length < 8) {
+  if (keywords.length < 10) {
     for (const kw of extractInlineCodeKeywords(rawText).slice(0, 8)) {
       add(kw);
     }
@@ -397,7 +456,7 @@ function buildKeywords({ chapterTitle, heading, subheadings, linesNoCode, rawTex
     add(chapterTitle);
   }
 
-  return keywords.slice(0, 24);
+  return keywords.slice(0, 32);
 }
 
 const SKIP_HEADINGS = new Set([
@@ -420,6 +479,7 @@ function main() {
   }
 
   const glossary = parseGlossary(path.join(manuscriptsDir, 'glossary.md'));
+  const commonErrors = parseCommonErrors(sourceDir);
   const files = fs.readdirSync(manuscriptsDir);
 
   const chapterFiles = files
@@ -453,7 +513,12 @@ function main() {
       sectionIndex += 1;
 
       const linesNoCode = stripCodeBlocks(sec.lines);
-      const subheadings = extractSubheadings(linesNoCode);
+      const rawSubheadings = extractSubheadings(linesNoCode);
+      const isErrorSec = /よくあるエラー/.test(sec.heading);
+      const chErrors = isErrorSec ? commonErrors.get(chNum) : undefined;
+      const subheadings = chErrors
+        ? [...new Set([...rawSubheadings, ...chErrors.titles])]
+        : rawSubheadings;
       const summary = buildSummary(linesNoCode, sec.heading, subheadings);
       const keywords = buildKeywords({
         chapterTitle: h1.title,
@@ -462,11 +527,13 @@ function main() {
         linesNoCode,
         rawText: sec.lines.join('\n'),
         glossaryCandidates,
+        extraKeywords: chErrors ? [...chErrors.errorTokens, ...chErrors.titles] : [],
       });
 
       const id = `ch${String(chNum).padStart(2, '0')}-${String(sectionIndex).padStart(2, '0')}`;
       const sectionLabel = `${chNum}.${sectionIndex} ${sec.heading}`;
       const location = `第${chNum}章 ${chNum}.${sectionIndex}節`;
+      const meta = isMetaHeading(sec.heading);
 
       items.push({
         id,
@@ -476,7 +543,8 @@ function main() {
         location,
         keywords,
         summary,
-        subheadings: subheadings.slice(0, 8),
+        subheadings: subheadings.slice(0, 12),
+        ...(meta ? { isMetaSection: true } : {}),
       });
     }
   }

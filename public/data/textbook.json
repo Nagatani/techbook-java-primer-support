@@ -122,7 +122,9 @@
       "java.io",
       "puts",
       "IO.print",
-      "formatted"
+      "formatted",
+      "HelloWorld.java",
+      "HelloWorld"
     ],
     "summary": "ここまでのサンプルコードを見て、「なぜこのような書き方をするのか？」という疑問を持つ人もいるでしょう。 章末の演習課題に取り組む前に、Javaプログラムの基本的な構文と文法要素を体系的に理解しておきましょう。 Javaでは、すべてのコードは「クラス」という単位で記述します。 クラスは、関連するデータとそれを操作する処理をまとめたものです。",
     "subheadings": [
@@ -160,8 +162,17 @@
     "location": "第1章 1.8節",
     "keywords": [
       "よくあるエラーと対処法",
-      "IO",
       "NumberFormatException",
+      "JDKが見つからない",
+      "クラス名とファイル名の不一致",
+      "mainメソッドのシグネチャが間違っている",
+      "クラスファイルが見つからない",
+      "NumberFormatExceptionと入力処理",
+      "IntelliJ IDEAでのプロジェクト設定",
+      "コマンドライン実行のコツ",
+      "デバッグの基本",
+      "初心者向けベストプラクティス",
+      "IO",
       "IntelliJ IDEA",
       "JDK",
       "String[]",
@@ -170,7 +181,17 @@
       "println"
     ],
     "summary": "Javaを始めたばかりの段階でつまずくのは、プログラムの中身よりも、環境の設定やコンパイル・実行の手順であることが多いです。 エラーメッセージには原因の手がかりが書かれているので、まずはメッセージを落ち着いて読む習慣をつけましょう。 本章の内容で出会いやすいエラーは次のとおりです。",
-    "subheadings": []
+    "subheadings": [
+      "JDKが見つからない",
+      "クラス名とファイル名の不一致",
+      "mainメソッドのシグネチャが間違っている",
+      "クラスファイルが見つからない",
+      "NumberFormatExceptionと入力処理",
+      "IntelliJ IDEAでのプロジェクト設定",
+      "コマンドライン実行のコツ",
+      "デバッグの基本",
+      "初心者向けベストプラクティス"
+    ]
   },
   {
     "id": "ch01-09",
@@ -189,7 +210,8 @@
       "FixErrors.java"
     ],
     "summary": "プログラムの形に迷ったら、演習の解答や複数のクラスを使うプログラムはクラスを宣言し、public static void main(String[] args)から書きます。 文法の動きを少し試すときだけは、コンパクトソースファイルを使ってかまいません。 画面への出力はIO.printlnで書きます。 ほかの資料でSystem.out.printlnを見かけたら、IO.printlnと読み替えてください。…",
-    "subheadings": []
+    "subheadings": [],
+    "isMetaSection": true
   },
   {
     "id": "ch01-10",
@@ -215,7 +237,8 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ]
+    ],
+    "isMetaSection": true
   },
   {
     "id": "ch02-01",
@@ -244,7 +267,9 @@
       "Math",
       "BigDecimal",
       "BigInteger",
-      "'\\u0000'"
+      "'\\u0000'",
+      "_Bool",
+      "bool"
     ],
     "summary": "Javaのデータ型は、プログラムの安全性と実行性能を両立できるように設計されています。 Javaには8つの基本データ型（プリミティブ型）があり、これらは数値、文字、真偽値を表現するための基本的な構成要素です。 C言語と比較すると、型のサイズがプラットフォームに依存しないという重要な違いがあります。",
     "subheadings": [
@@ -334,7 +359,9 @@
       "-1",
       "unsigned",
       "char",
-      "-Wconversion"
+      "-Wconversion",
+      "String.valueOf",
+      "str2"
     ],
     "summary": "C言語では、doubleの値をintの変数に代入すると、小数部分が何の知らせもなく切り捨てられます。 また、intとunsigned intを比べるとintの側が符号なしに変換されるため、-1が大きな正の値として扱われ、-1 < 1uは偽になります。 Javaでは、doubleからintへの代入のように値を失うおそれのある変換は、明示的なキャストを書かないとコンパイルエラーになります。…",
     "subheadings": [
@@ -406,7 +433,9 @@
       "free",
       "、浮動小数点型は",
       "'\\u0000'",
-      "System.arraycopy"
+      "System.arraycopy",
+      "java.util.Arrays",
+      "copyOf"
     ],
     "summary": "配列は、同じ型の複数のデータを一括で管理するための基本的なデータ構造です。 学生の成績管理、商品の在庫管理、数値計算など、プログラミングの多くの場面で配列が活用されます。 Javaの配列は、C言語の配列の利便性を継承しつつ、境界チェックや自動初期化により安全性を向上させています。",
     "subheadings": [
@@ -487,7 +516,10 @@
       "equals",
       "trim",
       "strip",
-      "split"
+      "split",
+      "strncpy",
+      "'\\0'",
+      "indexOf"
     ],
     "summary": "C言語では、文字列をnull終端のchar配列として扱い、メモリの確保や長さの計算を自分で行いました。 Javaでは、文字列をStringクラスのオブジェクトとして扱い、そうした管理をStringクラスに任せます。",
     "subheadings": [
@@ -529,7 +561,9 @@
       "IO.print",
       "Integer.parseInt",
       "%.2f",
-      "strip"
+      "strip",
+      "java.lang",
+      "System.out"
     ],
     "summary": "プログラムとユーザーの対話は、多くのアプリケーションにおいて基本的な要素です。 Javaでは、標準入出力を扱うためのクラスがjava.langパッケージに用意されています。 C言語のprintf()やscanf()に相当する機能を提供しています。",
     "subheadings": [
@@ -575,6 +609,10 @@
     "location": "第2章 2.11節",
     "keywords": [
       "よくあるエラーと対処法",
+      "cannot find symbol",
+      "セミコロン忘れ",
+      "大文字・小文字の間違い",
+      "クラス名とファイル名の不一致",
       "int",
       "IO",
       "String",
@@ -583,7 +621,11 @@
       "io.println"
     ],
     "summary": "基本文法を学び始めると、コンパイルエラーに出会う機会が増えます。 コンパイラーは誤りを見つけた行番号と内容を表示するので、表示された行とその直前の行を確認するのが近道です。 とくに多いのは次の2つです。 クラス名とファイル名の不一致や、JDKやクラスファイルが見つからないといった、コンパイル・実行の手順で起きるエラーは、第1章の「よくあるエラーと対処法」を参照してください。",
-    "subheadings": []
+    "subheadings": [
+      "セミコロン忘れ",
+      "大文字・小文字の間違い",
+      "クラス名とファイル名の不一致"
+    ]
   },
   {
     "id": "ch02-12",
@@ -604,7 +646,8 @@
       "equals"
     ],
     "summary": "型に迷ったら、整数はint、小数はdoubleを選び、金額のように誤差が許されない計算だけBigDecimal（第6章）を考えます。 繰り返しは、配列の全要素を順に処理するなら拡張for文、インデックスが要るならfor文、回数が前もって決まらないならwhile文を選びます。 switchは->を使った形で書けば、breakの書き忘れによるfall-throughが起きません。 文字列は==ではなくequalsで比べ、…",
-    "subheadings": []
+    "subheadings": [],
+    "isMetaSection": true
   },
   {
     "id": "ch02-13",
@@ -641,7 +684,8 @@
       "よくあるつまずきポイントと解決策",
       "デバッグのコツ",
       "次のステップ"
-    ]
+    ],
+    "isMetaSection": true
   },
   {
     "id": "ch03-01",
@@ -757,7 +801,9 @@
       "this.name",
       "this",
       "BankAccount",
-      "interface"
+      "interface",
+      "implements",
+      "processPayment"
     ],
     "summary": "ここまでに説明した考え方を、実際のJavaコードで確かめます。 フィールド・メソッド・コンストラクターの書き方の細部は、次の節「クラスの構成要素」で説明します。 ここでは、コードの形と役割の対応だけを見てください。",
     "subheadings": [
@@ -795,7 +841,13 @@
       "Person",
       "Book",
       "Student",
-      "String"
+      "String",
+      "getXxx",
+      "setXxx",
+      "boolean",
+      "isXxx",
+      "getBalance",
+      "BankAccount"
     ],
     "summary": "オブジェクト指向プログラミングでは、クラスという設計図を作成し、その設計図からオブジェクト（インスタンス）を生成します。 クラスは主に以下の要素で構成されます。 これらの要素について、順に詳しく見ていきましょう。 フィールドは、オブジェクトが持つデータ（状態）を表す変数です。 クラスの内部で宣言し、そのクラスから作られる各オブジェクトが、自分専用のフィールドの値を持ちます。",
     "subheadings": [
@@ -900,7 +952,9 @@
       "hammer",
       "wrench",
       "Math.max",
-      "Math.sqrt"
+      "Math.sqrt",
+      "Integer.parseInt",
+      "private"
     ],
     "summary": "第2章では、main以外のメソッドにもstaticを付けてきました。 一方、この章のBankAccountのdepositにはstaticを付けていません。 depositは、呼び出したオブジェクトの残高を書き換えるメソッドだからです。 ここからは、オブジェクトのデータを使うメソッドからはstaticを外し、staticはクラス全体で1つでよいものにだけ付けます。",
     "subheadings": [
@@ -971,7 +1025,8 @@
       "itemCount",
       "MAX_ITEMS",
       "ShoppingCart",
-      "addItem"
+      "addItem",
+      "ArrayList"
     ],
     "summary": "節「クラスからオブジェクトを作る」で育てたBookクラス（サンプルコード3-22）を、図書館の蔵書として使えるようにします。 貸出状況を表すフィールドと、貸出・返却のメソッドを加えます。 ここでは加えた部分だけを示し、変えていない部分は省略しています。 次のプログラムで、Bookを使ってみます。",
     "subheadings": [
@@ -1031,6 +1086,12 @@
     "location": "第3章 3.13節",
     "keywords": [
       "よくあるエラーと対処法",
+      "クラスとインスタンスの概念の混乱",
+      "static vs non-staticの混乱",
+      "基本的な構文エラー",
+      "関連する共通エラー",
+      "デバッグのヒント",
+      "さらに学ぶには",
       "new",
       "static",
       "インスタンス",
@@ -1040,7 +1101,14 @@
       "メソッド"
     ],
     "summary": "オブジェクト指向の考え方に慣れないうちは、クラスとインスタンスの区別や、staticの有無による違いでエラーが起きやすくなります。 本章の内容に関連して出会いやすいエラーは次のとおりです。",
-    "subheadings": []
+    "subheadings": [
+      "クラスとインスタンスの概念の混乱",
+      "static vs non-staticの混乱",
+      "基本的な構文エラー",
+      "関連する共通エラー",
+      "デバッグのヒント",
+      "さらに学ぶには"
+    ]
   },
   {
     "id": "ch03-14",
@@ -1062,7 +1130,8 @@
       "public"
     ],
     "summary": "クラスを書いていて迷ったら、まずフィールドはprivateにし、外から使わせる操作だけをpublicのメソッドにします。 getterとsetterはすべてのフィールドに機械的に作らず、外から読む必要があるものにgetterを、変えてよいものにだけsetterを用意します。 staticを付けるかどうかは責任で決め、オブジェクトの振る舞いはインスタンスメソッドで、…",
-    "subheadings": []
+    "subheadings": [],
+    "isMetaSection": true
   },
   {
     "id": "ch03-15",
@@ -1091,7 +1160,8 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ]
+    ],
+    "isMetaSection": true
   },
   {
     "id": "ch04-01",
@@ -1145,7 +1215,9 @@
       "Car",
       "java.util",
       "recordTransaction",
-      "throw"
+      "throw",
+      "catch",
+      "setAge(-1)"
     ],
     "summary": "第3章で学んだとおり、カプセル化は、オブジェクトの内部のデータを外部から直接触れないように守り、メソッドでだけ操作させるしくみです。 データと処理を1つのクラスにまとめる「データと処理の一体化」と組み合わせると、データを変える処理がクラスのなかに限られるので、オブジェクトの内部状態を安全に管理できます。",
     "subheadings": [
@@ -1291,7 +1363,13 @@
     "location": "第4章 4.7節",
     "keywords": [
       "よくあるエラーと対処法",
+      "コンストラクターに関するエラー",
       "NullPointerException",
+      "メソッドのオーバーロードの問題",
+      "オブジェクト参照と防御的コピー",
+      "関連する共通エラー",
+      "デバッグのヒント",
+      "さらに学ぶには",
       "オーバーロード",
       "クラス",
       "コンストラクター",
@@ -1302,7 +1380,15 @@
       "m(null)"
     ],
     "summary": "クラスを自分で定義してインスタンスを扱うようになると、コンストラクターや参照に関するエラーが増えます。 なかでもNullPointerExceptionは、Javaでもっとも頻繁に出会う実行時エラーの1つです。 本章の内容に関連して出会いやすいエラーは次のとおりです。",
-    "subheadings": []
+    "subheadings": [
+      "コンストラクターに関するエラー",
+      "NullPointerException",
+      "メソッドのオーバーロードの問題",
+      "オブジェクト参照と防御的コピー",
+      "関連する共通エラー",
+      "デバッグのヒント",
+      "さらに学ぶには"
+    ]
   },
   {
     "id": "ch04-08",
@@ -1328,7 +1414,8 @@
       "SecureBankAccount"
     ],
     "summary": "アクセス修飾子に迷ったら、privateから始めます。 publicは外部に公開しなければならないメソッドにだけ付け、protectedは継承を前提に設計したクラスで使います。 パッケージプライベートは、同じパッケージのクラスどうしが密に連携する場面向けです。 値を変える操作は、setBalanceのようにフィールドをそのまま書き換えるsetterにせず、depositやwithdrawのような意味のある操作のメソッドにして、…",
-    "subheadings": []
+    "subheadings": [],
+    "isMetaSection": true
   },
   {
     "id": "ch04-09",
@@ -1359,7 +1446,8 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ]
+    ],
+    "isMetaSection": true
   },
   {
     "id": "ch05-01",
@@ -1481,7 +1569,10 @@
       "user2",
       "guest_",
       "user1",
-      "user3"
+      "user3",
+      "user2.processRequest",
+      "sendNotification",
+      "hasPermission"
     ],
     "summary": "ポリモーフィズム（Polymorphism）は、ギリシャ語で「多くの形を持つ」という意味の言葉です。オブジェクト指向では、継承とオーバーライドで実現します。 ポリモーフィズムとは、同じ型の変数や同じメソッド呼び出しが、実行時のオブジェクトの種類によって異なる振る舞いをする性質を指します。",
     "subheadings": [
@@ -1527,6 +1618,7 @@
     "section": "5.6 Objectクラスのメソッド（toString・equals・hashCode）",
     "location": "第5章 5.6節",
     "keywords": [
+      "Objectクラスのメソッド（toString・equals・hashCode）",
       "すべてのクラスの親になるObjectクラス",
       "toString：オブジェクトを文字列にする",
       "equals：中身が等しいかを判定する",
@@ -1545,7 +1637,9 @@
       "java.lang.Object",
       "IO.println",
       "Student@1b6d3586",
-      "String"
+      "String",
+      "getClass",
+      "Objects"
     ],
     "summary": "extendsを書かずに宣言したクラスは、自動的にjava.lang.Objectクラスを継承します。 そのため、Javaのすべてのクラスは、直接または間接にObjectの子クラスです。 コンストラクターの呼び出し順の図で、最後にObjectのコンストラクターが呼ばれていたのはこのためです。",
     "subheadings": [
@@ -1585,7 +1679,10 @@
       "generatePDF",
       "ExcelDocument",
       "Employee",
-      "final"
+      "final",
+      "pageCount",
+      "open",
+      "close"
     ],
     "summary": "ここまでで、継承の書き方、オーバーライド、ポリモーフィズム、型の判定とキャストを学びました。 この節では、これらを組み合わせた実践的な継承設計のパターンと、継承を使うべきでない場面を見ていきます。",
     "subheadings": [
@@ -1602,6 +1699,11 @@
     "location": "第5章 5.8節",
     "keywords": [
       "よくあるエラーと対処法",
+      "super()の呼び出しエラー",
+      "オーバーライドのエラー",
+      "キャストのエラー",
+      "関連する共通エラー",
+      "デバッグのヒント",
       "ClassCastException",
       "instanceof",
       "super",
@@ -1610,7 +1712,13 @@
       "super(...)"
     ],
     "summary": "継承を使うと、親クラスと子クラスのあいだの約束事を守らないことによるエラーが起きます。本章の内容に関連して出会いやすいエラーは次のとおりです。",
-    "subheadings": []
+    "subheadings": [
+      "super()の呼び出しエラー",
+      "オーバーライドのエラー",
+      "キャストのエラー",
+      "関連する共通エラー",
+      "デバッグのヒント"
+    ]
   },
   {
     "id": "ch05-09",
@@ -1626,7 +1734,8 @@
       "act"
     ],
     "summary": "継承を使うかどうか迷ったら、まず「子は親の一種である」（is-a）と言えるかを確かめます。 「〜を持つ」（has-a）の関係なら、継承せずにフィールドとして持ちます（コンポジション）。 自分で設計するときは継承を親と子の1段までにし、2段目が欲しくなったらフィールドに持てないかを考えます。 is-aに見えても、親クラスの型で扱っている箇所に子クラスのインスタンスを渡して正しく動くかを考え、…",
-    "subheadings": []
+    "subheadings": [],
+    "isMetaSection": true
   },
   {
     "id": "ch05-10",
@@ -1657,7 +1766,8 @@
       "基礎課題のヒント",
       "実装のポイント",
       "次のステップ"
-    ]
+    ],
+    "isMetaSection": true
   },
   {
     "id": "ch06-01",
@@ -1680,7 +1790,8 @@
       "getX",
       "Thread",
       "ImmutablePoint",
-      "withX"
+      "withX",
+      "withY"
     ],
     "summary": "本章では、オブジェクトの状態を変更できないようにする「不変性（Immutability）」という設計概念と、それを実現するためのfinalキーワードについて学習します。 不変性は、一度作成されたオブジェクトの状態が変更できないという性質です。",
     "subheadings": [
@@ -1779,7 +1890,8 @@
       "NullPointerException",
       "Locale.Builder",
       "static",
-      "Book.Builder"
+      "Book.Builder",
+      "pages(350)"
     ],
     "summary": "防御的コピーは、呼び出されるたびに新しいリストや配列を作ります。 要素の数に比例した時間とメモリがかかるので、要素の多いリストを返すgetterを何度も呼ぶ処理では負担になります。 LocalDateやStringのような不変オブジェクトはコピーせずに共有してかまわないので、コピーするのは可変なものだけにします。",
     "subheadings": [
@@ -1814,7 +1926,9 @@
       "DateRange",
       "java.util.Date",
       "java.util.Calendar",
-      "LocalTime"
+      "LocalTime",
+      "Period",
+      "Local"
     ],
     "summary": "本章で学んだ不変オブジェクトの考え方は、Javaの標準ライブラリでも使われています。 その代表が、Java 8で加わった、日付と時刻を扱うjava.timeパッケージのクラスです。 サンプルコード6-9のDateRangeで使ったLocalDateもその1つで、以降の章でも日時の記録や期間の計算に使います。 ここでは、本書を読むのに必要な範囲に絞って使い方を説明します。 初めて読むときは、…",
     "subheadings": [
@@ -1850,7 +1964,9 @@
       "0.10",
       "HALF_EVEN",
       "DOWN",
-      "UP"
+      "UP",
+      "FLOOR",
+      "CEILING"
     ],
     "summary": "標準ライブラリには、java.timeのほかにも、計算に使う不変クラスがあります。 第2章で基本データ型を学んだとき、doubleの計算には丸め誤差が出ること、誤差を出さずに計算するにはBigDecimalクラスを使うことに触れました。 ここでは、java.mathパッケージのBigDecimalとBigIntegerの使い方を説明します。 どちらも不変クラスで、…",
     "subheadings": [
@@ -1869,6 +1985,16 @@
     "location": "第6章 6.7節",
     "keywords": [
       "よくあるエラーと対処法",
+      "final変数の再代入",
+      "final変数の未初期化",
+      "可変フィールドの露出",
+      "日付オブジェクトの防御的コピー漏れ",
+      "final配列の誤用",
+      "Listの不変性に関する誤解",
+      "継承による不変性の破綻",
+      "不必要な防御的コピー",
+      "BigDecimalの扱いの誤り",
+      "デバッグのヒント",
       "BigDecimal",
       "double",
       "final",
@@ -1879,7 +2005,18 @@
       "2.00"
     ],
     "summary": "不変性を意識したコードでは、コンパイラーが検出するエラーよりも、コンパイルは通るのに不変性が崩れている誤りのほうが問題になります。本章の内容に関連して出会いやすい誤りは次のとおりです。",
-    "subheadings": []
+    "subheadings": [
+      "final変数の再代入",
+      "final変数の未初期化",
+      "可変フィールドの露出",
+      "日付オブジェクトの防御的コピー漏れ",
+      "final配列の誤用",
+      "Listの不変性に関する誤解",
+      "継承による不変性の破綻",
+      "不必要な防御的コピー",
+      "BigDecimalの扱いの誤り",
+      "デバッグのヒント"
+    ]
   },
   {
     "id": "ch06-08",
@@ -1901,7 +2038,8 @@
       "Calendar"
     ],
     "summary": "クラスを不変にするときは、フィールドの型を1つずつ見て扱いを決めます。 StringやLocalDateのような不変オブジェクトはそのまま持ちます。 リストはコンストラクターでList.copyOfを使ってコピーしておけば、getterではそのまま返せます。 配列は受け取るときと返すときにコピーします。 要素まで可変なら、要素も1つずつコピーする深いコピーにします。 金額は、…",
-    "subheadings": []
+    "subheadings": [],
+    "isMetaSection": true
   },
   {
     "id": "ch06-09",
@@ -1925,7 +2063,8 @@
       "演習課題へのアクセス",
       "課題の概要",
       "次のステップ"
-    ]
+    ],
+    "isMetaSection": true
   },
   {
     "id": "ch07-01",
@@ -2046,7 +2185,9 @@
       "removeIf",
       "Iterable",
       "List",
-      "messageTo"
+      "messageTo",
+      "Greeting",
+      "getSafeItems"
     ],
     "summary": "Java 8以降、インターフェイスは大きく進化しました。 defaultメソッドとstaticメソッドとして、インターフェイスにメソッドの中身を書けます。 既存のインターフェイスにメソッドを足しても、それを実装したクラスを書き換えずに済みます。 実装クラスごとに重複していた処理も、インターフェイスにまとめられます。 defaultメソッドは、同じJava 8で加わったラムダ式（第11章）やStream API（第12章）を、…",
     "subheadings": [
@@ -2115,13 +2256,31 @@
     "location": "第7章 7.8節",
     "keywords": [
       "よくあるエラーと対処法",
+      "cannot find symbol",
+      "抽象クラスのインスタンス化エラー",
+      "抽象メソッドの実装忘れ",
+      "インターフェイスの実装不備",
+      "多重継承とダイヤモンド問題",
+      "defaultメソッドとstaticメソッドの混乱",
+      "抽象クラスとインターフェイスの使い分けの誤り",
+      "オーバーライドアノテーションの省略",
+      "トラブルシューティングのベストプラクティス",
       "インターフェイス",
       "defaultメソッド",
       "new",
       "Override"
     ],
     "summary": "抽象クラスとインターフェイスは、実装すべきメソッドの約束を定めるしくみです。そのため、約束を満たしていないことによるコンパイルエラーが中心になります。本章の内容に関連して出会いやすいエラーは次のとおりです。",
-    "subheadings": []
+    "subheadings": [
+      "抽象クラスのインスタンス化エラー",
+      "抽象メソッドの実装忘れ",
+      "インターフェイスの実装不備",
+      "多重継承とダイヤモンド問題",
+      "defaultメソッドとstaticメソッドの混乱",
+      "抽象クラスとインターフェイスの使い分けの誤り",
+      "オーバーライドアノテーションの省略",
+      "トラブルシューティングのベストプラクティス"
+    ]
   },
   {
     "id": "ch07-09",
@@ -2137,7 +2296,8 @@
       "抽象クラスとインターフェイス"
     ],
     "summary": "抽象クラスとインターフェイスは、どちらも「何ができるか」を先に決め、中身を子クラスや実装クラスに任せるしくみです。 どちらにするか迷ったら、まずインターフェイスで考えます。 1つのクラスは複数のインターフェイスを実装できるので、あとから別の親クラスを継承したくなっても困りません。 複数のクラスに共通のフィールドや処理を持たせたくなったら、抽象クラスにします。 処理の順序を子クラスに変えさせたくないときは、…",
-    "subheadings": []
+    "subheadings": [],
+    "isMetaSection": true
   },
   {
     "id": "ch07-10",
@@ -2162,7 +2322,8 @@
       "演習課題へのアクセス",
       "課題の概要",
       "次のステップ"
-    ]
+    ],
+    "isMetaSection": true
   },
   {
     "id": "ch08-01",
@@ -2180,6 +2341,9 @@
       "switch文とenumの組み合わせ",
       "列挙子ごとのメソッド実装",
       "enumを使ったデザインパターン {.advanced}",
+      "インターフェイスの実装",
+      "EnumSetとEnumMap",
+      "enumのベストプラクティス",
       "enum",
       "Singleton",
       "Strategy",
@@ -2194,7 +2358,10 @@
       "switch",
       "EnumMap",
       "setSignal(100)",
-      "SUNDAY"
+      "SUNDAY",
+      "MONDAY",
+      "java.lang.Enum",
+      "valueOf(String)"
     ],
     "summary": "初めて読むときは、基本のenum（節「基本的な構文と使い方」）を書けるようになれば十分です。 EnumSetとEnumMapは、列挙子の集まりを扱いたくなったときに戻ってください。",
     "subheadings": [
@@ -2205,7 +2372,10 @@
       "フィールドとメソッドを持つenum",
       "switch文とenumの組み合わせ",
       "列挙子ごとのメソッド実装",
-      "enumを使ったデザインパターン {.advanced}"
+      "enumを使ったデザインパターン {.advanced}",
+      "インターフェイスの実装",
+      "EnumSetとEnumMap",
+      "enumのベストプラクティス"
     ]
   },
   {
@@ -2224,6 +2394,10 @@
       "カスタムコンストラクターとバリデーション",
       "追加のコンストラクター",
       "ファクトリメソッド",
+      "withメソッドパターン",
+      "パターンマッチング（Java 21以降）",
+      "ローカルRecord",
+      "ネストされたRecord {.advanced}",
       "BigDecimal",
       "equals",
       "hashCode",
@@ -2238,7 +2412,11 @@
       "final",
       "sealed",
       "Shape",
-      "getName"
+      "getName",
+      "static",
+      "null",
+      "default",
+      "Object"
     ],
     "summary": "初めて読むときは、Recordの宣言とコンパクトコンストラクター（節「カスタムコンストラクターとバリデーション」）を書けるようになれば十分です。 withメソッド、DTOとValue Objectの使用例、データ指向プログラミングは、あとで戻って読めば足ります。",
     "subheadings": [
@@ -2249,7 +2427,11 @@
       "Recordの使い方",
       "カスタムコンストラクターとバリデーション",
       "追加のコンストラクター",
-      "ファクトリメソッド"
+      "ファクトリメソッド",
+      "withメソッドパターン",
+      "パターンマッチング（Java 21以降）",
+      "ローカルRecord",
+      "ネストされたRecord {.advanced}"
     ]
   },
   {
@@ -2304,7 +2486,9 @@
       "Arrays.sort",
       "Comparator<String>",
       "<String>",
-      "compare"
+      "compare",
+      "s2.compareTo(s1)",
+      "Iterator"
     ],
     "summary": "内部クラスは、ほかのクラスの内部に定義されるクラスです。Javaでは4種類の内部クラスがあり、それぞれ異なる特性と用途を持ちます。 4種類のうち、この先で自分で書くのは、匿名内部クラス（第18章のイベントリスナー）と静的ネストクラス（第6章のビルダー）の2つです。 残りの2つは、コードを読んで意味がわかれば十分です。",
     "subheadings": [
@@ -2322,6 +2506,15 @@
     "location": "第8章 8.5節",
     "keywords": [
       "よくあるエラーと対処法",
+      "cannot find symbol",
+      "non-static variable",
+      "enum定数の大文字小文字を間違える",
+      "switch文のcaseにenumの型名を付ける（Java 20以前のエラー）",
+      "Recordのアクセサーをgetの形で呼ぶ",
+      "コンパクトコンストラクターでフィールドに代入する",
+      "sealedインターフェイスの実装を増やしたときの書き足し忘れ",
+      "staticでない内部クラスをstaticメソッドから直接作る",
+      "匿名クラスから、実質的にfinalでないローカル変数を書き換える",
       "Record",
       "sealedインターフェイス",
       "switch文",
@@ -2338,7 +2531,15 @@
       "ACTIVE"
     ],
     "summary": "列挙型・Record・内部クラスには、それぞれの書き方の決まりがあり、それを外れるとコンパイルエラーになります。本章の内容に関連して出会いやすいエラーは次のとおりです。 列挙型を対象にしたswitch文のcaseには、ACTIVEのように定数名だけを書くのが一般的です。",
-    "subheadings": []
+    "subheadings": [
+      "enum定数の大文字小文字を間違える",
+      "switch文のcaseにenumの型名を付ける（Java 20以前のエラー）",
+      "Recordのアクセサーをgetの形で呼ぶ",
+      "コンパクトコンストラクターでフィールドに代入する",
+      "sealedインターフェイスの実装を増やしたときの書き足し忘れ",
+      "staticでない内部クラスをstaticメソッドから直接作る",
+      "匿名クラスから、実質的にfinalでないローカル変数を書き換える"
+    ]
   },
   {
     "id": "ch08-06",
@@ -2356,7 +2557,8 @@
       "switch"
     ],
     "summary": "新しく型を作るときは、まず取りうる値が決まっていて、めったに変わらないかを考えます。 そうであればenumにし、実行中や外部のシステムの都合で値が増えるなら、enumは避けます。 作ったあとで値が変わらないデータの入れ物ならRecord、状態が変わっていくオブジェクトや継承が要るものは、ふつうのクラスです。 種類が決まっている複数のデータを1つの型として扱うなら、sealedインターフェイスでRecordをまとめます。…",
-    "subheadings": []
+    "subheadings": [],
+    "isMetaSection": true
   },
   {
     "id": "ch08-07",
@@ -2382,7 +2584,8 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ]
+    ],
+    "isMetaSection": true
   },
   {
     "id": "ch09-01",
@@ -2465,7 +2668,9 @@
       "Queue",
       "ArrayDeque",
       "Arrays.asList",
-      "add"
+      "add",
+      "remove",
+      "List<int>"
     ],
     "summary": "Listは順序を保持し、インデックスによるアクセスが可能なコレクションです。 まず、ArrayListの基本的な使い方を具体的なコード例で見てみましょう。 Listインターフェイスの実装には、ArrayListのほかにLinkedListがあります。 以下のコードでは、2つのリストに、それぞれが得意とする操作をさせています。 同じListの操作でも、内部構造の違いによって速さが異なります。",
     "subheadings": [
@@ -2536,7 +2741,8 @@
       "entrySet",
       "Dictionary",
       "Integer",
-      "NullPointerException"
+      "NullPointerException",
+      "removeEldestEntry"
     ],
     "summary": "Mapはキーと値のペアを管理するデータ構造です。連想配列や辞書とも呼ばれます。 Mapの具体的な操作方法を、学生の点数管理を例にして見てみましょう。",
     "subheadings": [
@@ -2631,7 +2837,8 @@
       "SequencedCollection",
       "SequencedSet",
       "LinkedHashSet",
-      "TreeSet"
+      "TreeSet",
+      "TreeMap"
     ],
     "summary": "この節で、いま覚えて使うのはList.ofなどで作る不変コレクションです。 Stream APIは第12章で学ぶので書き方の雰囲気をつかむだけでよく、順序を持つコレクションの共通メソッドは、必要になったときに読めば足ります。",
     "subheadings": [
@@ -2648,7 +2855,20 @@
     "location": "第9章 9.9節",
     "keywords": [
       "よくあるエラーと対処法",
+      "NullPointerException",
+      "ClassCastException",
+      "UnsupportedOperationException",
       "ConcurrentModificationException",
+      "IndexOutOfBoundsException",
+      "初期化忘れによるNullPointerException",
+      "null要素の扱い",
+      "ジェネリクスを使わない場合のClassCastException",
+      "不変リストの変更によるUnsupportedOperationException",
+      "反復中の変更によるConcurrentModificationException",
+      "リストの範囲外アクセスによるIndexOutOfBoundsException",
+      "Mapで存在しないキーへのアクセス",
+      "Raw typeの使用",
+      "デバッグのヒント",
       "equals",
       "hashCode",
       "HashMap",
@@ -2659,17 +2879,24 @@
       "Set",
       "コレクション",
       "null",
-      "NullPointerException",
-      "ClassCastException",
-      "UnsupportedOperationException",
       "List.of",
       "Iterator.remove",
-      "IndexOutOfBoundsException",
       "get",
       "getOrDefault"
     ],
     "summary": "コレクションを使い始めると、コンパイルは通るのに実行時に例外が発生する場面が増えます。例外の名前から原因の見当をつけられるようにしておくと、修正が早くなります。本章の内容に関連して出会いやすいエラーは次のとおりです。",
-    "subheadings": []
+    "subheadings": [
+      "初期化忘れによるNullPointerException",
+      "null要素の扱い",
+      "ジェネリクスを使わない場合のClassCastException",
+      "不変リストの変更によるUnsupportedOperationException",
+      "反復中の変更によるConcurrentModificationException",
+      "リストの範囲外アクセスによるIndexOutOfBoundsException",
+      "Mapで存在しないキーへのアクセス",
+      "自作クラスをHashSetやHashMapのキーに使うときのequals()とhashCode()",
+      "Raw typeの使用",
+      "デバッグのヒント"
+    ]
   },
   {
     "id": "ch09-10",
@@ -2694,7 +2921,8 @@
       "LinkedHashSet"
     ],
     "summary": "コレクションに迷ったら、まずデータの使い方でインターフェイスを決めます。 順番に並べてインデックスで扱うならList、重複をなくしたいならSet、キーで値を引きたいならMapです。 次に実装を選びます。 ListはふだんArrayListを使い、届いた順に処理する待ち行列にはQueueとしてArrayDequeを使います。 SetとMapは、順序が要らなければHashSet・HashMap、…",
-    "subheadings": []
+    "subheadings": [],
+    "isMetaSection": true
   },
   {
     "id": "ch09-11",
@@ -2721,7 +2949,8 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ]
+    ],
+    "isMetaSection": true
   },
   {
     "id": "ch10-01",
@@ -2840,7 +3069,8 @@
       "list.add(3.14)",
       "List<?>",
       "null",
-      "extends"
+      "extends",
+      "super"
     ],
     "summary": "ワイルドカードが必要になる理由から見ていきます。 IntegerはNumberのサブクラスなので、Number型の変数にはIntegerの値を代入できます。 ところが、List型の引数にListを渡すと、コンパイルエラーになります。 もし渡せたとすると、メソッドのなかでlist.add(3.14)のようにDoubleを追加でき、IntegerだけのはずのリストにDoubleが混ざってしまうからです。 そこで、…",
     "subheadings": []
@@ -2891,6 +3121,14 @@
     "location": "第10章 10.7節",
     "keywords": [
       "よくあるエラーと対処法",
+      "incompatible types",
+      "Raw typeの使用エラー",
+      "型パラメーターの不適切な使用",
+      "ワイルドカードの誤用",
+      "型消去に関する問題",
+      "境界型パラメーターの問題",
+      "var型推論の誤用",
+      "共通の対処戦略",
       "ClassCastException",
       "List",
       "Object",
@@ -2905,7 +3143,15 @@
       "null"
     ],
     "summary": "ジェネリクスに関するエラーの多くは、コンパイル時の警告やエラーとして報告されます。警告を無視せずに読むことが、実行時のClassCastExceptionを防ぐ近道です。本章の内容に関連して出会いやすいエラーは次のとおりです。",
-    "subheadings": []
+    "subheadings": [
+      "Raw typeの使用エラー",
+      "型パラメーターの不適切な使用",
+      "ワイルドカードの誤用",
+      "型消去に関する問題",
+      "境界型パラメーターの問題",
+      "var型推論の誤用",
+      "共通の対処戦略"
+    ]
   },
   {
     "id": "ch10-08",
@@ -2924,7 +3170,8 @@
       "Integer"
     ],
     "summary": "コレクションを使うときは、Listのように必ず型引数を書き、型引数のないraw typeを使いません。 まず身につけたいのは、標準ライブラリのListやMapのような型を読んで使えることです。 型パラメーターを持つクラスやメソッドを自分で書くのは、同じ処理を型ごとに書き分けそうになったときで十分です。 中でdoubleValue()のように特定の型のメソッドを呼びたいなら、`のように境界を付けます。 リストを引数で受け取るときは、…",
-    "subheadings": []
+    "subheadings": [],
+    "isMetaSection": true
   },
   {
     "id": "ch10-09",
@@ -2947,7 +3194,8 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ]
+    ],
+    "isMetaSection": true
   },
   {
     "id": "ch11-01",
@@ -3006,7 +3254,9 @@
       "Predicate",
       "equals",
       "Integer",
-      "Comparator.comparing"
+      "Comparator.comparing",
+      "Student",
+      "thenComparing"
     ],
     "summary": "ラムダ式は、どのような場所でも書けるわけではありません。 ラムダ式を書けるのは、変数への代入やメソッドの引数のように、関数型インターフェイス（Functional Interface）の型が求められる場所だけです。 ラムダ式を評価すると、そのインターフェイスを実装したオブジェクトができます。",
     "subheadings": [
@@ -3040,7 +3290,9 @@
       "forEach",
       "Consumer",
       "replaceAll",
-      "UnaryOperator"
+      "UnaryOperator",
+      "ArrayList::new",
+      "Person::new"
     ],
     "summary": "ラムダ式が既存のメソッドを呼び出すだけの場合、メソッド参照（Method Reference）という、さらに簡潔な記法が使えます。クラス名::メソッド名や変数名::メソッド名（変数はオブジェクトを指すもの）のように記述します。",
     "subheadings": [
@@ -3072,7 +3324,9 @@
       "Predicate<String>",
       "validEmail",
       "matches",
-      "minLength"
+      "minLength",
+      "minLength.apply(8)",
+      "validateUserWithErrors"
     ],
     "summary": "ラムダ式はコレクション操作だけでなく、スレッドに渡す処理や入力値の検査でもコードを簡潔にします。 Runnableインターフェイス（runメソッドを持つ関数型インターフェイス）もラムダ式で簡単に実装できます。 スレッドの使い方は第15章で詳しく学びます。 ここでは、new Thread(…)に渡すRunnableをラムダ式で書けることに注目してください。",
     "subheadings": [
@@ -3107,6 +3361,15 @@
     "location": "第11章 11.6節",
     "keywords": [
       "よくあるエラーと対処法",
+      "IOException",
+      "incompatible types",
+      "ラムダ式のシンタックスエラー",
+      "型推論の問題",
+      "例外処理での問題",
+      "変数スコープとキャプチャの問題",
+      "関数型インターフェイスの実装間違い",
+      "メソッド参照の型不一致",
+      "共通の対処戦略",
       "Function",
       "型推論",
       "関数型インターフェイス",
@@ -3115,7 +3378,15 @@
       "return"
     ],
     "summary": "ラムダ式は短く書ける反面、型が省略されているため、エラーメッセージがわかりにくくなることがあります。本章の内容に関連して出会いやすいエラーは次のとおりです。",
-    "subheadings": []
+    "subheadings": [
+      "ラムダ式のシンタックスエラー",
+      "型推論の問題",
+      "例外処理での問題",
+      "変数スコープとキャプチャの問題",
+      "関数型インターフェイスの実装間違い",
+      "メソッド参照の型不一致",
+      "共通の対処戦略"
+    ]
   },
   {
     "id": "ch11-07",
@@ -3136,7 +3407,8 @@
       "Comparator.comparing"
     ],
     "summary": "ラムダ式を書けるのは、関数型インターフェイスの型が求められる場所です。 自分でインターフェイスを定義する前に、Function・Predicate・Consumer・Supplierなどの標準のインターフェイスで足りるかを確かめます。 既存のメソッドを呼ぶだけなら、ラムダ式よりメソッド参照のほうが短く書けます。 ラムダ式の本体が入れ子になって読みにくくなったら、処理に名前を付けたメソッドに分け、メソッド参照で渡します。…",
-    "subheadings": []
+    "subheadings": [],
+    "isMetaSection": true
   },
   {
     "id": "ch11-08",
@@ -3168,7 +3440,8 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ]
+    ],
+    "isMetaSection": true
   },
   {
     "id": "ch12-01",
@@ -3200,7 +3473,13 @@
       "toList",
       "filter",
       "map",
-      "for"
+      "for",
+      "list.stream",
+      "Stream<Integer>",
+      "sum",
+      "average",
+      "Comparator",
+      "InputStream"
     ],
     "summary": "Java 8で導入されたStream APIは、コレクションの要素の集まりを「データの流れ（ストリーム）」として扱い、その流れに対して絞り込み・変換・並べ替えなどの処理を連結（パイプライン化）していくしくみです。",
     "subheadings": [
@@ -3230,6 +3509,8 @@
       "Optionalの変換操作",
       "Stream APIとの連携",
       "実践的な使用例",
+      "アンチパターンと注意点",
+      "Optionalのベストプラクティス",
       "API",
       "null",
       "NullPointerException",
@@ -3243,7 +3524,9 @@
       "filter",
       "flatMap",
       "orElseGet",
-      "new"
+      "new",
+      "int",
+      "String"
     ],
     "summary": "NullPointerException（NPE）には、これまでの章でも出会ってきました。 第3章のオブジェクトの配列では、要素にnewしたインスタンスを入れないまま、その要素のメソッドを呼ぶとNPEになりました。 第9章のMapのget()は、存在しないキーに対してnullを返すので、それをintに変換しようとするとNPEになります。 どちらも、nullが入りうることがコードの型からは読み取れず、…",
     "subheadings": [
@@ -3254,7 +3537,9 @@
       "値の存在確認と条件付き処理",
       "Optionalの変換操作",
       "Stream APIとの連携",
-      "実践的な使用例"
+      "実践的な使用例",
+      "アンチパターンと注意点",
+      "Optionalのベストプラクティス"
     ]
   },
   {
@@ -3326,7 +3611,9 @@
       "filter",
       "sum",
       "max",
-      "min"
+      "min",
+      "collect",
+      "Collectors"
     ],
     "summary": "この節で必ず身につけたいのは、groupingByでグループに分けることと、reduceで要素を1つの結果にまとめる考え方です。 toArray、peek、早期終了操作の細部は、必要になったときに調べれば足ります。",
     "subheadings": [
@@ -3347,6 +3634,14 @@
     "location": "第12章 12.5節",
     "keywords": [
       "よくあるエラーと対処法",
+      "IOException",
+      "Stream操作のチェーンエラー",
+      "終端操作の忘れ",
+      "並列処理での問題",
+      "Optionalの誤用",
+      "パフォーマンスの問題",
+      "例外処理の問題",
+      "共通の対処戦略",
       "API",
       "Optional",
       "parallelStream",
@@ -3365,7 +3660,15 @@
       "Files.readString"
     ],
     "summary": "Stream APIのエラーは、コンパイルエラーよりも、実行はできるのに期待した結果にならない誤りとして現れることが多いです。本章の内容に関連して出会いやすい誤りは次のとおりです。",
-    "subheadings": []
+    "subheadings": [
+      "Stream操作のチェーンエラー",
+      "終端操作の忘れ",
+      "並列処理での問題",
+      "Optionalの誤用",
+      "パフォーマンスの問題",
+      "例外処理の問題",
+      "共通の対処戦略"
+    ]
   },
   {
     "id": "ch12-06",
@@ -3381,7 +3684,8 @@
       "orElseThrow"
     ],
     "summary": "forループとif文で書いた処理が入れ子になり、何をしたいのかが読み取りにくくなったら、Streamのパイプラインに書き換えます。 短い処理はどちらで書いてもかまいません。 途中でループを抜ける処理や検査例外を投げる処理、添え字を使う処理、外の変数を書き換える処理はfor文のままにします。 値が見つからないことのある結果を返すメソッドは、戻り値の型をOptionalにします。 ただしOptionalはフィールドや引数には使わず、…",
-    "subheadings": []
+    "subheadings": [],
+    "isMetaSection": true
   },
   {
     "id": "ch12-07",
@@ -3412,7 +3716,8 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ]
+    ],
+    "isMetaSection": true
   },
   {
     "id": "ch13-01",
@@ -3459,7 +3764,9 @@
       "readFile",
       "のように、例外の型を",
       "で区切って1つの",
-      "<local1>"
+      "<local1>",
+      "System.exit",
+      "AutoCloseable"
     ],
     "summary": "Javaでは、プログラム実行中に発生する「例外的状況」を例外（Exception）オブジェクトとして表現し、これに対処するための専用の構文を提供しています。例外が発生することを「例外がスローされる（投げられる）」と言います。 例外処理の基本的な流れは以下のようになります。",
     "subheadings": [
@@ -3493,7 +3800,8 @@
       "UncheckedIOException",
       "Throwable",
       "SQLException",
-      "riskyMethod"
+      "riskyMethod",
+      "ArrayIndexOutOfBoundsException"
     ],
     "summary": "Javaの例外クラスは、Throwableクラスをルートとした階層構造を持っています。 この階層構造の設計には、「プログラマーが対処できる例外」と「システムレベルの重大なエラー」を区別するという明確な意図があります。 Javaの例外は、コンパイラーがその処理を強制するかどうかによって2種類に大別されます。",
     "subheadings": [
@@ -3525,7 +3833,9 @@
       "BankAccountDemo.java",
       "java.sql",
       "DataAccessException",
-      "getCause"
+      "getCause",
+      "80a",
+      "at"
     ],
     "summary": "次のサンプルコード13-6のwithdrawは、残高が足りないときにIllegalArgumentExceptionを投げることもできます。 しかし、IllegalArgumentExceptionは、負の金額を渡したといった入力の誤りにも使う例外です。 これをcatchした呼び出し側は、残高不足か入力の誤りかを型で区別できません。 そこで、残高不足を表すInsufficientBalanceExceptionを作ります。…",
     "subheadings": [
@@ -3558,7 +3868,8 @@
       "processMultipleTasks",
       "addException",
       "throwIfAny",
-      "catch"
+      "catch",
+      "getExceptions"
     ],
     "summary": "この節（リトライ、呼び出しを止めるしくみ、例外の集約）は、初めて読むときは飛ばしてかまいません。 第25章で統合プロジェクトの例外を設計するときに戻ってください。 リトライパターンは、ネットワーク接続の一時的な問題やリソースの一時的な不足など、時間を置けば解決する可能性のあるエラーに対して、自動的に再試行を行うパターンです。",
     "subheadings": [
@@ -3671,13 +3982,30 @@
     "location": "第13章 13.10節",
     "keywords": [
       "よくあるエラーと対処法",
+      "try-catch文の誤った使用",
+      "例外の握りつぶし",
+      "誤った例外型の使用",
+      "リソース管理の問題",
+      "カスタム例外の設計ミス",
+      "例外の再スロー時の問題",
+      "並行処理での例外処理",
+      "デバッグのヒント",
       "catch文",
       "try-catch文",
       "try-with-resources文",
       "e.printStackTrace"
     ],
     "summary": "例外処理の誤りは、コンパイルエラーにならず、障害が起きたときに原因を追えなくなるという形で表面化します。本章の内容に関連して出会いやすい誤りは次のとおりです。",
-    "subheadings": []
+    "subheadings": [
+      "try-catch文の誤った使用",
+      "例外の握りつぶし",
+      "誤った例外型の使用",
+      "リソース管理の問題",
+      "カスタム例外の設計ミス",
+      "例外の再スロー時の問題",
+      "並行処理での例外処理",
+      "デバッグのヒント"
+    ]
   },
   {
     "id": "ch13-11",
@@ -3697,7 +4025,8 @@
     "summary": "例外を受け止めるか呼び出し元に伝えるかに迷ったら、そのメソッドで意味のある対処ができるかを考えます。 対処できる具体的な例外だけをcatchし、対処できないものはthrowsで呼び出し元に伝えます。 自分で例外のクラスを作るときは、利用者に伝えて対処できる誤りなら検査例外、コードを直すべき誤りなら非検査例外にします。 別の例外に包み直すときは、元の例外を原因として渡します。 ログは、…",
     "subheadings": [
       "上巻を終えるにあたって"
-    ]
+    ],
+    "isMetaSection": true
   },
   {
     "id": "ch13-12",
@@ -3724,7 +4053,8 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ]
+    ],
+    "isMetaSection": true
   },
   {
     "id": "ch14-01",
@@ -3755,7 +4085,8 @@
       "Files.newBufferedReader",
       "Files.list",
       "Files.lines",
-      "Files.readAllLines"
+      "Files.readAllLines",
+      "Files.writeString"
     ],
     "summary": "プログラムが外部のファイルとデータをやり取りすることをファイル入出力（I/O）と呼びます。Javaでは、このデータの流れをストリーム（Stream）という統一された概念で扱います。 ファイルなどからプログラムへデータを読み込む流れを入力ストリーム、プログラムからファイルなどへデータを書き出す流れを出力ストリームと呼びます。",
     "subheadings": [
@@ -3792,7 +4123,8 @@
       "MalformedInputException",
       "Files.writeString",
       "Path.of(\"data.txt\")",
-      "java.util.Scanner"
+      "java.util.Scanner",
+      "IO.readln"
     ],
     "summary": "テキストファイルを読み込む方法は複数あります。 ここでは、区切り文字や型ごとに解析できるScannerと、1行ずつ読み込むBufferedReader、ファイル全体をまとめて読むFiles.readAllLinesを順に紹介します。 課題で扱うくらいの小さなテキストファイルなら、まずFiles.readAllLinesで読み、Files.writeStringで書きます。 1行ずつ処理したいときや大きなファイルを読むときは、…",
     "subheadings": [
@@ -3832,7 +4164,9 @@
       "double",
       "write",
       "data.bin",
-      "boolean"
+      "boolean",
+      "EOFException",
+      "fwrite"
     ],
     "summary": "画像やゲームのセーブデータのように、文字ではないデータを収めたファイルをバイナリファイルと呼びます。 バイナリファイルはバイトストリームで読み書きしますが、FileOutputStreamのwriteが書けるのはバイトだけです。 intやdoubleなどのプリミティブ型の値を、文字列に変換せずにそのまま保存するには、値をバイト列に分けるDataOutputStreamを使います。 読み戻すときは、…",
     "subheadings": [
@@ -3968,13 +4302,30 @@
     "location": "第14章 14.9節",
     "keywords": [
       "よくあるエラーと対処法",
+      "ファイルパスの問題",
+      "エンコーディングの問題",
+      "ファイルロックとアクセス権限の問題",
+      "メモリ効率の問題",
+      "クロスプラットフォーム対応の問題",
+      "並行ファイルアクセスの問題",
+      "一時ファイルの管理の問題",
+      "デバッグのヒント",
       "Path",
       "Path.of(\"\").toAbsolutePath",
       "MalformedInputException",
       "OutOfMemoryError"
     ],
     "summary": "ファイルI/Oのエラーの多くは、プログラムの外にあるファイルシステムやOSの状態が原因で起こります。そのため、開発した環境では動いたのに、別の環境では動かないという形で現れることがあります。本章の内容に関連して出会いやすい問題は次のとおりです。",
-    "subheadings": []
+    "subheadings": [
+      "ファイルパスの問題",
+      "エンコーディングの問題",
+      "ファイルロックとアクセス権限の問題",
+      "メモリ効率の問題",
+      "クロスプラットフォーム対応の問題",
+      "並行ファイルアクセスの問題",
+      "一時ファイルの管理の問題",
+      "デバッグのヒント"
+    ]
   },
   {
     "id": "ch14-10",
@@ -3999,7 +4350,8 @@
       "try-with-resources"
     ],
     "summary": "ファイルを扱うときは、まず中身がテキストかバイナリかで、文字ストリームとバイトストリームのどちらを使うかを決めます。 テキストの読み書きでは、文字コードの指定が欠かせません。 小さなファイルはFiles.readAllLinesとFiles.writeStringで読み書きし、大きなファイルはOutOfMemoryErrorにならないようBufferedReaderで1行ずつ読みます。 データを保存する形式を自分で決めるときは、…",
-    "subheadings": []
+    "subheadings": [],
+    "isMetaSection": true
   },
   {
     "id": "ch14-11",
@@ -4035,7 +4387,8 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ]
+    ],
+    "isMetaSection": true
   },
   {
     "id": "ch15-01",
@@ -4122,7 +4475,10 @@
       "increment",
       "jps",
       "double",
-      "BigDecimal"
+      "BigDecimal",
+      "java.util.concurrent.atomic",
+      "compareAndSet",
+      "updateAndGet"
     ],
     "summary": "複数のスレッドが、同じデータ（オブジェクトや変数）に同時にアクセスすると、予期せぬ問題が発生することがあります。これを競合状態（Race Condition）と呼びます。 複数のスレッドから同時に使っても、このような問題が起きずに正しく動くことを、スレッドセーフといいます。",
     "subheadings": [
@@ -4161,7 +4517,9 @@
       "shutdownNow",
       "CallerRunsPolicy",
       "Runnable",
-      "get"
+      "get",
+      "thenCompose",
+      "thenCombine"
     ],
     "summary": "ここまでの例の多くは、タスクごとにnew Thread()でスレッドを作りました。 タスクの数が少なければこれで十分ですが、大量のタスクを同じように扱うと問題が起こります。",
     "subheadings": [
@@ -4195,7 +4553,9 @@
       "notify",
       "Comparator",
       "ArrayBlockingQueue",
-      "LinkedBlockingQueue"
+      "LinkedBlockingQueue",
+      "PriorityBlockingQueue",
+      "SynchronousQueue"
     ],
     "summary": "プロデューサー・コンシューマーパターンは、スレッドどうしが協調して働くための、並行処理の古典的なデザインパターンです。 プロデューサー（生産者）がデータを生成し、コンシューマー（消費者）がそれを処理します。",
     "subheadings": [
@@ -4264,6 +4624,13 @@
     "location": "第15章 15.8節",
     "keywords": [
       "よくあるエラーと対処法",
+      "基本的な競合状態",
+      "デッドロックの基礎",
+      "スレッドセーフでないコレクション",
+      "ExecutorServiceのリソース管理",
+      "関連する共通エラー",
+      "デバッグのヒント",
+      "さらに学ぶには",
       "ExecutorService",
       "スレッドセーフ",
       "スレッドプール",
@@ -4276,7 +4643,15 @@
       "shutdown"
     ],
     "summary": "マルチスレッドのエラーは、実行するたびに結果が変わったり、まれにしか発生しなかったりするため、再現と原因の特定が難しいのが特徴です。本章の内容に関連して出会いやすいエラーは次のとおりです。",
-    "subheadings": []
+    "subheadings": [
+      "基本的な競合状態",
+      "デッドロックの基礎",
+      "スレッドセーフでないコレクション",
+      "ExecutorServiceのリソース管理",
+      "関連する共通エラー",
+      "デバッグのヒント",
+      "さらに学ぶには"
+    ]
   },
   {
     "id": "ch15-09",
@@ -4296,7 +4671,8 @@
       "count++"
     ],
     "summary": "複数のスレッドで共有するデータの守り方に迷ったら、節「スレッドセーフにする方法の整理」に挙げた順に考えます。 まず、データをスレッドごとに持たせて共有せずに済むか、不変オブジェクトにして書き換えずに済むかを検討します。 どちらも難しいときは、synchronizedによる排他制御を既定にしてください。 変数1つを増やすだけならAtomicInteger、…",
-    "subheadings": []
+    "subheadings": [],
+    "isMetaSection": true
   },
   {
     "id": "ch15-10",
@@ -4327,7 +4703,8 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ]
+    ],
+    "isMetaSection": true
   },
   {
     "id": "ch16-01",
@@ -4453,7 +4830,9 @@
       "PrintWriter",
       "println",
       "print",
-      "\\r\\n"
+      "\\r\\n",
+      "flush",
+      "setConnectTimeout"
     ],
     "summary": "HTTPは、Webでもっとも広く使用されているアプリケーション層プロトコルです。 HTTPリクエストは、次の形をしています。 HTTPレスポンスは、次の形をしています。",
     "subheadings": [
@@ -4505,7 +4884,8 @@
       "socket.shutdownInput",
       "join",
       "in.readLine",
-      "readLine"
+      "readLine",
+      "null"
     ],
     "summary": "以下のコードは、マルチクライアント対応のチャットサーバーの実装例です。このサーバーは、接続されたすべてのクライアントからメッセージを受信し、ほかのすべてのクライアントに転送します。各クライアントとの通信を、独立したスレッドで処理する構成です。 接続が続くあいだスレッドを使い続けるので、第15章で学んだとおり上限のあるスレッドプール（newFixedThreadPool）を使い、上限を超えた接続はスレッドが空くまで待たせます。…",
     "subheadings": [
@@ -4580,6 +4960,13 @@
     "location": "第16章 16.11節",
     "keywords": [
       "よくあるエラーと対処法",
+      "基本的な接続エラー",
+      "データ送受信エラー",
+      "HTTPクライアントエラー",
+      "リソース管理エラー",
+      "関連する共通エラー",
+      "デバッグのヒント",
+      "さらに学ぶには",
       "HttpClient",
       "IOException",
       "ソケット",
@@ -4589,7 +4976,15 @@
       "getResponseCode"
     ],
     "summary": "ネットワークプログラムでは、相手のサーバーや通信経路といった、プログラムの外の要因によってエラーが起こります。本章の内容に関連して出会いやすいエラーは次のとおりです。",
-    "subheadings": []
+    "subheadings": [
+      "基本的な接続エラー",
+      "データ送受信エラー",
+      "HTTPクライアントエラー",
+      "リソース管理エラー",
+      "関連する共通エラー",
+      "デバッグのヒント",
+      "さらに学ぶには"
+    ]
   },
   {
     "id": "ch16-12",
@@ -4610,7 +5005,8 @@
     "summary": "通信を書くときは、まずデータが欠けてはいけないかどうかで、TCPとUDPのどちらを使うかを決めます。 Web APIのようにHTTPで話す相手なら、ソケットを直接使わずにHttpClientを使います。 HttpURLConnectionは、古いコードを読むための知識として押さえておけば十分です。 どの方法でも、接続と応答にはタイムアウトを設定し、その値は、この処理は何秒までなら待てるかという要件から決めます。…",
     "subheadings": [
       "この章の先にある技術"
-    ]
+    ],
+    "isMetaSection": true
   },
   {
     "id": "ch16-13",
@@ -4635,7 +5031,8 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ]
+    ],
+    "isMetaSection": true
   },
   {
     "id": "ch17-01",
@@ -4665,7 +5062,9 @@
       "JComponent",
       "LINE_START",
       "FlowLayout",
-      "JMenu"
+      "JMenu",
+      "JMenuItem",
+      "Button"
     ],
     "summary": "まずはもっとも基本的なGUIプログラムから始めましょう。以下は、単純なウィンドウを表示するプログラムです。 このプログラムを実行すると、タイトルバーに「はじめてのSwingアプリケーション」と表示された400×300ピクセルのウィンドウが、画面の中央に現れます。",
     "subheadings": [
@@ -4699,7 +5098,9 @@
       "DrawingPanelExample.java",
       "createAndShowGUI",
       "getPreferredSize",
-      "pack"
+      "pack",
+      "fillRect",
+      "drawOval"
     ],
     "summary": "Swingに用意されたコンポーネントにない表示が必要なときは、既存のクラスを継承して独自のコンポーネントを作ります。 継承する基底クラスは、作りたいものに合わせて選びます。",
     "subheadings": [
@@ -4715,6 +5116,16 @@
     "location": "第17章 17.3節",
     "keywords": [
       "よくあるエラーと対処法",
+      "NullPointerException",
+      "コンポーネントが表示されない",
+      "BorderLayoutで複数のコンポーネントが重なる",
+      "JLabelの背景色が反映されない",
+      "JTextFieldが編集できない",
+      "EDT以外のスレッドからGUIを更新している",
+      "JTextAreaが1行しか表示されない",
+      "JButtonのサイズが意図どおりにならない",
+      "独自の描画で画面がちらつく",
+      "デバッグのヒント",
       "GUI",
       "invokeLater",
       "レイアウトマネージャー",
@@ -4729,10 +5140,23 @@
       "paintComponent",
       "setVisible(true)",
       "revalidate",
-      "setEditable(false)"
+      "setEditable(false)",
+      "setEnabled(false)",
+      "JTextArea"
     ],
     "summary": "GUIプログラムでは、例外が発生するよりも、画面が思ったとおりに表示されないという形で問題が現れることがほとんどです。本章の内容に関連して出会いやすい問題は次のとおりです。 最初の4項目は、講義でつまずく人がとくに多いものです。",
-    "subheadings": []
+    "subheadings": [
+      "コンポーネントが表示されない",
+      "BorderLayoutで複数のコンポーネントが重なる",
+      "JLabelの背景色が反映されない",
+      "JTextFieldが編集できない",
+      "Exception in thread \"AWT-EventQueue-0\"が表示される",
+      "EDT以外のスレッドからGUIを更新している",
+      "JTextAreaが1行しか表示されない",
+      "JButtonのサイズが意図どおりにならない",
+      "独自の描画で画面がちらつく",
+      "デバッグのヒント"
+    ]
   },
   {
     "id": "ch17-04",
@@ -4750,7 +5174,8 @@
       "paintComponent"
     ],
     "summary": "部品の位置は座標で決めず、レイアウトマネージャーに任せます。 上にツールバー、中央に主な表示、下にステータスバーを置く画面ならBorderLayoutを選びます。 電卓のボタンのように同じ大きさの部品を格子に並べるならGridLayout、ボタンやラベルを横に並べるだけならFlowLayoutです。 1つのレイアウトに収まらない画面は、JPanelで区画に分け、区画ごとにレイアウトを選んで組み合わせます。…",
-    "subheadings": []
+    "subheadings": [],
+    "isMetaSection": true
   },
   {
     "id": "ch17-05",
@@ -4770,7 +5195,8 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ]
+    ],
+    "isMetaSection": true
   },
   {
     "id": "ch18-01",
@@ -4876,7 +5302,9 @@
       "InputMap",
       "ActionMap",
       "JOptionPane.showMessageDialog",
-      "this"
+      "this",
+      "getValueIsAdjusting",
+      "slider.setValue"
     ],
     "summary": "Swingでは、部品の操作ごとに発生するイベントと、それを受け取るリスナーが決まっています。応えたい操作から、次の表でリスナーを選びます。 ウィンドウを閉じる際に確認ダイアログを表示する例です。WindowListenerインターフェイスには多くのメソッドがありますが、WindowAdapterクラスを継承すると、必要なメソッドだけをオーバーライドして実装できます。",
     "subheadings": [
@@ -4914,7 +5342,9 @@
       "SwingWorker",
       "Thread.sleep",
       "ActionListener",
-      "java.util.Timer"
+      "java.util.Timer",
+      "start",
+      "stop"
     ],
     "summary": "第17章と本章の前半で見たとおり、GUIの組み立てはSwingUtilities.invokeLater()でEDTに任せます。 一方、リスナーの処理はSwingがEDT上で呼び出すので、リスナーのなかではそのままコンポーネントを操作できます。",
     "subheadings": [
@@ -4931,15 +5361,26 @@
     "location": "第18章 18.6節",
     "keywords": [
       "よくあるエラーと対処法",
+      "HeadlessException",
+      "ラムダ式の中でローカル変数を変更しようとする",
+      "Timerの参照があいまいになる",
+      "リスナーを書いたのに何も起きない",
+      "ボタンを押すと画面が固まる",
+      "ディスプレイのない環境で画面を開こうとする",
       "javax.swing",
       "javax.swing.Timer",
       "リスナー",
       "java.util",
-      "addActionListener",
-      "HeadlessException"
+      "addActionListener"
     ],
     "summary": "イベント処理では、コンパイルエラーよりも「エラーは出ないのに期待どおりに動かない」誤りに出会いがちです。 本章の内容に関連して出会いやすいエラーと、その原因は次のとおりです。",
-    "subheadings": []
+    "subheadings": [
+      "ラムダ式の中でローカル変数を変更しようとする",
+      "Timerの参照があいまいになる",
+      "リスナーを書いたのに何も起きない",
+      "ボタンを押すと画面が固まる",
+      "ディスプレイのない環境で画面を開こうとする"
+    ]
   },
   {
     "id": "ch18-07",
@@ -4955,7 +5396,8 @@
       "Timer"
     ],
     "summary": "イベント処理を書くときは、まず、どの部品のどの操作に応えたいかを決め、その操作を知らせるリスナーを選びます。 ボタンならActionListener、チェックボックスやラジオボタンの選択ならItemListener、スライダーの値ならChangeListenerです。 リスナーはラムダ式で書き、中身が3行を超えたらメソッドに分けて呼びます。 イベントをまたいで覚えておく値の置き場所は、フィールドです。…",
-    "subheadings": []
+    "subheadings": [],
+    "isMetaSection": true
   },
   {
     "id": "ch18-08",
@@ -4977,7 +5419,8 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ]
+    ],
+    "isMetaSection": true
   },
   {
     "id": "ch19-01",
@@ -5001,7 +5444,9 @@
       "KeyStroke",
       "WHEN_IN_FOCUSED_WINDOW",
       "addMouseListener",
-      "setComponentPopupMenu"
+      "setComponentPopupMenu",
+      "KeyAdapter",
+      "HashSet"
     ],
     "summary": "第18章のサンプルコード18-6では、MouseAdapterでマウスのクリックとカーソルの出入りを検出しました。 実際のアプリケーションでは、ドラッグや右クリックメニューなど、より複雑なマウス操作が必要になります。 第18章までの知識でお絵かきパネルを作ろうとすると、クリックした点は描けても、ボタンを押したまま動かした跡の線が描けずに行き詰まりがちです。 クリックを受け取るMouseListenerには、…",
     "subheadings": [
@@ -5080,7 +5525,8 @@
       "javax.swing.Timer",
       "setRepeats(false)",
       "Thread",
-      "invokeLater"
+      "invokeLater",
+      "javax.swing.SwingWorker"
     ],
     "summary": "マウスの移動やキー入力のように短い間隔で大量に発生するイベントでは、イベントごとに重い処理をすると画面の反応が遅くなります。 処理の回数を減らす方法として、デバウンスとスロットルがあります。",
     "subheadings": [
@@ -5096,11 +5542,16 @@
     "location": "第19章 19.5節",
     "keywords": [
       "よくあるエラーと対処法",
+      "IllegalStateException",
+      "SwingWorkerから直接UIを更新してしまう",
+      "DocumentListenerのなかで同じドキュメントを変更して例外が発生する",
+      "リスナーが削除されずメモリリークが発生する",
+      "ドラッグ&ドロップでドロップが受け入れられない",
+      "デバッグのヒント",
       "SwingWorker",
       "doInBackground",
       "process",
       "done",
-      "IllegalStateException",
       "DocumentFilter",
       "invokeLater",
       "TransferHandler",
@@ -5108,7 +5559,13 @@
       "DropTarget"
     ],
     "summary": "高度なイベント処理では、スレッドの使い分けや、リスナーの登録と解除の管理を誤ることで問題が起こります。本章の内容に関連して出会いやすい問題は次のとおりです。",
-    "subheadings": []
+    "subheadings": [
+      "SwingWorkerから直接UIを更新してしまう",
+      "DocumentListenerのなかで同じドキュメントを変更して例外が発生する",
+      "リスナーが削除されずメモリリークが発生する",
+      "ドラッグ&ドロップでドロップが受け入れられない",
+      "デバッグのヒント"
+    ]
   },
   {
     "id": "ch19-06",
@@ -5127,7 +5584,8 @@
       "done"
     ],
     "summary": "時間のかかる処理を画面から切り離すとき、結果を表示するだけなら、第18章のThreadとinvokeLater()の組み合わせで書けます。 進捗を途中で表示したり、処理を途中で止めたりしたくなったら、SwingWorkerを使います。 ショートカットキーは、KeyListenerにif文を並べるより、キーバインディングで登録するほうが、キーと処理の対応を管理しやすくなります。 キーを集合で追跡するのは、…",
-    "subheadings": []
+    "subheadings": [],
+    "isMetaSection": true
   },
   {
     "id": "ch19-07",
@@ -5148,7 +5606,8 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ]
+    ],
+    "isMetaSection": true
   },
   {
     "id": "ch20-01",
@@ -5190,7 +5649,9 @@
       "getColumnCount",
       "getColumnName",
       "Integer",
-      "addPerson"
+      "addPerson",
+      "removePerson",
+      "fire〜"
     ],
     "summary": "JTableは組み込みのソート機能を提供しています。",
     "subheadings": []
@@ -5258,7 +5719,9 @@
       "TaskListModel",
       "AbstractListModel",
       "getSize",
-      "getElementAt"
+      "getElementAt",
+      "fireIntervalAdded",
+      "fireIntervalRemoved"
     ],
     "summary": "第17章のサンプルコード17-11では、文字列の配列からJListを作り、setSelectionMode()で選択のしかたを決めました。 本節では、JListの項目をモデルで管理し、カスタムレンダラーで項目の表示を作り込みます。",
     "subheadings": [
@@ -5297,6 +5760,14 @@
     "location": "第20章 20.7節",
     "keywords": [
       "よくあるエラーと対処法",
+      "並べ替えた表で、選択したのと違う行が削除・変更される",
+      "自作のテーブルモデルでデータを変えても、表示が変わらない",
+      "JTreeにノードを追加しても、ツリーに表示されない",
+      "JTableの列の見出しが表示されない",
+      "セルの編集中にボタンを押すと、入力した値が保存されない",
+      "JTableのカスタムレンダラーで選択状態が正しく表示されない",
+      "大量のデータを表示するJTableの動作が遅い",
+      "デバッグのヒント",
       "JTable",
       "JTree",
       "getSelectedRow",
@@ -5311,7 +5782,16 @@
       "isSelected"
     ],
     "summary": "表・リスト・ツリーの部品では、モデルとビューの役割分担を誤ると、表示が変わらなかったり別の行を操作したりする問題が起きます。本章の内容に関連して出会いやすい問題は次のとおりです。",
-    "subheadings": []
+    "subheadings": [
+      "並べ替えた表で、選択したのと違う行が削除・変更される",
+      "自作のテーブルモデルでデータを変えても、表示が変わらない",
+      "JTreeにノードを追加しても、ツリーに表示されない",
+      "JTableの列の見出しが表示されない",
+      "セルの編集中にボタンを押すと、入力した値が保存されない",
+      "JTableのカスタムレンダラーで選択状態が正しく表示されない",
+      "大量のデータを表示するJTableの動作が遅い",
+      "デバッグのヒント"
+    ]
   },
   {
     "id": "ch20-08",
@@ -5329,7 +5809,8 @@
       "DefaultTreeModel"
     ],
     "summary": "表を作るとき、表示したあとにデータが変わらないなら、2次元配列をJTableに渡す書き方で足ります。 行を足したり消したりするなら、AbstractTableModelを継承したモデルにデータを持たせ、変えるたびにfireTableRowsInserted()などで表に知らせます。 文字列を並べるだけのリストなら、知らせを内部で送るDefaultListModelを使えば、自分でfire〜メソッドを呼ばずに済みます。…",
-    "subheadings": []
+    "subheadings": [],
+    "isMetaSection": true
   },
   {
     "id": "ch20-09",
@@ -5351,7 +5832,8 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ]
+    ],
+    "isMetaSection": true
   },
   {
     "id": "ch21-01",
@@ -5495,7 +5977,8 @@
       "BeforeEach",
       "Assertions",
       "Calculator",
-      "divide"
+      "divide",
+      "assertThrows"
     ],
     "summary": "実際の開発では、JUnitのようなテストフレームワークを使用します。（主な内容：JUnitの基本的な使い方、モックフレームワークの活用）",
     "subheadings": [
@@ -5578,7 +6061,9 @@
       "<dependencies>",
       "test",
       "org.junit.jupiter:junit-jupiter",
-      "prepare-agent"
+      "prepare-agent",
+      "report",
+      "target/site/jacoco/"
     ],
     "summary": "継続的インテグレーション（CI）では、コードがリポジトリにプッシュされるたびに自動的にテストが実行されます。 次の例は、ビルドツールのMavenを使うプロジェクトで、GitHub Actionsがmvn -B verifyによってテストを実行する設定です。 mvn verifyは、コンパイル、テストの実行、JARファイルの作成などを順に行い、テストが1つでも失敗するとビルドを失敗させます。 -Bは、…",
     "subheadings": [
@@ -5594,6 +6079,10 @@
     "location": "第21章 21.10節",
     "keywords": [
       "よくあるエラーと対処法",
+      "テストケースが不十分",
+      "アサーションの使い方の誤り",
+      "モックの設定不足",
+      "テスト間の依存関係",
       "DI",
       "Mockito",
       "モック",
@@ -5602,7 +6091,12 @@
       "UnnecessaryStubbingException"
     ],
     "summary": "テストの誤りは、テストが成功しているのにバグを見逃している、という形で現れるため気づきにくいものです。本章の内容に関連して出会いやすい誤りは次のとおりです。",
-    "subheadings": []
+    "subheadings": [
+      "テストケースが不十分",
+      "アサーションの使い方の誤り",
+      "モックの設定不足",
+      "テスト間の依存関係"
+    ]
   },
   {
     "id": "ch21-11",
@@ -5618,7 +6112,8 @@
       "ユニットテストと品質保証"
     ],
     "summary": "テストを書こうとして手が止まったら、テストしたいクラスが依存先を内部で生成していないかを見ます。 生成していれば、依存先をインターフェイスにし、コンストラクターで受け取る形に直します。 セッターで受け取るのは、なくても動く依存か、あとで差し替えたい依存のときだけです。 差し替える偽物は2種類です。 決まった値を返せば足りるならスタブ、依存先のメソッドが正しい引数で呼ばれたかまで確かめたいならMockitoのモックにします。",
-    "subheadings": []
+    "subheadings": [],
+    "isMetaSection": true
   },
   {
     "id": "ch21-12",
@@ -5645,7 +6140,8 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ]
+    ],
+    "isMetaSection": true
   },
   {
     "id": "ch22-01",
@@ -5677,7 +6173,11 @@
       "author",
       "version",
       "since",
-      "see"
+      "see",
+      "<pre>",
+      "public",
+      "getName",
+      "null"
     ],
     "summary": "Javaには、ソースコード内に記述した特定の形式のコメントから、API仕様書（HTML形式）を自動生成するJavadocというツールが標準で備わっています。 Oracleが提供するJavaの公式APIドキュメントも、このJavadocによって生成されています。",
     "subheadings": [
@@ -5702,6 +6202,9 @@
       "外部ライブラリの利用例（Gson）",
       "Jackson - 多機能なJSONライブラリ",
       "そのほかのよく使われるライブラリ",
+      "外部ライブラリ選定の指針",
+      "実践的な開発フロー",
+      "もう1つのビルドツール：Gradle {.advanced}",
       "API",
       "Gradle",
       "JUnit",
@@ -5717,7 +6220,11 @@
       "test",
       "import",
       "SerializedName",
-      "toJson"
+      "toJson",
+      "writeValueAsString",
+      "fromJson",
+      "readValue",
+      "<properties>"
     ],
     "summary": "現代のソフトウェア開発では、車輪の再発明を避け、高品質な外部ライブラリを活用するのが一般的です。JSONの読み書き、ログの出力、テストなど、よく使う機能の多くにはオープンソースのライブラリがあります。 Javaのオープンソースエコシステムは、開発を支える団体やツールとともに広がってきました。",
     "subheadings": [
@@ -5728,7 +6235,10 @@
       "外部ライブラリの利用例（Gson）",
       "Jackson - 多機能なJSONライブラリ",
       "Apache Commons - ユーティリティライブラリ集 {.advanced}",
-      "そのほかのよく使われるライブラリ"
+      "そのほかのよく使われるライブラリ",
+      "外部ライブラリ選定の指針",
+      "実践的な開発フロー",
+      "もう1つのビルドツール：Gradle {.advanced}"
     ]
   },
   {
@@ -5739,16 +6249,46 @@
     "location": "第22章 22.3節",
     "keywords": [
       "よくあるエラーと対処法",
+      "NoClassDefFoundError",
+      "NoSuchMethodError",
+      "ClassNotFoundException",
+      "FileNotFoundException",
+      "NumberFormatException",
+      "Javadocコメントの構文エラー",
+      "Javadocの文字化け",
+      "JavadocでのHTMLタグの誤用",
+      "ライブラリのバージョン競合",
+      "推移的な依存関係の問題",
+      "古いバージョンのライブラリの使用",
+      "バージョン範囲の誤用",
+      "コンパイル時と実行時のライブラリのバージョンの違い",
+      "廃止予定APIの使用",
+      "クラスが見つからない",
+      "実行時とコンパイル時のクラスパスの違い",
+      "設定ファイルの読み込みエラー",
+      "設定値の型変換エラー",
+      "ログフレームワークの競合",
+      "異なるJSONライブラリの混在",
       "API",
       "Javadoc",
       "pom.xml",
-      "<exclusions>",
-      "NoSuchMethodError",
-      "NoClassDefFoundError",
-      "ClassNotFoundException"
+      "<exclusions>"
     ],
     "summary": "ドキュメントの生成や外部ライブラリの利用では、コードそのものではなく、コメントの書き方や依存関係、クラスパスの設定が原因でエラーが起こります。本章の内容に関連して出会いやすいエラーは次のとおりです。",
-    "subheadings": []
+    "subheadings": [
+      "Javadocコメントの構文エラー",
+      "Javadocの文字化け",
+      "JavadocでのHTMLタグの誤用",
+      "ライブラリのバージョン競合",
+      "推移的な依存関係の問題",
+      "古いバージョンのライブラリの使用",
+      "バージョン範囲の誤用",
+      "コンパイル時と実行時のライブラリのバージョンの違い",
+      "廃止予定APIの使用",
+      "クラスが見つからない",
+      "実行時とコンパイル時のクラスパスの違い",
+      "設定ファイルの読み込みエラー"
+    ]
   },
   {
     "id": "ch22-04",
@@ -5769,7 +6309,8 @@
       "throws"
     ],
     "summary": "Javadocはpublicなクラスとメソッドに、何をするかの1文と@param・@return・@throwsを書けば十分です。",
-    "subheadings": []
+    "subheadings": [],
+    "isMetaSection": true
   },
   {
     "id": "ch22-05",
@@ -5796,7 +6337,8 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ]
+    ],
+    "isMetaSection": true
   },
   {
     "id": "ch23-01",
@@ -5831,6 +6373,7 @@
       "複数のクラスファイルを含むアプリケーションの例",
       "外部ライブラリを使うアプリケーションのJAR",
       "リソースファイルを含むJARの作成",
+      "IntelliJ IDEAでのJARファイル作成",
       "Gradle",
       "ビルド",
       "マニフェストファイル",
@@ -5845,7 +6388,9 @@
       "Build",
       "class",
       "SimpleApp.class",
-      "Main-Class:"
+      "Main-Class:",
+      "com.example.SimpleApp",
+      "SimpleApp.jar"
     ],
     "summary": "JAR（Java Archive）は、複数のJavaクラスファイルや画像・設定ファイルなどのリソースを、ZIP形式で1つにまとめたファイルです。 第22章では、外部ライブラリがJARファイルの形で配布され、クラスパスに含めて使うことを学びました。 本章では、自分のプログラムをJARファイルにまとめます。 このJARファイルに「どのクラスのmainメソッドからプログラムを開始するか」という情報を加えることで、…",
     "subheadings": [
@@ -5856,7 +6401,8 @@
       "ステップ5: 実行",
       "複数のクラスファイルを含むアプリケーションの例",
       "外部ライブラリを使うアプリケーションのJAR",
-      "リソースファイルを含むJARの作成"
+      "リソースファイルを含むJARの作成",
+      "IntelliJ IDEAでのJARファイル作成"
     ]
   },
   {
@@ -5882,7 +6428,9 @@
       "app",
       "/MyProject/",
       "output",
-      "dpkg-deb"
+      "dpkg-deb",
+      "fakeroot",
+      "rpmbuild"
     ],
     "summary": "JARファイルは便利ですが、実行するにはユーザーのPCにJavaランタイム（JRE）がインストールされていることが前提です。",
     "subheadings": [
@@ -5899,18 +6447,30 @@
     "location": "第23章 23.4節",
     "keywords": [
       "よくあるエラーと対処法",
+      "NoClassDefFoundError",
+      "ClassNotFoundException",
+      "NullPointerException",
+      "LinkageError",
+      "UnsupportedClassVersionError",
+      "「メイン・マニフェスト属性がありません」",
+      "外部ライブラリのクラスが見つからない（NoClassDefFoundError）",
+      "jpackageでインストーラーを作れない",
       "jpackage",
       "ビルド",
       "Main-Class",
-      "NoClassDefFoundError",
       "-cp",
       "getResource",
       "getResourceAsStream",
-      "null",
-      "UnsupportedClassVersionError"
+      "null"
     ],
     "summary": "ビルドと配布のエラーは、コードではなく、JARの中身やマニフェスト、実行する環境の違いが原因で起こります。 本章の内容に関連して出会いやすいエラーと、その原因は次のとおりです。",
-    "subheadings": []
+    "subheadings": [
+      "「メイン・マニフェスト属性がありません」",
+      "外部ライブラリのクラスが見つからない（NoClassDefFoundError）",
+      "リソースファイルが読めない（getResourceAsStreamがnullを返す）",
+      "古いJavaで実行できない（UnsupportedClassVersionError）",
+      "jpackageでインストーラーを作れない"
+    ]
   },
   {
     "id": "ch23-05",
@@ -5932,7 +6492,8 @@
     "subheadings": [
       "ビルド技術の進化 {.advanced}",
       "今後の学習に向けて"
-    ]
+    ],
+    "isMetaSection": true
   },
   {
     "id": "ch23-06",
@@ -5954,7 +6515,8 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ]
+    ],
+    "isMetaSection": true
   },
   {
     "id": "ch24-01",
@@ -6072,7 +6634,9 @@
       "を書いておき、",
       "setInt",
       "INSERT",
-      "UPDATE"
+      "UPDATE",
+      "DELETE",
+      "SELECT"
     ],
     "summary": "SQL文の実行には、PreparedStatementを使います。 SQL文の値を入れる位置に?を書いておき、setStringやsetIntで値を渡してから実行します。 表の作成のように値を含まないSQL文は、Statement（conn.createStatement()）のexecuteでも実行できます。 GitHubの全文では、表の作成にStatementを使っています。",
     "subheadings": [
@@ -6104,7 +6668,8 @@
       "getGeneratedKeys",
       "findById",
       "Optional",
-      "toUser"
+      "toUser",
+      "DaoExample"
     ],
     "summary": "DAOパターンは、次の3つの部品で組み立てます。 表が1つしかない小さな課題でも、この分け方を省きません。 画面やmainにSQLが出てこなければ、表の列を変えたときに直すのはDAOの実装だけで済みます。",
     "subheadings": [
@@ -6132,7 +6697,9 @@
       "DATE",
       "LocalDate",
       "TIME",
-      "LocalTime"
+      "LocalTime",
+      "setObject",
+      "ResultSet"
     ],
     "summary": "日付と時刻の列は、java.timeパッケージのクラスで直接読み書きできます。 書き込むときはPreparedStatementのsetObjectに値を渡し、読み出すときはResultSetのgetObject(列名, クラス)で受け取ります。 次の例は、4月の予定を検索します。",
     "subheadings": []
@@ -6196,6 +6763,16 @@
     "location": "第24章 24.9節",
     "keywords": [
       "よくあるエラーと対処法",
+      "SQLException",
+      "JdbcSQLSyntaxErrorException",
+      "JdbcSQLNonTransientException",
+      "No suitable driver found",
+      "Table \"USERS\" not found",
+      "一意性制約・主キーの違反",
+      "外部キー制約の違反",
+      "列の名前にした語で文法エラーになる",
+      "commitを忘れて変更が消える",
+      "有効なデータがありません（No data is available）",
       "JDBC",
       "SQL",
       "外部キー",
@@ -6208,7 +6785,15 @@
       "ResultSet"
     ],
     "summary": "データベースを使うプログラムで出会いやすいエラーと、その原因は次のとおりです。 エラーメッセージの例と修正したコード（コンパイルできる全文を含む）は、GitHubリポジトリにまとめています。 https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/common-errors/chapters/chapter24.md",
-    "subheadings": []
+    "subheadings": [
+      "No suitable driver found",
+      "Table \"USERS\" not found",
+      "一意性制約・主キーの違反",
+      "外部キー制約の違反",
+      "列の名前にした語で文法エラーになる",
+      "commitを忘れて変更が消える",
+      "有効なデータがありません（No data is available）"
+    ]
   },
   {
     "id": "ch24-10",
@@ -6224,7 +6809,8 @@
       "トランザクション"
     ],
     "summary": "データをファイルに保存するかデータベースにするかは、自分で書くことになる処理で決めます。 条件に合う行を探す・並べ替える・数える、すべて成功したら確定して失敗したら取り消す、といった処理が要るなら、データベースの出番です。 データベースを使うと決めたら、SQLはDAOのクラスに集め、一緒に確定すべき複数の更新はトランザクションにまとめます。",
-    "subheadings": []
+    "subheadings": [],
+    "isMetaSection": true
   },
   {
     "id": "ch24-11",
@@ -6253,7 +6839,8 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ]
+    ],
+    "isMetaSection": true
   },
   {
     "id": "ch25-01",
@@ -6366,7 +6953,9 @@
       "Enrollment",
       "final",
       "describeEnrollment",
-      "default"
+      "default",
+      "JButton",
+      "JComponent"
     ],
     "summary": "フェーズ2の初版では、第5章で学んだ継承を使って、人・学生・大学院生の関係を表しました。 成績を持つ学生は、成績を扱うインターフェイスGradeableを実装したGradeableStudentという別のクラスにしました。 一見すると、「大学院生は学生の一種」「成績を持つ学生は学生の一種」なので、自然な設計に見えます。",
     "subheadings": [
@@ -6519,7 +7108,8 @@
       "統合プロジェクトの設計"
     ],
     "summary": "設計で迷ったら、まず要求に戻ります。 GPAの計算方法のように言葉の意味がはっきりしないときは、自分で決めずに使う人に確かめ、決めたことを設計判断記録に残します。 クラスの形で迷ったら、まず合成で考え、継承でなければ表せない理由があるときに継承を選びます。 計算で求められる値は保存せずに計算して返し、あえて保存するなら書き込む場所を1か所に限ります。 小さな課題でも画面と計算のクラスは分け、作る順番は機能ごとに縦に切って計画します。",
-    "subheadings": []
+    "subheadings": [],
+    "isMetaSection": true
   },
   {
     "id": "ch25-12",
@@ -6542,7 +7132,8 @@
       "演習課題へのアクセス",
       "課題構成",
       "次のステップ"
-    ]
+    ],
+    "isMetaSection": true
   },
   {
     "id": "ch26-01",
@@ -6601,7 +7192,9 @@
       "--java-options",
       "JdbcDemo",
       "kind",
-      "upsertStudent"
+      "upsertStudent",
+      "SqlWork",
+      "rollback"
     ],
     "summary": "保存先の選択に効く要求は、次の4つです（1〜3は第25章で決めた非機能要求です）。 4は第25章に書いていませんでした。 保存先の候補を比べているうちに、「途中で止まったらどうなるか」という観点が必要だと気づいたので、要求に書き足しました。 このように、技術を比べる作業が、要求の抜けを見つけるきっかけになることがあります。",
     "subheadings": [
@@ -6822,7 +7415,8 @@
     "summary": "技術を選ぶときは、まずやりたいことを、候補が満たすべき条件がわかるまで具体的に書きます。 そのうえで標準APIで足りるかを調べ、足りなければ、自作する手間とライブラリを1つ加える負担を比べます。 CSVやJSONのように仕様が文書で決まっていて例外の多い処理と、セキュリティにかかわる処理はライブラリに任せ、それ以外で数十行で書けて自分でテストできる処理は自作します。 学習中の課題では、その章で学ぶ処理は自分で書き、…",
     "subheadings": [
       "本書を終えるにあたって"
-    ]
+    ],
+    "isMetaSection": true
   },
   {
     "id": "ch26-12",
@@ -6846,7 +7440,8 @@
     "subheadings": [
       "演習課題へのアクセス",
       "課題構成"
-    ]
+    ],
+    "isMetaSection": true
   },
   {
     "id": "app-a-01",
