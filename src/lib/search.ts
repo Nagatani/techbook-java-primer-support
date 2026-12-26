@@ -31,7 +31,7 @@ const SYNONYMS: Array<{ patterns: string[]; expand: string[] }> = [
     expand: ['エラー'],
   },
   {
-    patterns: ['例外', 'Exception'],
+    patterns: ['例外'],
     expand: ['例外', 'try', 'catch', 'Exception'],
   },
   {
