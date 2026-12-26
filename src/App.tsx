@@ -115,34 +115,43 @@ export function App() {
     setInput('');
     setIsSubmitting(true);
 
-    const results = engine.search(query, 3);
-    const topEntry = results[0]?.entry;
+    const useAI = mode === 'ai' && isWebLLMReady();
+    // Retrieve top 5 candidates in AI mode for reranking; display top 3 cards
+    const candidateResults = engine.search(query, useAI ? 5 : 3);
+    const displayResults = candidateResults.slice(0, 3);
+    const topEntry = displayResults[0]?.entry;
     const templates = buildQuestionTemplates(query, topEntry);
-    const useAI = mode === 'ai' && isWebLLMReady() && results.length > 0;
+    const canUseAI = useAI && candidateResults.length > 0;
     const turnId = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 
     const initialTurn: ChatTurn = {
       id: turnId,
       query,
       timestamp: Date.now(),
-      mode: useAI ? 'ai' : 'light',
-      results,
+      mode: canUseAI ? 'ai' : 'light',
+      results: displayResults,
       templates,
-      isGenerating: useAI,
+      isGenerating: canUseAI,
     };
 
     setTurns((prev) => [...prev, initialTurn]);
 
-    if (useAI) {
+    if (canUseAI) {
       try {
         const advice = await generateTAQuestion(
           query,
-          results.map((r) => r.entry)
+          candidateResults.map((r) => r.entry)
         );
+        // Ensure the LLM-selected candidate appears in the displayed top-3 cards
+        const picked = candidateResults.find((r) => r.entry.id === advice.matchedId);
+        const reranked = picked
+          ? [picked, ...candidateResults.filter((r) => r.entry.id !== picked.entry.id)].slice(0, 3)
+          : displayResults;
+
         setTurns((prev) =>
           prev.map((t) =>
             t.id === turnId
-              ? { ...t, aiAdvice: advice, isGenerating: false }
+              ? { ...t, results: reranked, aiAdvice: advice, isGenerating: false }
               : t
           )
         );

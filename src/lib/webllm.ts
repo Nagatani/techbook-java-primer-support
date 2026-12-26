@@ -100,35 +100,44 @@ export function isWebLLMReady(): boolean {
 
 const SYSTEM_PROMPT = `あなたは大学の「Javaプログラミング入門」講義の学習案内アシスタントです。
 【厳守ルール】
-1. 課題の答え・解決手順・完成コード・サンプルコードを一切書かないでください。バッククォートを使ったコードブロックも禁止です。
-2. 必ず提供された「教科書の候補（最大3件）」の中から最も関連する1件だけを選びます。
+1. 課題の答え・解決手順・完成コード・サンプルコードを一切書かないでください。バッククォートやコード片も禁止です。
+2. 必ず提供された「教科書の候補（最大5件）」の中から、学生の疑問に最も合う1件のIDだけを選びます。
 3. 出力は次の2行のみにしてください。余計な挨拶や解説は書かないでください。
 1行目: ID: <候補のID>
 2行目: 質問例: 「『<学生がTA・講師に聞くべき具体的な疑問を1フレーズ>』が分かりません」
 
-【出力例1】
+【出力例1：制御構造・症状】
 学生の質問: ループが止まらなくなった
-候補:
-- [ch02-05] 第2章 Java基本文法 / 2.5 制御構造（if文・switch式・for文・while文）
 出力:
 ID: ch02-05
 質問例: 「『while文やfor文でループが終了する条件の書き方』が分かりません」
 
-【出力例2】
+【出力例2：比較・期待と違う結果】
 学生の質問: 文字列を==で比べたらfalseになった
-候補:
-- [ch02-08] 第2章 Java基本文法 / 2.8 文字列処理（equalsでの比較、Stringメソッド）
 出力:
 ID: ch02-08
 質問例: 「『Javaで文字列同士をequalsで比較する理由と書き方』が分かりません」
 
-【出力例3】
-学生の質問: 親クラスのメソッドを子クラスで書き換えたい
-候補:
-- [ch05-03] 第5章 継承とポリモーフィズム / 5.3 メソッドのオーバーライド
+【出力例3：エラー・例外】
+学生の質問: NullPointerExceptionが出た
 出力:
-ID: ch05-03
-質問例: 「『子クラスで親クラスのメソッドをオーバーライドする手順』が分かりません」`;
+ID: ch04-07
+質問例: 「『NullPointerExceptionが出る原因と確認すべき箇所』が分かりません」
+
+【出力例4：概念の違い】
+学生の質問: 抽象クラスとインターフェイスの違いが分からない
+出力:
+ID: ch07-04
+質問例: 「『抽象クラスとインターフェイスを使い分ける基準』が分かりません」
+
+【出力例5：実装の糸口】
+学生の質問: ファイルを1行ずつ読み込みたい
+出力:
+ID: ch14-02
+質問例: 「『テキストファイルを1行ずつ読み込むときの基本的な流れ』が分かりません」`;
+
+const CODE_LEAK_RE =
+  /(?:```|public\s+class|private\s+\w+|System\.out\.|new\s+[A-Z]\w*\s*\(|(?:for|while|if)\s*\([^)]*\)\s*\{|try\s*\{|\breturn\s+[^;]+;)/i;
 
 function sanitizeOutput(text: string): string {
   // Remove any thinking blocks or accidental fenced code blocks
@@ -136,6 +145,11 @@ function sanitizeOutput(text: string): string {
     .replace(/<think>[\s\S]*?<\/think>/gi, '')
     .replace(/```[\s\S]*?```/g, '')
     .trim();
+}
+
+function buildFallbackQuestion(entry: TextbookEntry): string {
+  const cleanSec = entry.section.replace(/^(?:\d+|[A-Z])\.\d+\s+/, '').trim();
+  return `「『${cleanSec}』の書き方・考え方が分かりません」`;
 }
 
 function parseAdvice(raw: string, candidates: TextbookEntry[]): AIAdvice {
@@ -153,12 +167,12 @@ function parseAdvice(raw: string, candidates: TextbookEntry[]): AIAdvice {
   if (!taQuestion) {
     // Try extracting quoted sentence from raw text
     const quoted = cleaned.match(/「[^」]{6,90}」/);
-    if (quoted) {
-      taQuestion = quoted[0];
-    } else {
-      const cleanSec = matched.section.replace(/^(?:\d+|[A-Z])\.\d+\s+/, '').trim();
-      taQuestion = `「『${cleanSec}』の書き方・考え方が分かりません」`;
-    }
+    taQuestion = quoted ? quoted[0] : buildFallbackQuestion(matched);
+  }
+
+  // Guardrail: reject accidental code or direct answers
+  if (CODE_LEAK_RE.test(taQuestion) || taQuestion.includes('`')) {
+    taQuestion = buildFallbackQuestion(matched);
   }
 
   // Ensure wrapping quotes for consistent display
@@ -169,7 +183,7 @@ function parseAdvice(raw: string, candidates: TextbookEntry[]): AIAdvice {
     taQuestion = `${taQuestion}」`;
   }
 
-  // Enforce brevity (no code dumps)
+  // Enforce brevity (no long answer dumps)
   if (taQuestion.length > 100) {
     taQuestion = `${taQuestion.slice(0, 96)}…」`;
   }
@@ -194,10 +208,19 @@ export async function generateTAQuestion(
   }
 
   const candidatesText = candidates
-    .map(
-      (c) =>
-        `- [${c.id}] ${c.chapter} / ${c.section}\n  要約: ${c.summary.slice(0, 120)}`
-    )
+    .slice(0, 5)
+    .map((c) => {
+      const subs = (c.subheadings ?? []).slice(0, 6).join(' / ');
+      const kws = c.keywords.slice(0, 8).join(', ');
+      return [
+        `- [${c.id}] ${c.chapter} / ${c.section}`,
+        subs ? `  小見出し: ${subs}` : '',
+        kws ? `  キーワード: ${kws}` : '',
+        `  抜粋: ${c.summary.slice(0, 140)}`,
+      ]
+        .filter(Boolean)
+        .join('\n');
+    })
     .join('\n');
 
   const userPrompt = `学生の質問: ${query}
@@ -212,7 +235,7 @@ ${candidatesText}
       { role: 'system', content: SYSTEM_PROMPT },
       { role: 'user', content: userPrompt },
     ],
-    temperature: 0.2,
+    temperature: 0.15,
     max_tokens: 120,
     extra_body: { enable_thinking: false },
   });
