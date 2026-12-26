@@ -1,0 +1,87 @@
+:root {
+  --color-bg: #f6f8fb;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f1f4f9;
+  --color-border: #dce3ee;
+  --color-border-strong: #c2cede;
+
+  --color-text: #1b2432;
+  --color-text-secondary: #4e5d73;
+  --color-text-muted: #6f7e94;
+
+  --color-primary: #1f5f99;
+  --color-primary-hover: #174b7a;
+  --color-primary-soft: #e9f2fb;
+  --color-primary-border: #b8d3ec;
+
+  --color-accent: #1d7a5f;
+  --color-accent-soft: #e8f5f0;
+  --color-accent-border: #b2dccd;
+
+  --color-warning: #8f5600;
+  --color-warning-soft: #fff5e3;
+  --color-warning-border: #f0d098;
+
+  --color-danger: #a32d2d;
+  --color-danger-soft: #fdeeee;
+  --color-danger-border: #f0c0c0;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(20, 34, 56, 0.05);
+  --shadow-md: 0 4px 14px rgba(20, 34, 56, 0.07);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',
+    'Yu Gothic UI', 'Meiryo', 'Noto Sans JP', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --container-width: 780px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}

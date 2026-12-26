@@ -1,2 +1,41 @@
-# techbook-java-primer-support
+# 教科書ガイド＆TA質問サポート
 
+『大学2年生のための実践的プログラミング入門 オブジェクト指向言語 Java』の履修者向けに、
+「教科書のどこを読めばよいか」と「TA・講師にどう質問すればよいか」だけを案内する完全静的Webアプリです。
+
+## 特徴
+
+- **完全静的（バックエンド不要）**: GitHub Pages 等でそのままホスティング可能（Vite + React + TypeScript）
+- **Tailwind CSS 不使用**: 標準の CSS Variables と CSS Modules で構成
+- **答え・コードを生成しない設計**: 課題の解答や完成コードは出力せず、教科書の該当箇所（上位3件）とTA・講師への質問文のみを提示
+- **軽量モードをデフォルト化**: 初回アクセス時に約1GBのモデルダウンロードは発生せず、即座に全文検索＋質問テンプレートが利用可能
+- **WebLLM（WebGPU）によるローカルAIモード**: ボタン操作で `Qwen2.5-1.5B-Instruct-q4f16_1-MLC` を読み込み、TAへの質問文を1文で作成（WebGPU非対応ブラウザでは自動的に軽量モードで動作）
+
+## セットアップ・開発
+
+```bash
+npm install
+npm run dev
+```
+
+## 教科書データ（`public/data/textbook.json`）の再生成
+
+隣接ディレクトリ `../techbook-java-primer` の原稿ファイルを解析し、`public/data/textbook.json` を再生成します。
+
+```bash
+npm run build:data
+```
+
+原稿リポジトリが別の場所にある場合：
+
+```bash
+node scripts/build-textbook-data.mjs --source /path/to/techbook-java-primer
+```
+
+## 本番ビルド
+
+```bash
+npm run build
+```
+
+出力先の `dist/` ディレクトリをそのまま GitHub Pages 等に配置できます（`vite.config.ts` で `base: './'` を設定済み）。
