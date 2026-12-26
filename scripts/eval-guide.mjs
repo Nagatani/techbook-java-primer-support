@@ -25,7 +25,7 @@ for (const f of faq) {
 const faqIndex = new FaqIndex(faq);
 const count = (list, f) => `${list.filter(f).length}/${list.length}`;
 
-for (const set of ['dev', 'test', 'holdout', 'holdout2'].filter((s) => !only || s === only)) {
+for (const set of ['dev', 'test', 'holdout', 'holdout2', 'holdout3'].filter((s) => !only || s === only)) {
   const rows = QUESTIONS.filter((q) => q.set === set).map((item) => {
     const guide = buildGuide(item.q, engine, notes, faqIndex);
     return { item, guide, ...grade(item, guide) };

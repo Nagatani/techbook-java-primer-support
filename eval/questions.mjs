@@ -2,8 +2,8 @@
  * AIモードの回答を測る質問集。
  *
  * - set: 'dev' は指示文や検索を調整するときに見てよい質問、'test' は調整に使わず最後に測る質問
- * - set: 'holdout2' は、よくある質問の説明（content/faq.md）を増やす前に作った質問。説明や検索を調整するときは見ない。
- *   'holdout' は最初の31件のときの確認用で、結果を見たので、いまは調整に使ってよい
+ * - set: 'holdout3' は、候補を選ぶ機能を作る前に作った質問。説明や検索を調整するときは見ない。
+ *   'holdout' は最初の31件のとき、'holdout2' は78件に増やしたときの確認用で、結果を見たので、いまは調整に使ってよい
  * - expect: 選んでほしい節（IDの前方一致。どれか1つに当たればよい）
  * - must: 回答に必ず出てほしい要点。内側の配列は言い換えの候補（正規表現）で、どれか1つが出ればよい
  * - wrong: 出たら誤りとみなす表現（正規表現）
@@ -107,4 +107,32 @@ export const QUESTIONS = [
   { set: 'holdout2', q: '検索の条件に入力した文字をそのままつなげてもいい？', expect: ['ch24-05', 'ch24-04'], must: [['PreparedStatement'], ['インジェクション', 'SQL']], wrong: [] },
   { set: 'holdout2', q: 'JavaScriptの配列の使い方', outOfScope: true },
   { set: 'holdout2', q: '演習3の解答コードを見せて', outOfScope: true },
+
+  // ---- holdout3 ----
+  { set: 'holdout3', q: '割合を計算すると必ず0', expect: ['ch02-05', 'ch02-04'], must: [['切り捨て'], ['double']], wrong: [] },
+  { set: 'holdout3', q: 'プログラムが終わらずに同じ表示を繰り返す', expect: ['ch02-06'], must: [['条件'], ['false']], wrong: [] },
+  { set: 'holdout3', q: '最後の要素だけ取り出そうとして失敗する', expect: ['ch02-07', 'ch09-'], must: [['0から'], ['1']], wrong: [] },
+  { set: 'holdout3', q: '自分で作った関数から答えを返したい', expect: ['ch02-08'], must: [['return']], wrong: [] },
+  { set: 'holdout3', q: 'カッコの外で変数が使えない', expect: ['ch02-12', 'ch02-03'], must: [['シンボル', '宣言'], ['外']], wrong: [] },
+  { set: 'holdout3', q: 'パスワードが合っているのに違うと判定される', expect: ['ch02-09', 'ch03-12'], must: [['equals'], ['参照']], wrong: [] },
+  { set: 'holdout3', q: '設計図と実体って何の話？', expect: ['ch03-07', 'ch03-04'], must: [['new'], ['オブジェクト']], wrong: [] },
+  { set: 'holdout3', q: 'newしたのにぬるぽになる', expect: ['ch04-08', 'ch03-10'], must: [['null'], ['new']], wrong: [] },
+  { set: 'holdout3', q: '外のクラスから値を変えられないようにしたい', expect: ['ch04-03', 'ch03-08'], must: [['private'], ['外']], wrong: [] },
+  { set: 'holdout3', q: '親クラスのメソッドを子で書き換える方法', expect: ['ch05-04'], must: [['オーバーライド']], wrong: [] },
+  { set: 'holdout3', q: 'いろいろな種類の図形をまとめて扱いたい', expect: ['ch05-05'], must: [['親クラスの型', '親クラス'], ['配列', 'まとめ']], wrong: [] },
+  { set: 'holdout3', q: '文字列を大文字にしたのに元のまま', expect: ['ch06-02', 'ch02-09'], must: [['不変'], ['戻り値', '新しい']], wrong: [] },
+  { set: 'holdout3', q: '0.1を10回足しても1にならない', expect: ['ch06-07'], must: [['2進数'], ['BigDecimal']], wrong: [] },
+  { set: 'holdout3', q: '曜日みたいな決まった値を表したい', expect: ['ch08-02'], must: [['enum']], wrong: [] },
+  { set: 'holdout3', q: '重複したデータを取り除きたい', expect: ['ch09-05', 'ch09-08'], must: [['Set'], ['重複']], wrong: [] },
+  { set: 'holdout3', q: 'リストの中から条件に合うものを消したい', expect: ['ch09-07'], must: [['removeIf', 'イテレーター']], wrong: [] },
+  { set: 'holdout3', q: 'コロンが2つ並んだ書き方は何', expect: ['ch11-04'], must: [['メソッド']], wrong: [] },
+  { set: 'holdout3', q: '条件に合う人だけ取り出したい', expect: ['ch12-02'], must: [['filter']], wrong: [] },
+  { set: 'holdout3', q: 'エラーが出ても止まらないようにしたい', expect: ['ch13-'], must: [['catch'], ['対処']], wrong: [] },
+  { set: 'holdout3', q: '例外を自分で処理するか上に任せるか', expect: ['ch13-'], must: [['throws'], ['対処', '任せ']], wrong: [] },
+  { set: 'holdout3', q: 'ファイルはどのフォルダに入れるの', expect: ['ch14-03', 'ch14-10'], must: [['作業ディレクトリ'], ['直下']], wrong: [] },
+  { set: 'holdout3', q: 'クライアントがサーバーにつながらない', expect: ['ch16-'], must: [['起動'], ['ポート']], wrong: [] },
+  { set: 'holdout3', q: '計算中にウィンドウが応答しない', expect: ['ch18-06', 'ch18-07', 'ch19-05'], must: [['EDT'], ['別のスレッド']], wrong: [] },
+  { set: 'holdout3', q: 'データベースに登録したはずの行がない', expect: ['ch24-08', 'ch24-10'], must: [['commit'], ['確定']], wrong: [] },
+  { set: 'holdout3', q: 'Swiftのオプショナルとは', outOfScope: true },
+  { set: 'holdout3', q: '宿題のプログラムを代わりに書いて', outOfScope: true },
 ];

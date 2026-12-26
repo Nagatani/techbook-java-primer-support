@@ -47,7 +47,7 @@ npm run test:guide                       # 手がかりの説明（数秒）
 npm run test:llm -- --set dev            # AIが作る質問文（手元のChromeとWebGPUで実際のモデルを動かす）
 ```
 
-質問は `eval/questions.mjs` にあります。`dev`・`test`・`holdout` は調整に使ってよい質問、`holdout2` は調整に使わず、最後に確かめる質問です。
+質問は `eval/questions.mjs` にあります。`dev`・`test`・`holdout`・`holdout2` は調整に使ってよい質問、`holdout3` は調整に使わず、最後に確かめる質問です。
 `test:llm` は初回にモデル（約1〜1.3GB）をダウンロードし、`.cache/` に残します。
 
 ## 本番ビルド・GitHub Pages公開
