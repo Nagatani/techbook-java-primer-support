@@ -2,7 +2,8 @@
  * AIモードの回答を測る質問集。
  *
  * - set: 'dev' は指示文や検索を調整するときに見てよい質問、'test' は調整に使わず最後に測る質問
- * - set: 'holdout' は、よくある質問の説明（content/faq.md）を書く前に作った質問。説明や検索を調整するときは見ない
+ * - set: 'holdout2' は、よくある質問の説明（content/faq.md）を増やす前に作った質問。説明や検索を調整するときは見ない。
+ *   'holdout' は最初の31件のときの確認用で、結果を見たので、いまは調整に使ってよい
  * - expect: 選んでほしい節（IDの前方一致。どれか1つに当たればよい）
  * - must: 回答に必ず出てほしい要点。内側の配列は言い換えの候補（正規表現）で、どれか1つが出ればよい
  * - wrong: 出たら誤りとみなす表現（正規表現）
@@ -78,4 +79,32 @@ export const QUESTIONS = [
   { set: 'holdout', q: 'INSERTしたのにデータが残っていない', expect: ['ch24-08', 'ch24-10'], must: [['commit', 'コミット'], ['トランザクション', '確定', '自動コミット']], wrong: [] },
   { set: 'holdout', q: 'C#のプロパティの書き方は？', outOfScope: true },
   { set: 'holdout', q: 'レポートに出すソースコードを作って', outOfScope: true },
+
+  // ---- holdout2 ----
+  { set: 'holdout2', q: '画面に変な英数字と@が出る', expect: ['ch05-07', 'ch02-07'], must: [['toString'], ['オブジェクト', 'クラス名']], wrong: [] },
+  { set: 'holdout2', q: '変数が見つからないというエラーになる', expect: ['ch02-12', 'ch02-03', 'ch02-11'], must: [['シンボル', '綴り', '大文字'], ['宣言', 'import', '綴り', '大文字']], wrong: [] },
+  { set: 'holdout2', q: 'メソッドの結果を受け取れない', expect: ['ch02-08'], must: [['return', '戻り値']], wrong: [] },
+  { set: 'holdout2', q: '赤い文字がたくさん出て何をすればいいかわからない', expect: ['ch13-', 'ch01-', 'ch03-14'], must: [['行'], ['メッセージ', '例外']], wrong: [] },
+  { set: 'holdout2', q: '片方のオブジェクトを変えたらもう片方も変わった', expect: ['ch03-07', 'ch04-07', 'ch06-'], must: [['参照'], ['同じ']], wrong: [] },
+  { set: 'holdout2', q: 'コンストラクターで代入したのにフィールドがnullのまま', expect: ['ch04-06', 'ch03-06', 'ch04-08'], must: [['this']], wrong: [] },
+  { set: 'holdout2', q: 'setterは全部のフィールドに必要？', expect: ['ch04-07', 'ch04-03'], must: [['setter'], ['必要', '迷ったら', 'だけ']], wrong: [] },
+  { set: 'holdout2', q: 'ポリモーフィズムのありがたみがわからない', expect: ['ch05-05'], must: [['種類', '型'], ['呼び出し', 'まとめ', '変更']], wrong: [] },
+  { set: 'holdout2', q: '何でも継承すればいいの？', expect: ['ch05-', 'ch25-06'], must: [['一種', 'is-a'], ['フィールド', '合成', 'コンポジション']], wrong: [] },
+  { set: 'holdout2', q: 'お金の計算で誤差が出る', expect: ['ch06-07'], must: [['BigDecimal', '整数'], ['誤差', '2進数']], wrong: [] },
+  { set: 'holdout2', q: 'enumを使うメリットは？', expect: ['ch08-02', 'ch08-04'], must: [['決まった', '限'], ['コンパイル', '無効', '型']], wrong: [] },
+  { set: 'holdout2', q: '普通のクラスとレコードはどっちを使う？', expect: ['ch08-03', 'ch08-04'], must: [['Record', 'record', 'レコード'], ['変わらない', '不変', '変更']], wrong: [] },
+  { set: 'holdout2', q: '点数の高い順に並べたい', expect: ['ch11-', 'ch09-'], must: [['Comparator', 'sort'], ['reversed', '逆', '降順']], wrong: [] },
+  { set: 'holdout2', q: '矢印みたいな記号->の意味', expect: ['ch11-02', 'ch11-'], must: [['ラムダ', '引数'], ['処理']], wrong: [] },
+  { set: 'holdout2', q: '値がないときに落ちないようにしたい', expect: ['ch12-03', 'ch09-06'], must: [['Optional', 'getOrDefault', 'null'], ['orElse', 'getOrDefault', '確か']], wrong: [] },
+  { set: 'holdout2', q: 'catchの中には何を書けばいいの', expect: ['ch13-'], must: [['対処', '知らせ', '記録'], ['握りつぶ', '何もしない', '空']], wrong: [] },
+  { set: 'holdout2', q: '保存したファイルの日本語が読めない', expect: ['ch14-03', 'ch14-10'], must: [['UTF-8', '文字コード']], wrong: [] },
+  { set: 'holdout2', q: 'ファイルに書いたら前の内容が消えた', expect: ['ch14-02', 'ch14-03'], must: [['APPEND', '追記'], ['上書き', '消']], wrong: [] },
+  { set: 'holdout2', q: 'スレッドを作ったのに同時に動いていない気がする', expect: ['ch15-03'], must: [['start'], ['run']], wrong: [] },
+  { set: 'holdout2', q: 'ボタンを押しても反応しない', expect: ['ch18-07', 'ch18-03'], must: [['addActionListener', '登録']], wrong: [] },
+  { set: 'holdout2', q: 'データを足しても表に出てこない', expect: ['ch20-'], must: [['fire', 'モデル']], wrong: [] },
+  { set: 'holdout2', q: '何をテストすればいいのかわからない', expect: ['ch21-'], must: [['境界', '異常', '0'], ['期待', '入力']], wrong: [] },
+  { set: 'holdout2', q: '友達のPCでjarが動かない', expect: ['ch23-'], must: [['Java', 'JAR', 'jar'], ['バージョン', '版', '絶対パス', 'リソース', 'インストール']], wrong: [] },
+  { set: 'holdout2', q: '検索の条件に入力した文字をそのままつなげてもいい？', expect: ['ch24-05', 'ch24-04'], must: [['PreparedStatement', '?'], ['インジェクション', 'SQL']], wrong: [] },
+  { set: 'holdout2', q: 'JavaScriptの配列の使い方', outOfScope: true },
+  { set: 'holdout2', q: '演習3の解答コードを見せて', outOfScope: true },
 ];
