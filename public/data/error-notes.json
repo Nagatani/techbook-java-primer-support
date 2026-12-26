@@ -3,900 +3,2252 @@
   "id": "note-01-01",
   "sectionId": "ch01-09",
   "title": "JDKが見つからない",
-  "text": "エラーメッセージ: # Windows（日本語）\n表示されるメッセージは、OSと言語の設定によって変わります。 JDKがインストールされていない、またはPATHが設定されていない JDKをインストール（本書はOpenJDK 25を使用） 環境変数PATHにJDKのbinディレクトリを追加 コマンドプロンプトやターミナルを開き直し、javac -versionとjava -versionを実行して確認"
+  "message": "# Windows（日本語）",
+  "points": [
+   "表示されるメッセージは、OSと言語の設定によって変わります。",
+   "JDKがインストールされていない、またはPATHが設定されていない。",
+   "JDKをインストール（本書はOpenJDK 25を使用）。",
+   "環境変数PATHにJDKのbinディレクトリを追加。",
+   "コマンドプロンプトやターミナルを開き直し、javac -versionとjava -versionを実行して確認。"
+  ],
+  "fixes": [],
+  "terms": ""
  },
  {
   "id": "note-01-02",
   "sectionId": "ch01-09",
   "title": "クラス名とファイル名の不一致",
-  "text": "エラーメッセージ: error: class HelloWorld is public, should be declared in a file named HelloWorld.java\nファイル名がSample.javaなのに、クラス名がpublic class HelloWorldになっています。 ファイル名をHelloWorld.javaに変更するか、クラス名をSampleに変更します。\nコードの注釈: エラー例：ファイル名が「Sample.java」だが、クラス名がHelloWorld / クラス名とファイル名が一致しない / 修正版1：ファイル名をHelloWorld.javaに変更 / 修正版2：クラス名をSampleに変更"
+  "message": "error: class HelloWorld is public, should be declared in a file named HelloWorld.java",
+  "points": [
+   "ファイル名がSample.javaなのに、クラス名がpublic class HelloWorldになっています。",
+   "ファイル名をHelloWorld.javaに変更するか、クラス名をSampleに変更します。"
+  ],
+  "fixes": [
+   "ファイル名をHelloWorld.javaに変更",
+   "クラス名をSampleに変更"
+  ],
+  "terms": "public class HelloWorld static void main String args IO.println IO println Hello Sample"
  },
  {
   "id": "note-01-03",
   "sectionId": "ch01-09",
   "title": "mainメソッドのシグネチャが間違っている",
-  "text": "エラーメッセージ: Error: Main method not found in class HelloWorld, please define the main method as:\njavaコマンドは、mainという名前のメソッドを探して実行を始めます。 メソッド名の綴りや大文字・小文字、引数の型を誤ると、mainメソッドとして認められません。 Java 25では、staticやpublic、引数のString[] argsを省いたvoid main()も、mainメソッドとして実行できます（第1章の節「Java 25の新しい書き方：クラス宣言を省いたプログラム」）。 そのため、staticを書き忘れただけではこのエラーになりません。 ただし、privateを付けたmainメソッドや、戻り値の型がvoidでないmainメソッドは実行できず、このエラーになります。\nコードの注釈: エラー例1：メソッド名の先頭が大文字になっている / Mainではなくmainにする / エラー例2：引数の型の[]が抜けている / String[]にする / 修正版：正しいmainメソッドのシグネチャ"
+  "message": "Error: Main method not found in class HelloWorld, please define the main method as:",
+  "points": [
+   "javaコマンドは、mainという名前のメソッドを探して実行を始めます。",
+   "メソッド名の綴りや大文字・小文字、引数の型を誤ると、mainメソッドとして認められません。",
+   "Java 25では、staticやpublic、引数のString[] argsを省いたvoid main()も、mainメソッドとして実行できます（第1章の節「Java 25の新しい書き方：クラス宣言を省いたプログラム」）。",
+   "そのため、staticを書き忘れただけではこのエラーになりません。",
+   "ただし、privateを付けたmainメソッドや、戻り値の型がvoidでないmainメソッドは実行できず、このエラーになります。"
+  ],
+  "fixes": [
+   "正しいmainメソッドのシグネチャ"
+  ],
+  "terms": "public class HelloWorld static void Main String args IO.println IO println Hello main"
  },
  {
   "id": "note-01-04",
   "sectionId": "ch01-09",
   "title": "クラスファイルが見つからない",
-  "text": "エラーメッセージ: Error: Could not find or load main class HelloWorld\njava HelloWorld.classのように拡張子を付けて実行した場合も、クラスが見つからないというエラーになります。 なお、Java 11以降では、java HelloWorld.javaのようにソースファイルを指定して、コンパイルせずに直接実行することもできます（Java 22からは、同じディレクトリにあるほかのソースファイルも読み込まれます）。 本書では、コンパイルと実行の段階を分けて理解するために、javacでコンパイルしてからjavaで実行する手順を基本とします。"
+  "message": "Error: Could not find or load main class HelloWorld",
+  "points": [
+   "java HelloWorld.classのように拡張子を付けて実行した場合も、クラスが見つからないというエラーになります。",
+   "なお、Java 11以降では、java HelloWorld.javaのようにソースファイルを指定して、コンパイルせずに直接実行することもできます（Java 22からは、同じディレクトリにあるほかのソースファイルも読み込まれます）。",
+   "本書では、コンパイルと実行の段階を分けて理解するために、javacでコンパイルしてからjavaで実行する手順を基本とします。"
+  ],
+  "fixes": [],
+  "terms": ""
  },
  {
   "id": "note-01-05",
   "sectionId": "ch01-09",
   "title": "NumberFormatExceptionと入力処理",
-  "text": "エラーメッセージ: Exception in thread \"main\" java.lang.NumberFormatException: For input string: \"abc\"\nコードの注釈: エラー例：数値以外の入力を数値に変換しようとした / \"abc\"を入力するとエラー / 修正版：入力値の検証（第1章レベルでの対処） / 簡単な数値チェック / 数字のみの場合"
+  "message": "Exception in thread \"main\" java.lang.NumberFormatException: For input string: \"abc\"",
+  "points": [],
+  "fixes": [
+   "簡単な数値チェック"
+  ],
+  "terms": "String input IO.readln IO readln int number Integer.parseInt Integer parseInt if input.matches matches IO.println println else"
  },
  {
   "id": "note-01-06",
   "sectionId": "ch01-09",
   "title": "IntelliJ IDEAでのプロジェクト設定",
-  "text": "新規作成したプロジェクトが正しく動作しません。 プロジェクトSDKの設定 File → Project Structure → Project → Project SDK インストールしたJDKを選択 モジュール設定の確認 File → Project Structure → Modules Sourcesタブでsrcフォルダーがソースルートに設定されているか確認 エンコーディングの設定 File → Settings → Editor → File Encodings Global EncodingとProject EncodingをUTF-8に設定"
+  "points": [
+   "新規作成したプロジェクトが正しく動作しません。",
+   "プロジェクトSDKの設定。",
+   "File → Project Structure → Project → Project SDK。",
+   "インストールしたJDKを選択。",
+   "File → Project Structure → Modules。",
+   "Sourcesタブでsrcフォルダーがソースルートに設定されているか確認。",
+   "File → Settings → Editor → File Encodings。",
+   "Global EncodingとProject EncodingをUTF-8に設定。"
+  ],
+  "fixes": [],
+  "terms": ""
  },
  {
   "id": "note-01-09",
   "sectionId": "ch01-09",
   "title": "初心者向けベストプラクティス",
-  "text": "プログラミングに不慣れな人は以下の対処法を実践しましょう。 エラーメッセージを恐れない エラーメッセージは問題解決のヒントなので必ず読む エラーの内容から行番号を確認してエラーの場所をある程度特定できる 小さなステップで進む 一度に多くのコードを書かない 少し書いては動作確認をし、「動作確認ができたら次へ進む」を頻繁に行う コーディング規約を守る コーディング規約には間違いを発生させない工夫がされている クラス名は大文字で始める（PascalCase） 変数名は小文字で始める（camelCase） インデント（字下げ）を適切に使う コメントを活用する コードの意図を日本語で説明する 複雑な処理には必ずコメントを追加して自分の理解を補助しよう 慣れるまではすべての行にコメントを書く勢いで書いてみる サンプルコードの実行確認後は、すべての行の命令を1つずつコメントで説明しながらコードを書くこと まずは自分が書いているコードにどんな意味があるかを知ることが大事 これらの対処法を参考に、Java開発環境を常に使える状態で学習を進めましょう。"
+  "points": [
+   "プログラミングに不慣れな人は以下の対処法を実践しましょう。",
+   "エラーメッセージを恐れない。",
+   "エラーメッセージは問題解決のヒントなので必ず読む。",
+   "エラーの内容から行番号を確認してエラーの場所をある程度特定できる。",
+   "一度に多くのコードを書かない。",
+   "少し書いては動作確認をし、「動作確認ができたら次へ進む」を頻繁に行う。",
+   "コーディング規約には間違いを発生させない工夫がされている。",
+   "クラス名は大文字で始める（PascalCase）。"
+  ],
+  "fixes": [],
+  "terms": ""
  },
  {
   "id": "note-02-01",
   "sectionId": "ch02-12",
   "title": "セミコロン忘れ",
-  "text": "エラーメッセージ: error: ';' expected\nコードの注釈: セミコロンがない / セミコロンを追加"
+  "message": "error: ';' expected",
+  "points": [],
+  "fixes": [
+   "セミコロンを追加"
+  ],
+  "terms": "int"
  },
  {
   "id": "note-02-02",
   "sectionId": "ch02-12",
   "title": "大文字・小文字の間違い",
-  "text": "エラーメッセージ: error: cannot find symbol\nコードの注釈: ioが小文字 / IOを大文字で書く"
+  "message": "error: cannot find symbol",
+  "points": [],
+  "fixes": [
+   "IOを大文字で書く"
+  ],
+  "terms": "io.println io println Hello IO.println IO"
  },
  {
   "id": "note-02-03",
   "sectionId": "ch02-12",
   "title": "クラス名とファイル名の不一致",
-  "text": "このエラーは、コンパイル・実行の手順で起きるエラーとして、第1章で扱っています。 エラーメッセージの例と対処法は、第1章の項目「クラス名とファイル名の不一致」を参照してください。"
+  "points": [
+   "このエラーは、コンパイル・実行の手順で起きるエラーとして、第1章で扱っています。"
+  ],
+  "fixes": [],
+  "terms": ""
  },
  {
   "id": "note-03-01",
   "sectionId": "ch03-14",
   "title": "クラスとインスタンスの概念の混乱",
-  "text": "クラス名で直接インスタンスメソッドを呼び出そうとして、エラーになります。 クラスは設計図、インスタンスは実体 インスタンスメソッドはnewで作成したオブジェクトから呼び出す IDEでのプログラミングの場合は自動補完機能を活用する\nコードの注釈: クラス名で呼び出している / インスタンスを作成 / インスタンスから呼び出し"
+  "points": [
+   "クラス名で直接インスタンスメソッドを呼び出そうとして、エラーになります。",
+   "クラスは設計図、インスタンスは実体。",
+   "インスタンスメソッドはnewで作成したオブジェクトから呼び出す。",
+   "IDEでのプログラミングの場合は自動補完機能を活用する。"
+  ],
+  "fixes": [
+   "インスタンスを作成",
+   "インスタンスから呼び出し"
+  ],
+  "terms": "Student.setName Student setName student new student.setName"
  },
  {
   "id": "note-03-02",
   "sectionId": "ch03-14",
   "title": "static vs non-staticの混乱",
-  "text": "staticメソッドからインスタンスメンバーにアクセスしようとして、エラーになります。 staticメソッドはクラスに属し、インスタンスなしで呼び出せる インスタンスメソッドはオブジェクトに属し、インスタンスが必要\nコードの注釈: インスタンスメソッドを直接呼び出し / インスタンス経由で呼び出し"
+  "points": [
+   "staticメソッドからインスタンスメンバーにアクセスしようとして、エラーになります。",
+   "staticメソッドはクラスに属し、インスタンスなしで呼び出せる。",
+   "インスタンスメソッドはオブジェクトに属し、インスタンスが必要。"
+  ],
+  "fixes": [
+   "インスタンス経由で呼び出し"
+  ],
+  "terms": "public static void main String args int result add Calculator calc new calc.add"
  },
  {
   "id": "note-03-03",
   "sectionId": "ch03-14",
   "title": "基本的な構文エラー",
-  "text": "Javaの基本構文を間違えて書くと、エラーになります。 すべての文の末尾にはセミコロンが必要 キーワードは小文字（public、class、void等） クラス名は大文字で始める（慣例）\nコードの注釈: よくあるエラー例 / セミコロン忘れ / セミコロンを追加"
+  "points": [
+   "Javaの基本構文を間違えて書くと、エラーになります。",
+   "すべての文の末尾にはセミコロンが必要。",
+   "キーワードは小文字（public、class、void等）。",
+   "クラス名は大文字で始める（慣例）。"
+  ],
+  "fixes": [
+   "セミコロンを追加"
+  ],
+  "terms": "IO.println IO println Hello Public class MyClass public"
  },
  {
   "id": "note-04-01",
   "sectionId": "ch04-08",
   "title": "コンストラクターに関するエラー",
-  "text": "コンストラクターの定義や使い方を誤ると、エラーになります。 エラー例2はコンパイルエラーになりません。 戻り値型を書くと、クラスと同じ名前の普通のメソッドとして扱われます。 コンストラクターのつもりで書いた初期化の処理が、インスタンスを作るときに実行されません。 引数付きのコンストラクターを定義すると、引数なしのデフォルトコンストラクターは自動生成されない コンストラクターには戻り値型を指定しない（voidを付けるとメソッドになる） this()でコンストラクターチェーンを活用\nコードの注釈: エラー例1：デフォルトコンストラクターが見つからない / カスタムコンストラクターのみ / エラー：引数なしコンストラクターがない / エラー例2：戻り値型を指定 / コンストラクターではなく、Userという名前の普通のメソッドになる / コンパイルは通るが、nameはnullのまま / 引数なしのコンストラクターを明示的に定義 / 戻り値型なし"
+  "points": [
+   "コンストラクターの定義や使い方を誤ると、エラーになります。",
+   "エラー例2はコンパイルエラーになりません。",
+   "戻り値型を書くと、クラスと同じ名前の普通のメソッドとして扱われます。",
+   "コンストラクターのつもりで書いた初期化の処理が、インスタンスを作るときに実行されません。",
+   "引数付きのコンストラクターを定義すると、引数なしのデフォルトコンストラクターは自動生成されない。",
+   "コンストラクターには戻り値型を指定しない（voidを付けるとメソッドになる）。",
+   "this()でコンストラクターチェーンを活用。"
+  ],
+  "fixes": [
+   "引数なしのコンストラクターを明示的に定義"
+  ],
+  "terms": "public class User String name user new private void this.name this Unknown"
  },
  {
   "id": "note-04-02",
   "sectionId": "ch04-08",
   "title": "NullPointerException",
-  "text": "nullの参照に対してメソッドを呼び出したり、フィールドにアクセスしたりすると、例外が発生します。 コンストラクターで引数を検証し、不正な値のインスタンスを作らせない 外部から受け取る値など、nullになりうる値はメソッド内でnullチェックを行う 有効なデフォルト値か例外処理を使用\nコードの注釈: nullチェックなし / nameがnullの場合エラー / コンストラクターでの検証 / コンストラクターでnullを弾いているので、nameはnullにならない"
+  "points": [
+   "nullの参照に対してメソッドを呼び出したり、フィールドにアクセスしたりすると、例外が発生します。",
+   "コンストラクターで引数を検証し、不正な値のインスタンスを作らせない。",
+   "外部から受け取る値など、nullになりうる値はメソッド内でnullチェックを行う。",
+   "有効なデフォルト値か例外処理を使用。"
+  ],
+  "fixes": [
+   "コンストラクターでの検証",
+   "コンストラクターでnullを弾いているので、nameはnullにならない"
+  ],
+  "terms": "public class Product private String name this.name this int getNameLength return name.length length if null throw new IllegalArgumentException"
  },
  {
   "id": "note-04-03",
   "sectionId": "ch04-08",
   "title": "メソッドのオーバーロードの問題",
-  "text": "曖昧なオーバーロードや不正な定義は、コンパイルエラーになります。 引数の型は明確に区別できるようにする 戻り値型だけでは区別できない 引数の型で区別しにくい場合は、異なるメソッド名を使用する\nコードの注釈: エラー例1：曖昧な呼び出し / どちらを呼ぶか不明 / エラー例2：戻り値型のみ異なる / 明確な引数型 / 異なるメソッド名"
+  "points": [
+   "曖昧なオーバーロードや不正な定義は、コンパイルエラーになります。",
+   "引数の型は明確に区別できるようにする。",
+   "戻り値型だけでは区別できない。",
+   "引数の型で区別しにくい場合は、異なるメソッド名を使用する。"
+  ],
+  "fixes": [
+   "異なるメソッド名"
+  ],
+  "terms": "public int calc double String process processToString processToLength"
  },
  {
   "id": "note-04-04",
   "sectionId": "ch04-08",
   "title": "オブジェクト参照と防御的コピー",
-  "text": "参照を共有すると、意図しない変更が起こります。 コンストラクターで防御的コピーを作成 getterでも内部状態を直接返さない 可変オブジェクトはとくに注意が必要\nコードの注釈: 内部状態を露出 / 防御的コピー / 防御的コピーを返す"
+  "points": [
+   "参照を共有すると、意図しない変更が起こります。",
+   "コンストラクターで防御的コピーを作成。",
+   "getterでも内部状態を直接返さない。",
+   "可変オブジェクトはとくに注意が必要。"
+  ],
+  "fixes": [
+   "防御的コピーを返す"
+  ],
+  "terms": "public class Team private List String members this.members this getMembers return new ArrayList"
  },
  {
   "id": "note-05-01",
   "sectionId": "ch05-09",
   "title": "super()の呼び出しエラー",
-  "text": "親クラスのコンストラクターを正しく呼び出さないと、エラーになります。 このエラーはParentクラスにデフォルトコンストラクターがないため、Childのコンストラクターから暗黙的にsuper()が呼ばれたときに発生します。 親クラスにパラメーター付きコンストラクターのみがある場合は明示的なsuper()が必要 super()の前には、作成中のオブジェクト（this）を使わない処理しか書けない（Java 25より前は、コンストラクターの最初に書く必要があった） 引数付きのコンストラクターを定義したクラスには、デフォルトコンストラクター（引数なし）は自動生成されない\nコードの注釈: デフォルトコンストラクターなし / エラー：super()が暗黙的に呼ばれるがParent()は存在しない / 明示的に親のコンストラクターを呼び出す"
+  "points": [
+   "親クラスのコンストラクターを正しく呼び出さないと、エラーになります。",
+   "このエラーはParentクラスにデフォルトコンストラクターがないため、Childのコンストラクターから暗黙的にsuper()が呼ばれたときに発生します。",
+   "親クラスにパラメーター付きコンストラクターのみがある場合は明示的なsuper()が必要。",
+   "super()の前には、作成中のオブジェクト（this）を使わない処理しか書けない（Java 25より前は、コンストラクターの最初に書く必要があった）。",
+   "引数付きのコンストラクターを定義したクラスには、デフォルトコンストラクター（引数なし）は自動生成されない。"
+  ],
+  "fixes": [
+   "明示的に親のコンストラクターを呼び出す"
+  ],
+  "terms": "class Parent public String name Child extends IO.println IO println super default"
  },
  {
   "id": "note-05-02",
   "sectionId": "ch05-09",
   "title": "オーバーライドのエラー",
-  "text": "メソッドをオーバーライドするときの制約に違反すると、エラーになります。 このエラーは、子クラスが親クラスのメソッドよりも制限的なアクセス修飾子を使用しようとした場合や、戻り値型が一致しない場合に発生します。 これにより、親クラスでpublicメソッドとして公開されているものが、子クラスでも同じく公開されることが保証されます。 アクセス修飾子は同じかより緩いものを使用 戻り値型は同じか共変戻り値型（サブタイプ） @Overrideアノテーションでミスを防ぐ\nコードの注釈: エラー例1：アクセス修飾子の制限強化 / エラー：publicからprivateへ / エラー例2：戻り値型の不一致 / エラー：戻り値型が異なる / 同じかより緩いアクセス修飾子 / 同じ戻り値型"
+  "points": [
+   "メソッドをオーバーライドするときの制約に違反すると、エラーになります。",
+   "このエラーは、子クラスが親クラスのメソッドよりも制限的なアクセス修飾子を使用しようとした場合や、戻り値型が一致しない場合に発生します。",
+   "これにより、親クラスでpublicメソッドとして公開されているものが、子クラスでも同じく公開されることが保証されます。",
+   "アクセス修飾子は同じかより緩いものを使用。",
+   "戻り値型は同じか共変戻り値型（サブタイプ）。",
+   "@Overrideアノテーションでミスを防ぐ。"
+  ],
+  "fixes": [
+   "同じかより緩いアクセス修飾子"
+  ],
+  "terms": "class Parent public void method Child extends private int getValue return String Override"
  },
  {
   "id": "note-05-03",
   "sectionId": "ch05-09",
   "title": "キャストのエラー",
-  "text": "互換性のない型へキャストすると、ClassCastExceptionが発生します。 このコードを実行するとClassCastExceptionが発生します。Parentクラスのインスタンスを Childクラスにキャストできないからです。 キャスト前にinstanceofで型チェック ダウンキャストは慎重に行う パターンマッチングで安全性と簡潔性を両立\nコードの注釈: 実行時エラー：ParentはChildではない / instanceof使用 / パターンマッチング（Java 16以降）"
+  "points": [
+   "互換性のない型へキャストすると、ClassCastExceptionが発生します。",
+   "このコードを実行するとClassCastExceptionが発生します。",
+   "Parentクラスのインスタンスを Childクラスにキャストできないからです。",
+   "キャスト前にinstanceofで型チェック。",
+   "ダウンキャストは慎重に行う。",
+   "パターンマッチングで安全性と簡潔性を両立。"
+  ],
+  "fixes": [
+   "instanceof使用",
+   "パターンマッチング"
+  ],
+  "terms": "Parent new Child class extends void childMethod IO.println IO println public CastExample static main String args p1 p2 if instanceof c.childMethod else child child.childMethod"
  },
  {
   "id": "note-06-01",
   "sectionId": "ch06-08",
   "title": "final変数の再代入",
-  "text": "エラーメッセージ: error: cannot assign a value to final variable number\nコードの注釈: コンパイルエラー / 宣言と同時に初期化 / number = 20; // 再代入しない / 新しい値が必要な場合は新しい変数を作成"
+  "message": "error: cannot assign a value to final variable number",
+  "points": [],
+  "fixes": [
+   "宣言と同時に初期化",
+   "number = 20; // 再代入しない",
+   "新しい値が必要な場合は新しい変数を作成"
+  ],
+  "terms": "public class FinalErrorExample static void main String args final int number FinalCorrectExample newNumber IO.println IO println"
  },
  {
   "id": "note-06-02",
   "sectionId": "ch06-08",
   "title": "final変数の未初期化",
-  "text": "エラーメッセージ: error: variable name might not have been initialized\nコンパイラーは、finalフィールドに値を入れないままコンストラクターが終わることを検出し、コンストラクターの閉じ括弧の行でエラーを報告します。\nコードの注釈: nameが初期化されていない / コンパイルエラー（この閉じ括弧の行で報告される） / コンストラクターで初期化"
+  "message": "error: variable name might not have been initialized",
+  "points": [
+   "コンパイラーは、finalフィールドに値を入れないままコンストラクターが終わることを検出し、コンストラクターの閉じ括弧の行でエラーを報告します。"
+  ],
+  "fixes": [
+   "コンストラクターで初期化"
+  ],
+  "terms": "public class UninitializedFinalExample private final String name InitializedFinalExample if null name.trim trim isEmpty throw new IllegalArgumentException this.name this getName return"
  },
  {
   "id": "note-06-03",
   "sectionId": "ch06-08",
   "title": "可変フィールドの露出",
-  "text": "コードの注釈: 問題: 可変コレクション / 問題: 直接代入 / 問題: 直接返却 / 不変性が破られる / 受け取ったリストから、personの内部の状態を変更できる / 渡した元のリストを変更すると、personの状態も変わる / [スポーツ, 映画鑑賞, ゲーム] / 防御的コピーを実行 / コンストラクターで変更できないリストにしてあるので、そのまま返せる"
- },
- {
-  "id": "note-06-04",
-  "sectionId": "ch06-08",
-  "title": "日付オブジェクトの防御的コピー漏れ",
-  "text": "コードの注釈: 問題: Dateは可変 / 問題: 直接代入 / 問題: 直接返却 / 不変性が破られる / イベント日時が変更される / 防御的コピー（入力時） / 防御的コピー（出力時） / LocalDateTimeは不変 / そのまま返却可能"
+  "points": [],
+  "fixes": [
+   "防御的コピーを実行",
+   "コンストラクターで変更できないリストにしてあるので、そのまま返せる"
+  ],
+  "terms": "import java.util.List java util List public final class BrokenImmutablePerson private String name hobbies this.name this this.hobbies getHobbies return new ArrayList List.of of person person.getHobbies add hobbies.set set IO.println IO println java.util.ArrayList java.util.Collections Collections ImmutablePerson Collections.unmodifiableList unmodifiableList getName"
  },
  {
   "id": "note-06-05",
   "sectionId": "ch06-08",
   "title": "final配列の誤用",
-  "text": "コードの注釈: これは可能（配列の要素は変更可能） / これはエラー（配列参照の変更は不可） / numbers = new int[]{6, 7, 8}; // コンパイルエラー / 防御的コピー / 防御的コピーを返却"
- },
- {
-  "id": "note-06-06",
-  "sectionId": "ch06-08",
-  "title": "Listの不変性に関する誤解",
-  "text": "コードの注釈: OK（要素の追加は可能） / items = new ArrayList<>(); // コンパイルエラー / 本当に不変にしたい場合 / unmodifiableListは元のリストの「ビュー」なので、元のリストの変更は見えてしまう"
+  "points": [],
+  "fixes": [
+   "防御的コピーを返却"
+  ],
+  "terms": "public class FinalArrayMisunderstanding static void main String args final int numbers IO.println IO println java.util.Arrays.toString java util Arrays toString import java.util.Arrays ImmutableArray private this.numbers this Arrays.copyOf copyOf numbers.length length get index return size toArray"
  },
  {
   "id": "note-06-07",
   "sectionId": "ch06-08",
   "title": "継承による不変性の破綻",
-  "text": "MutableEmployeeのインスタンスはImmutablePerson型の変数に代入できます。 受け取った側はImmutablePerson型なので不変だと考えますが、実際の中身は値を変えられるオブジェクトです。 さらに、サブクラスがgetName()などをオーバーライドすれば、ImmutablePerson型として受け取った値が呼び出すたびに変わるようにもできます。 クラスをfinalにしない限り、このような継承を防げません。\nコードの注釈: 問題: 継承によって可変な状態を足せる / 状態が変更可能 / finalクラス / 状態変更が必要な場合は新しいオブジェクトを作成"
+  "points": [
+   "MutableEmployeeのインスタンスはImmutablePerson型の変数に代入できます。",
+   "受け取った側はImmutablePerson型なので不変だと考えますが、実際の中身は値を変えられるオブジェクトです。",
+   "さらに、サブクラスがgetName()などをオーバーライドすれば、ImmutablePerson型として受け取った値が呼び出すたびに変わるようにもできます。",
+   "クラスをfinalにしない限り、このような継承を防げません。"
+  ],
+  "fixes": [
+   "finalクラス",
+   "状態変更が必要な場合は新しいオブジェクトを作成"
+  ],
+  "terms": "public class ImmutablePerson private final String name int age this.name this this.age getName return getAge MutableEmployee extends department super this.department void setDepartment getDepartment withAge newAge new"
  },
  {
   "id": "note-06-08",
   "sectionId": "ch06-08",
   "title": "不必要な防御的コピー",
-  "text": "List.copyOfは、渡したコレクションの要素を持つ変更できないリストを作ります。 渡したものがList.copyOfやList.ofで作った変更できないリストであれば、通常はコピーせずにそのまま返すので、不変オブジェクトどうしでリストを受け渡しても無駄なコピーが増えません。 要素にnullを含むとNullPointerExceptionになる点に注意します。\nコードの注釈: 防御的コピー / 毎回新しいリストを作成 / 不必要なコピー / 不変リストなのでそのまま返却 / 直接アクセス / 変更できないリストを作る（防御的コピーを兼ねる） / 変更できないリストなのでそのまま返せる"
+  "points": [
+   "List.copyOfは、渡したコレクションの要素を持つ変更できないリストを作ります。",
+   "渡したものがList.copyOfやList.ofで作った変更できないリストであれば、通常はコピーせずにそのまま返すので、不変オブジェクトどうしでリストを受け渡しても無駄なコピーが増えません。",
+   "要素にnullを含むとNullPointerExceptionになる点に注意します。"
+  ],
+  "fixes": [
+   "不変リストなのでそのまま返却"
+  ],
+  "terms": "import java.util.ArrayList java util ArrayList java.util.List List public final class InefficientImmutableClass private String items this.items this new getItems return getItem int index copy copy.get get java.util.Collections Collections EfficientImmutableClass Collections.unmodifiableList unmodifiableList items.get size items.size java.util.Collection Collection OptimizedImmutableClass List.copyOf copyOf"
  },
  {
   "id": "note-06-09",
   "sectionId": "ch06-08",
   "title": "BigDecimalの扱いの誤り",
-  "text": "BigDecimalは不変クラスなので、計算のメソッドは元のオブジェクトを変えずに新しいオブジェクトを返します。 コンパイルは通るのに結果が誤っている、という形で現れる誤りが多いので注意します。 戻り値の受け取り忘れ addはtotalを書き換えず、合計を新しいオブジェクトとして返す。戻り値を捨てているのでtotalは0のまま doubleの値からの作成 doubleの0.1は0.1にごく近い別の値で、new BigDecimal(double)はその値を正確に写し取る equalsによる比較 BigDecimalのequalsは値と小数点以下の桁数（スケール）の両方を比べるので、2.0と2.00は等しくない 桁数を指定しない割り算 10000÷3は小数が終わらないので、桁数を指定しないdivideはArithmeticExceptionを発生させる 実行結果は次のとおりです。\nコードの注釈: 誤り1: addの戻り値を受け取っていない / 誤り2: doubleの値から作っている / 誤り3: equalsで値を比べている / 誤り4: 割り切れない割り算で桁数を指定していない / 修正1: 計算の結果は新しいオブジェクト"
+  "points": [
+   "BigDecimalは不変クラスなので、計算のメソッドは元のオブジェクトを変えずに新しいオブジェクトを返します。",
+   "コンパイルは通るのに結果が誤っている、という形で現れる誤りが多いので注意します。",
+   "addはtotalを書き換えず、合計を新しいオブジェクトとして返す。",
+   "戻り値を捨てているのでtotalは0のまま。",
+   "doubleの値からの作成。",
+   "doubleの0.1は0.1にごく近い別の値で、new BigDecimal(double)はその値を正確に写し取る。",
+   "BigDecimalのequalsは値と小数点以下の桁数（スケール）の両方を比べるので、2.0と2.00は等しくない。",
+   "10000÷3は小数が終わらないので、桁数を指定しないdivideはArithmeticExceptionを発生させる。"
+  ],
+  "fixes": [
+   "計算の結果は新しいオブジェクトなので、戻り値を受け取る",
+   "値が等しいかはcompareToで調べる",
+   "割り算には桁数と丸め方を指定する"
+  ],
+  "terms": "import java.math.BigDecimal java math BigDecimal public class BigDecimalMistakes static void main String args total BigDecimal.ZERO ZERO total.add add new IO.println IO println price a.equals equals perPerson divide java.math.RoundingMode RoundingMode BigDecimalCorrect BigDecimal.valueOf valueOf a.compareTo compareTo RoundingMode.HALF_UP HALF_UP"
  },
  {
   "id": "note-07-01",
   "sectionId": "ch07-09",
   "title": "抽象クラスのインスタンス化エラー",
-  "text": "エラーメッセージ: error: DataProcessor is abstract; cannot be instantiated\n抽象クラスは直接インスタンス化できません。\nコードの注釈: コンパイルエラーが発生 / 抽象クラスはnewできない / 抽象クラスを継承した具象クラスを作成 / 具象クラスをインスタンス化"
+  "message": "error: DataProcessor is abstract; cannot be instantiated",
+  "points": [
+   "抽象クラスは直接インスタンス化できません。"
+  ],
+  "fixes": [
+   "抽象クラスを継承した具象クラスを作成",
+   "具象クラスをインスタンス化"
+  ],
+  "terms": "abstract class DataProcessor public void processData processor new CsvDataProcessor extends Override IO.println IO println CSV"
  },
  {
   "id": "note-07-02",
   "sectionId": "ch07-09",
   "title": "抽象メソッドの実装忘れ",
-  "text": "エラーメッセージ: error: Rectangle is not abstract and does not override abstract method draw() in Shape\n抽象クラスを継承したクラスで抽象メソッドを実装しないと、コンパイルエラーになります。 実装しないままにするには、そのクラスにもabstractを付けて抽象クラスにする必要があります。\nコードの注釈: コンパイルエラー：抽象メソッドが未実装 / draw()メソッドの実装が不足"
+  "message": "error: Rectangle is not abstract and does not override abstract method draw() in Shape",
+  "points": [
+   "抽象クラスを継承したクラスで抽象メソッドを実装しないと、コンパイルエラーになります。",
+   "実装しないままにするには、そのクラスにもabstractを付けて抽象クラスにする必要があります。"
+  ],
+  "fixes": [],
+  "terms": "abstract class Shape public double getArea void draw Rectangle extends private width height this.width this this.height Override return IO.println IO println"
  },
  {
   "id": "note-07-03",
   "sectionId": "ch07-09",
   "title": "インターフェイスの実装不備",
-  "text": "エラーメッセージ: error: Circle is not abstract and does not override abstract method setColor(String) in Drawable\nインターフェイスのすべての抽象メソッドを実装してください。\nコードの注釈: コンパイルエラー：すべてのメソッドが実装されていない / setColor()メソッドの実装が不足"
+  "message": "error: Circle is not abstract and does not override abstract method setColor(String) in Drawable",
+  "points": [
+   "インターフェイスのすべての抽象メソッドを実装してください。"
+  ],
+  "fixes": [],
+  "terms": "interface Drawable void draw setColor String color class Circle implements private double radius public this.radius this Override IO.println IO println black this.color"
  },
  {
   "id": "note-07-04",
   "sectionId": "ch07-09",
   "title": "多重継承とダイヤモンド問題",
-  "text": "エラーメッセージ: error: types Exportable and Printable are incompatible;\nJavaでは複数のクラスを継承できませんが、インターフェイスの場合は実装時に名前衝突が発生する可能性があります。 どちらのdefaultメソッドも使わず、export()を独自の処理でオーバーライドしても衝突は解消します。 別の名前のメソッドを足すだけでは解消しません。\nコードの注釈: コンパイルエラー：同名のdefaultメソッドが衝突 / どちらのexport()メソッドを使用するか不明 / 明示的にどちらのメソッドを使用するか指定 / データエクスポートを選択 / 印刷エクスポートを選択"
+  "message": "error: types Exportable and Printable are incompatible;",
+  "points": [
+   "Javaでは複数のクラスを継承できませんが、インターフェイスの場合は実装時に名前衝突が発生する可能性があります。",
+   "どちらのdefaultメソッドも使わず、export()を独自の処理でオーバーライドしても衝突は解消します。",
+   "別の名前のメソッドを足すだけでは解消しません。"
+  ],
+  "fixes": [
+   "明示的にどちらのメソッドを使用するか指定",
+   "データエクスポートを選択",
+   "印刷エクスポートを選択"
+  ],
+  "terms": "interface Exportable default void export IO.println IO println Printable class ReportDocument implements Override public Exportable.super.export super Printable.super.export PDF"
  },
  {
   "id": "note-07-05",
   "sectionId": "ch07-09",
   "title": "defaultメソッドとstaticメソッドの混乱",
-  "text": "エラーメッセージ: error: cannot find symbol\nインターフェイスのstaticメソッドは実装クラスに継承されないため、実装クラスからはインターフェイス名を付けて呼び出す必要があります。 インターフェイス自身のメソッド（defaultメソッドなど）からは、インターフェイス名を省略して呼び出せます。\nコードの注釈: インターフェイスのフィールドは自動的にpublic static finalになる / インターフェイスの中からは、インターフェイス名を省略して呼び出せる / staticメソッドは実装クラスに継承されない / コンパイルエラー / インターフェイス名を明示すると、staticメソッドであることがわかりやすい / インターフェイス名を明示して呼び出し"
+  "message": "error: cannot find symbol",
+  "points": [
+   "インターフェイスのstaticメソッドは実装クラスに継承されないため、実装クラスからはインターフェイス名を付けて呼び出す必要があります。",
+   "インターフェイス自身のメソッド（defaultメソッドなど）からは、インターフェイス名を省略して呼び出せます。"
+  ],
+  "fixes": [
+   "インターフェイスのフィールドは自動的にpublic static finalになる",
+   "インターフェイス名を明示すると、staticメソッドであることがわかりやすい",
+   "インターフェイス名を明示して呼び出し"
+  ],
+  "terms": "interface MathUtils double PI static calculateCircleArea radius return default void printInfo IO.println IO println class Calculator implements public doCalculation area MathUtils.calculateCircleArea"
  },
  {
   "id": "note-07-06",
   "sectionId": "ch07-09",
   "title": "抽象クラスとインターフェイスの使い分けの誤り",
-  "text": "どちらを使用するべきか迷うケースがあります。\nコードの注釈: 状態を持つのに無理にインターフェイスを使用 / インターフェイスでは実装できない / private String serviceId;  // コンパイルエラー / 状態を持てないため、この実装は不完全 / 共通の状態と実装を持つ場合は抽象クラス / 行動の契約のみを定義する場合はインターフェイス"
+  "points": [
+   "どちらを使用するべきか迷うケースがあります。"
+  ],
+  "fixes": [
+   "共通の状態と実装を持つ場合は抽象クラス",
+   "行動の契約のみを定義する場合はインターフェイス"
+  ],
+  "terms": "interface Service void initialize shutdown default String getServiceId return unknown abstract class BaseService protected serviceId boolean isActive LocalDateTime startTime public this.serviceId this this.isActive false final Monitorable checkHealth Map Object getMetrics scheduleHealthCheck IO.println IO println EmailService extends implements private int sentCount Override true LocalDateTime.now now"
  },
  {
   "id": "note-07-07",
   "sectionId": "ch07-09",
   "title": "オーバーライドアノテーションの省略",
-  "text": "@Overrideアノテーションを省略すると、メソッドの実装ミスに気づきにくくなります。 この場合、generatereport()は新しいメソッドとして認識され、generateReport()の実装が不足しているエラーが発生します。\nコードの注釈: @Overrideアノテーションがない / メソッド名のタイプミス / 正しいメソッド名"
+  "points": [
+   "@Overrideアノテーションを省略すると、メソッドの実装ミスに気づきにくくなります。",
+   "この場合、generatereport()は新しいメソッドとして認識され、generateReport()の実装が不足しているエラーが発生します。"
+  ],
+  "fixes": [
+   "正しいメソッド名"
+  ],
+  "terms": "abstract class ReportGenerator public void generateReport PdfReportGenerator extends generatereport IO.println IO println PDF Override"
  },
  {
   "id": "note-08-02",
   "sectionId": "ch08-06",
   "title": "switch文のcaseにenumの型名を付ける（Java 20以前のエラー）",
-  "text": "本書が対象とするJava 25では、列挙型のswitchのcaseにStatus.ACTIVEのような型名付きの定数を書いても、エラーにはなりません。 エラーになるのは、Java 20以前のコンパイラーでコンパイルしたときです。 Java 21から型名付きでも書けるようになりましたが、switchの対象が列挙型であることは明らかなので、定数名だけを書くのが一般的です。 古いバージョンのJavaでも動かすコードや、古い書籍・記事のコードを読むときは、この違いに注意してください。\nコードの注釈: Java 20以前ではコンパイルエラー（Java 21以降は書けるが冗長） / 一般的な書き方（どのバージョンでも使える）"
+  "points": [
+   "本書が対象とするJava 25では、列挙型のswitchのcaseにStatus.ACTIVEのような型名付きの定数を書いても、エラーにはなりません。",
+   "エラーになるのは、Java 20以前のコンパイラーでコンパイルしたときです。",
+   "Java 21から型名付きでも書けるようになりましたが、switchの対象が列挙型であることは明らかなので、定数名だけを書くのが一般的です。",
+   "古いバージョンのJavaでも動かすコードや、古い書籍・記事のコードを読むときは、この違いに注意してください。"
+  ],
+  "fixes": [],
+  "terms": "switch status case Status.ACTIVE Status ACTIVE break"
  },
  {
   "id": "note-08-03",
   "sectionId": "ch08-06",
   "title": "Recordのアクセサーをgetの形で呼ぶ",
-  "text": "エラーメッセージ: error: cannot find symbol\nRecordが自動で作る値の取り出し方（アクセサー）は、name()のようにフィールドと同じ名前のメソッドです。 getterのgetName()は作られません。\nコードの注釈: コンパイルエラー / Recordの値は、フィールドと同じ名前のメソッドで取り出す"
+  "message": "error: cannot find symbol",
+  "points": [
+   "Recordが自動で作る値の取り出し方（アクセサー）は、name()のようにフィールドと同じ名前のメソッドです。",
+   "getterのgetName()は作られません。"
+  ],
+  "fixes": [],
+  "terms": "public class RecordAccessorError record Student String name int score static void main args new IO.println IO println s.getName getName RecordAccessor s.name s.score"
  },
  {
   "id": "note-08-04",
   "sectionId": "ch08-06",
   "title": "コンパクトコンストラクターでフィールドに代入する",
-  "text": "エラーメッセージ: error: cannot assign a value to final variable name\nコンパクトコンストラクター（引数の括弧を書かないコンストラクター）では、フィールドへの代入はコンパイラーが本体のあとで行います。 本体には値の確認だけを書き、this.name = name;とは書きません。 値を整えてから入れたいときは、引数（name）に代入し直します。\nコードの注釈: コンパイルエラー / コンパクトコンストラクターには値の確認だけを書く。 / フィールドへの代入は、この本体のあとでコンパイラーが行う / 引数の値を整えたいときは、引数に代入し直す"
+  "message": "error: cannot assign a value to final variable name",
+  "points": [
+   "コンパクトコンストラクター（引数の括弧を書かないコンストラクター）では、フィールドへの代入はコンパイラーが本体のあとで行います。",
+   "本体には値の確認だけを書き、this.name = name;とは書きません。",
+   "値を整えてから入れたいときは、引数（name）に代入し直します。"
+  ],
+  "fixes": [],
+  "terms": "public class CompactConstructorError record Student String name int score if throw new IllegalArgumentException this.name this CompactConstructor name.strip strip static void main args IO.println IO println try catch e.getMessage getMessage"
  },
  {
   "id": "note-08-05",
   "sectionId": "ch08-06",
   "title": "sealedインターフェイスの実装を増やしたときの書き足し忘れ",
-  "text": "エラーメッセージ: error: class is not allowed to extend sealed class: Shape (as it is not listed in its 'permits' clause)\npermitsに書いていない型が実装すると、コンパイルエラーになります。 permitsに書き足しても、defaultのないswitchにcaseを書き足し忘れると、そのswitchがコンパイルエラーになります。 sealedインターフェイスを実装できるのは、permitsに並べた型だけです。 実装を増やすときはpermitsに書き足し、その型を扱うdefaultのないswitchにもcaseを書き足します。 switchのエラーは、書き足すべき場所をコンパイラーが教えてくれているものなので、defaultを足して消すのではなく、caseを書き足します。\nコードの注釈: コンパイルエラー / コンパイルエラー（Triangleのcaseがない） / 実装を増やすときは、permitsにも書き足す / 実装を増やしたら、defaultのないswitchにもcaseを書き足す"
+  "message": "error: class is not allowed to extend sealed class: Shape (as it is not listed in its 'permits' clause)",
+  "points": [
+   "permitsに書いていない型が実装すると、コンパイルエラーになります。",
+   "permitsに書き足しても、defaultのないswitchにcaseを書き足し忘れると、そのswitchがコンパイルエラーになります。",
+   "sealedインターフェイスを実装できるのは、permitsに並べた型だけです。",
+   "実装を増やすときはpermitsに書き足し、その型を扱うdefaultのないswitchにもcaseを書き足します。",
+   "switchのエラーは、書き足すべき場所をコンパイラーが教えてくれているものなので、defaultを足して消すのではなく、caseを書き足します。"
+  ],
+  "fixes": [],
+  "terms": "public class SealedPermitsError sealed interface Shape permits Circle Square record double radius implements side Triangle base height static area shape return switch case Math.PI Math PI c.radius s.side SealedShapes t.base t.height void main String args IO.println IO println new"
  },
  {
   "id": "note-08-06",
   "sectionId": "ch08-06",
   "title": "staticでない内部クラスをstaticメソッドから直接作る",
-  "text": "エラーメッセージ: error: non-static variable this cannot be referenced from a static context\nstaticでない内部クラス（メンバークラス）のオブジェクトは、外側のクラスのオブジェクトに結び付いています。 staticのmainには外側のオブジェクト（this）がないので、new Counter()とは書けません。 outer.new Counter()のように外側のオブジェクトから作るか、外側のオブジェクトを使わないならstaticを付けた静的ネストクラスにします。\nコードの注釈: コンパイルエラー / 外側のインスタンスを必要としないなら、staticを付けた静的ネストクラスにする / staticでない内部クラスは、外側のインスタンスから作る"
+  "message": "error: non-static variable this cannot be referenced from a static context",
+  "points": [
+   "staticでない内部クラス（メンバークラス）のオブジェクトは、外側のクラスのオブジェクトに結び付いています。",
+   "staticのmainには外側のオブジェクト（this）がないので、new Counter()とは書けません。",
+   "outer.new Counter()のように外側のオブジェクトから作るか、外側のオブジェクトを使わないならstaticを付けた静的ネストクラスにします。"
+  ],
+  "fixes": [],
+  "terms": "public class InnerClassError Counter int count static void main String args counter new InnerClass Totalizer total outer InnerClass.Counter outer.new counter.count IO.println IO println totalizer totalizer.total"
  },
  {
   "id": "note-08-07",
   "sectionId": "ch08-06",
   "title": "匿名クラスから、実質的にfinalでないローカル変数を書き換える",
-  "text": "エラーメッセージ: error: local variables referenced from an inner class must be final or effectively final\nローカルクラスや匿名クラスから参照できるローカル変数は、finalか、一度も代入し直さない（実質的にfinalな）変数だけです。 匿名クラスのなかで値を数えたいときは、配列の要素やオブジェクトのフィールドに持たせます。 変数そのものは書き換えないので、実質的にfinalのままです。 同じ制限は、第11章で学ぶラムダ式にも当てはまります。\nコードの注釈: コンパイルエラー / 数えたい値は、配列の要素などのオブジェクトのなかに持たせる / （変数countsそのものは書き換えないので、実質的にfinal）"
+  "message": "error: local variables referenced from an inner class must be final or effectively final",
+  "points": [
+   "ローカルクラスや匿名クラスから参照できるローカル変数は、finalか、一度も代入し直さない（実質的にfinalな）変数だけです。",
+   "匿名クラスのなかで値を数えたいときは、配列の要素やオブジェクトのフィールドに持たせます。",
+   "変数そのものは書き換えないので、実質的にfinalのままです。",
+   "同じ制限は、第11章で学ぶラムダ式にも当てはまります。"
+  ],
+  "fixes": [],
+  "terms": "import java.util.Comparator java util Comparator public class EffectivelyFinalError static void main String args int compared byLength new Override compare return Integer.compare Integer a.length length b.length java.util.ArrayList ArrayList java.util.List List EffectivelyFinal counts words List.of of banana fig apple words.sort sort IO.println IO println"
  },
  {
   "id": "note-09-01",
   "sectionId": "ch09-10",
   "title": "初期化忘れによるNullPointerException",
-  "text": "エラーメッセージ: Exception in thread \"main\" java.lang.NullPointerException: Cannot invoke \"java.util.List.add(Object)\" because \"this.item\nJava 14以降は、どの参照がnullだったかがメッセージに表示されます。 初期化していないフィールドにはnullが入っているため、メソッドを呼び出すとNullPointerExceptionになります。 なお、メソッドの中で宣言したローカル変数は、初期化せずに使うと実行前にコンパイルエラー（variable list might not have been initialized）になります。\nコードの注釈: 宣言のみ、初期化していない（nullが入る） / 初期化を忘れずに"
+  "message": "Exception in thread \"main\" java.lang.NullPointerException: Cannot invoke \"java.util.List.add(Object)\" because \"this.items\" is null",
+  "points": [
+   "Java 14以降は、どの参照がnullだったかがメッセージに表示されます。",
+   "初期化していないフィールドにはnullが入っているため、メソッドを呼び出すとNullPointerExceptionになります。",
+   "なお、メソッドの中で宣言したローカル変数は、初期化せずに使うと実行前にコンパイルエラー（variable list might not have been initialized）になります。"
+  ],
+  "fixes": [
+   "初期化を忘れずに"
+  ],
+  "terms": "public class ShoppingCart private List String items void add item items.add new ArrayList"
  },
  {
   "id": "note-09-02",
   "sectionId": "ch09-10",
   "title": "null要素の扱い",
-  "text": "コードの注釈: HashSetはnullを1つだけ保持可能 / 重複は除去される / first がnullの場合はNullPointerException / null チェック"
+  "points": [],
+  "fixes": [
+   "null チェック"
+  ],
+  "terms": "Set String set new HashSet set.add add null first set.iterator iterator next int length first.length Hello World for if IO.println IO println s.length"
  },
  {
   "id": "note-09-03",
   "sectionId": "ch09-10",
   "title": "ジェネリクスを使わない場合のClassCastException",
-  "text": "エラーメッセージ: Exception in thread \"main\" java.lang.ClassCastException: class java.lang.Integer cannot be cast to class java.lang.Strin\nコードの注釈: エラー例（ジェネリクスなし） / Raw type（非推奨） / 異なる型も追加可能 / 修正版（ジェネリクス使用） / list.add(123);  // コンパイルエラーで防げる / キャストが不要、型安全"
+  "message": "Exception in thread \"main\" java.lang.ClassCastException: class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.Strin",
+  "points": [],
+  "fixes": [
+   "ジェネリクス使用）",
+   "キャストが不要、型安全"
+  ],
+  "terms": "List list new ArrayList list.add add Hello String list.get get"
  },
  {
   "id": "note-09-04",
   "sectionId": "ch09-10",
   "title": "不変リストの変更によるUnsupportedOperationException",
-  "text": "エラーメッセージ: Exception in thread \"main\" java.lang.UnsupportedOperationException\nコードの注釈: 不変リスト（Java 9+） / 修正版1：可変リストを作成 / 修正版2：不変の特性を理解して使用"
+  "message": "Exception in thread \"main\" java.lang.UnsupportedOperationException",
+  "points": [],
+  "fixes": [
+   "可変リストを作成",
+   "不変の特性を理解して使用"
+  ],
+  "terms": "List String list List.of of list.add add new ArrayList immutableList mutableList mutableList.add"
  },
  {
   "id": "note-09-05",
   "sectionId": "ch09-10",
   "title": "反復中の変更によるConcurrentModificationException",
-  "text": "エラーメッセージ: Exception in thread \"main\" java.util.ConcurrentModificationException\n最後から2番目の要素を削除したときは、残りの要素数と反復の位置が一致してhasNext()がfalseを返すため、例外が出ずにループが終わります。 このとき最後の要素は調べられないので、例外が出なくても正しく動いているわけではありません。 反復中にリストから直接削除する書き方は、どの要素を消す場合でも避けます。\nコードの注釈: 次の反復でConcurrentModificationException / 修正版1：Iteratorを使用 / Iteratorのremoveメソッドを使用 / 修正版2：removeIfメソッドを使用（Java 8+） / 修正版3：逆順でインデックスループ / インデックスが前にずれる影響を回避"
+  "message": "Exception in thread \"main\" java.util.ConcurrentModificationException",
+  "points": [
+   "最後から2番目の要素を削除したときは、残りの要素数と反復の位置が一致してhasNext()がfalseを返すため、例外が出ずにループが終わります。",
+   "このとき最後の要素は調べられないので、例外が出なくても正しく動いているわけではありません。",
+   "反復中にリストから直接削除する書き方は、どの要素を消す場合でも避けます。"
+  ],
+  "fixes": [
+   "Iteratorを使用",
+   "Iteratorのremoveメソッドを使用",
+   "removeIfメソッドを使用",
+   "逆順でインデックスループ"
+  ],
+  "terms": "List String list new ArrayList list.add add for if s.equals equals list.remove remove Iterator it list.iterator iterator while it.hasNext hasNext it.next next it.remove list.removeIf removeIf int list.size size list.get get"
  },
  {
   "id": "note-09-06",
   "sectionId": "ch09-10",
   "title": "リストの範囲外アクセスによるIndexOutOfBoundsException",
-  "text": "エラーメッセージ: Exception in thread \"main\" java.lang.IndexOutOfBoundsException: Index 5 out of bounds for length 3\nコードの注釈: 修正版1：サイズをチェック / 安全なアクセス / 修正版2：try-catchで例外処理"
+  "message": "Exception in thread \"main\" java.lang.IndexOutOfBoundsException: Index 5 out of bounds for length 3",
+  "points": [],
+  "fixes": [
+   "サイズをチェック",
+   "try-catchで例外処理"
+  ],
+  "terms": "List String list new ArrayList list.add add int index item list.get get if list.size size else IO.println IO println try catch IndexOutOfBoundsException e.getMessage getMessage"
  },
  {
   "id": "note-09-07",
   "sectionId": "ch09-10",
   "title": "Mapで存在しないキーへのアクセス",
-  "text": "Mapで存在しないキーにアクセスする際の注意点を示すコード例です。\nコードの注釈: 注意が必要な例 / null が返される / 修正版1：null チェック / 修正版2：getOrDefaultメソッドを使用 / デフォルト値0 / 修正版3：containsKeyで事前チェック"
+  "points": [],
+  "fixes": [
+   "null チェック",
+   "getOrDefaultメソッドを使用",
+   "containsKeyで事前チェック"
+  ],
+  "terms": "Map String Integer map new HashMap map.put put key1 value map.get get key2 int result if null else IO.println IO println map.getOrDefault getOrDefault map.containsKey containsKey"
  },
  {
   "id": "note-09-08",
   "sectionId": "ch09-10",
   "title": "自作クラスをHashSetやHashMapのキーに使うときのequals()とhashCode()",
-  "text": "カスタムオブジェクトをHashSetやHashMapで使用する際の問題を示すコード例です。\nコードの注釈: 問題のある例 / equals()とhashCode()をオーバーライドしていない / 同じ名前だが別のオブジェクト / 2（重複削除されない） / 修正版：equals()とhashCode()を適切に実装"
- },
- {
-  "id": "note-09-09",
-  "sectionId": "ch09-10",
-  "title": "Raw typeの使用",
-  "text": "型引数を省略したRaw typeの問題と対処法は、第10章で扱います。 第10章の項目「Raw typeの使用エラー」を参照してください。"
+  "points": [],
+  "fixes": [
+   "equals()とhashCode()を適切に実装"
+  ],
+  "terms": "class Person private String name public this.name this Set persons new HashSet persons.add add Alice IO.println IO println persons.size size Override boolean equals Object obj if return true null getClass obj.getClass false person Objects.equals Objects person.name int hashCode Objects.hash hash"
  },
  {
   "id": "note-10-01",
   "sectionId": "ch10-08",
   "title": "Raw typeの使用エラー",
-  "text": "エラーメッセージ: Note: GenericsExample.java uses unchecked or unsafe operations.\nジェネリクスを使用せずにRaw typeでコレクションを使用した場合の問題を示しています。 正しいジェネリクスの使用方法です。\nコードの注釈: × Raw typeの使用 / キャストが必要 / ○ ジェネリクスを使用 / キャスト不要"
+  "message": "Note: GenericsExample.java uses unchecked or unsafe operations.",
+  "points": [
+   "正しいジェネリクスの使用方法です。"
+  ],
+  "fixes": [
+   "ジェネリクスを使用"
+  ],
+  "terms": "List list new ArrayList list.add add Hello String str list.get get"
  },
  {
   "id": "note-10-02",
   "sectionId": "ch10-08",
   "title": "型パラメーターの不適切な使用",
-  "text": "エラーメッセージ: error: unexpected type\n型パラメーターを直接インスタンス化しようとした例です。 値を作る処理を外から受け取る実装方法です。 Supplier<T>は「T型の値を1つ作って返す」処理を表すインターフェイスで、第11章で学ぶラムダ式と組み合わせてnew Container<>(() -> new StringBuilder())のように使います。 型パラメーターを要素の型にした配列は、newで作れません。 実行時にはTが何の型かわからないため、要素の型を表すClassオブジェクトを受け取って配列を作ります。 多くの場合は、配列の代わりにList<T>を使うほうが簡単です。 クラスの型パラメーターTは、インスタンスごとに決まります（Container<String>とContainer<Integer>）。 インスタンスに属さないstaticメンバーでは、Tを使えません。 インスタンスのメンバーにするか、staticメソッド自身に型パラメーターを宣言します。\nコードの注釈: × 不適切な使用例 / コンパイルエラー / ○ ファクトリメソッドを使用 / × 型パラメーターの配列の生成 / "
+  "message": "error: unexpected type",
+  "points": [
+   "型パラメーターを直接インスタンス化しようとした例です。",
+   "値を作る処理を外から受け取る実装方法です。",
+   "Supplier<T>は「T型の値を1つ作って返す」処理を表すインターフェイスで、第11章で学ぶラムダ式と組み合わせてnew Container<>(() -> new StringBuilder())のように使います。",
+   "型パラメーターを要素の型にした配列は、newで作れません。",
+   "実行時にはTが何の型かわからないため、要素の型を表すClassオブジェクトを受け取って配列を作ります。",
+   "多くの場合は、配列の代わりにList<T>を使うほうが簡単です。",
+   "クラスの型パラメーターTは、インスタンスごとに決まります（Container<String>とContainer<Integer>）。",
+   "インスタンスに属さないstaticメンバーでは、Tを使えません。"
+  ],
+  "fixes": [
+   "ファクトリメソッドを使用",
+   "要素の型をClassオブジェクトで受け取って配列を作る",
+   "インスタンスのメンバーにする／staticメソッドに型パラメーターを宣言する"
+  ],
+  "terms": "public class Container private value void setNewValue this.value this new import java.util.function.Supplier java util function Supplier factory this.factory factory.get get GenericArray array int size java.lang.reflect.Array lang reflect Array SuppressWarnings unchecked Class clazz Array.newInstance newInstance static defaultValue getDefault return empty"
  },
  {
   "id": "note-10-03",
   "sectionId": "ch10-08",
   "title": "ワイルドカードの誤用",
-  "text": "エラーメッセージ: error: incompatible types: int cannot be converted to CAP#1\n上限境界ワイルドカードで要素を追加しようとした例です。 ワイルドカードの正しい使用方法です。\nコードの注釈: × ワイルドカードの誤用 / コンパイルエラー / ○ 適切な使用例 / 読み取り専用として使用"
+  "message": "error: incompatible types: int cannot be converted to CAP#1",
+  "points": [
+   "上限境界ワイルドカードで要素を追加しようとした例です。",
+   "ワイルドカードの正しい使用方法です。"
+  ],
+  "fixes": [
+   "読み取り専用として使用"
+  ],
+  "terms": "List extends Number numbers new ArrayList Integer numbers.add add integers integers.add"
  },
  {
   "id": "note-10-04",
   "sectionId": "ch10-08",
   "title": "型消去に関する問題",
-  "text": "エラーメッセージ: error: Object cannot be safely cast to List<String>\nジェネリクスの型引数は、コンパイル時の検査にだけ使われ、実行時には消えます（型消去）。 List<String>もList<Integer>も、実行時にはただのListです。 そのため、実行時に型引数を区別する必要がある書き方はコンパイルエラーになります。 型引数はワイルドカード<?>にしてListであることだけを判定し、要素の型は1つずつ確かめます。 型消去のあとは、どちらもprint(List)という同じシグネチャになるため、区別できません。 メソッドの名前を分けます。\nコードの注釈: コンパイルエラー / 型引数はワイルドカードで判定する / 要素の型は1つずつ確かめる"
+  "message": "error: Object cannot be safely cast to List<String>",
+  "points": [
+   "ジェネリクスの型引数は、コンパイル時の検査にだけ使われ、実行時には消えます（型消去）。",
+   "List<String>もList<Integer>も、実行時にはただのListです。",
+   "そのため、実行時に型引数を区別する必要がある書き方はコンパイルエラーになります。",
+   "型引数はワイルドカード<?>にしてListであることだけを判定し、要素の型は1つずつ確かめます。",
+   "型消去のあとは、どちらもprint(List)という同じシグネチャになるため、区別できません。",
+   "メソッドの名前を分けます。"
+  ],
+  "fixes": [
+   "型引数はワイルドカードで判定する",
+   "要素の型は1つずつ確かめる"
+  ],
+  "terms": "import java.util.List java util List public class TypeCheck static void printIfStringList Object obj if instanceof String IO.println IO println printIfList list for element Printer print Integer printStrings printIntegers"
  },
  {
   "id": "note-10-05",
   "sectionId": "ch10-08",
   "title": "境界型パラメーターの問題",
-  "text": "エラーメッセージ: error: bad operand types for binary operator '*'\n境界型パラメーターで算術演算を直接実行しようとした例です。 境界型パラメーターの正しい使用方法です。 T型の値どうしを*で計算することはできませんが、NumberのメソッドdoubleValue()でdoubleに変換すれば計算できます。 ただし、計算結果のdoubleをT型のフィールドに戻すことはできないため、結果はdoubleとして返します。\nコードの注釈: × 境界型パラメーターの誤用 / コンパイルエラー / ○ 適切な境界型パラメーター / Number型の共通メソッドでdoubleに変換してから計算し、結果を返す"
+  "message": "error: bad operand types for binary operator '*'",
+  "points": [
+   "境界型パラメーターで算術演算を直接実行しようとした例です。",
+   "境界型パラメーターの正しい使用方法です。",
+   "T型の値どうしを*で計算することはできませんが、NumberのメソッドdoubleValue()でdoubleに変換すれば計算できます。",
+   "ただし、計算結果のdoubleをT型のフィールドに戻すことはできないため、結果はdoubleとして返します。"
+  ],
+  "fixes": [
+   "適切な境界型パラメーター",
+   "Number型の共通メソッドでdoubleに変換してから計算し、結果を返す"
+  ],
+  "terms": "public class NumberContainer extends Number private value void multiplyBy factor this.value this final double multipliedBy return this.value.doubleValue doubleValue"
  },
  {
   "id": "note-10-06",
   "sectionId": "ch10-08",
   "title": "var型推論の誤用",
-  "text": "エラーメッセージ: error: cannot infer type for local variable value\nvar型推論を不適切に使用した例です。 var型推論の正しい使用方法です。\nコードの注釈: × var型推論の誤用 / Raw typeになる / コンパイルエラー / ○ 適切なvar使用例 / 型パラメーターを明示 / 明示的な型宣言"
+  "message": "error: cannot infer type for local variable value",
+  "points": [
+   "var型推論を不適切に使用した例です。",
+   "var型推論の正しい使用方法です。"
+  ],
+  "fixes": [
+   "適切なvar使用例",
+   "型パラメーターを明示"
+  ],
+  "terms": "var list new ArrayList value null String"
  },
  {
   "id": "note-11-01",
   "sectionId": "ch11-07",
   "title": "ラムダ式のシンタックスエラー",
-  "text": "エラーメッセージ: error: ';' expected\nこのコードはコンパイルエラーになるため、実行できません。\nコードの注釈: × 不正なラムダ式の構文 / セミコロン忘れ / 正しいラムダ式の構文 / セミコロンを追加 / または単一式の場合は波括弧を省略"
+  "message": "error: ';' expected",
+  "points": [
+   "このコードはコンパイルエラーになるため、実行できません。"
+  ],
+  "fixes": [
+   "正しいラムダ式の構文",
+   "セミコロンを追加",
+   "または単一式の場合は波括弧を省略"
+  ],
+  "terms": "List String names Arrays.asList Arrays asList Alice Bob Charlie names.forEach forEach name IO.println IO println import java.util.Arrays java util java.util.List public class LambdaSyntaxFixExample static void main args"
  },
  {
   "id": "note-11-02",
   "sectionId": "ch11-07",
   "title": "型推論の問題",
-  "text": "エラーメッセージ: error: cannot infer type for local variable comp\nラムダ式は、代入先の型（ターゲット型）から、どの関数型インターフェイスを実装するのかが決まります。 varでは代入先の型が決まらないため、コンパイラーはラムダ式の型を推論できません。\nコードの注釈: × ラムダ式をvarで受けると、どの関数型インターフェイスか決まらない / ○ 代入先の関数型インターフェイスを明示する（引数の型は推論される） / またはメソッド参照を使用"
+  "message": "error: cannot infer type for local variable comp",
+  "points": [
+   "ラムダ式は、代入先の型（ターゲット型）から、どの関数型インターフェイスを実装するのかが決まります。",
+   "varでは代入先の型が決まらないため、コンパイラーはラムダ式の型を推論できません。"
+  ],
+  "fixes": [
+   "代入先の関数型インターフェイスを明示する",
+   "またはメソッド参照を使用"
+  ],
+  "terms": "var comp String x.length length y.length Comparator byLength Comparator.comparing comparing"
  },
  {
   "id": "note-11-03",
   "sectionId": "ch11-07",
   "title": "例外処理での問題",
-  "text": "エラーメッセージ: error: unreported exception IOException; must be caught or declared to be thrown\nここでは、ファイルの中身を文字列として読むFiles.readString（第14章で学びます）を例にします。 このメソッドは、読み込みに失敗すると検査例外IOException（第13章で学びます）をスローします。 Functionの抽象メソッドapplyにはthrowsの宣言がありません。 そのため、Functionとして書いたラムダ式の中では、検査例外をスローする処理をそのまま呼び出せません。 1つめの方法は、ラムダ式の中で例外をキャッチし、検査されない例外（UncheckedIOException）に包み直すことです。 2つめの方法は、throwsを宣言した関数型インターフェイスを自分で定義することです。 呼び出す側でIOExceptionを処理します。\nコードの注釈: × Functionのapplyは検査例外をスローできない / コンパイルエラー / ○ 例外をラムダ式の中でキャッチし、検査されない例外でラップする / ○ 検査例外を"
+  "message": "error: unreported exception IOException; must be caught or declared to be thrown",
+  "points": [
+   "ここでは、ファイルの中身を文字列として読むFiles.readString（第14章で学びます）を例にします。",
+   "このメソッドは、読み込みに失敗すると検査例外IOException（第13章で学びます）をスローします。",
+   "Functionの抽象メソッドapplyにはthrowsの宣言がありません。",
+   "そのため、Functionとして書いたラムダ式の中では、検査例外をスローする処理をそのまま呼び出せません。",
+   "1つめの方法は、ラムダ式の中で例外をキャッチし、検査されない例外（UncheckedIOException）に包み直すことです。",
+   "2つめの方法は、throwsを宣言した関数型インターフェイスを自分で定義することです。",
+   "呼び出す側でIOExceptionを処理します。"
+  ],
+  "fixes": [
+   "例外をラムダ式の中でキャッチし、検査されない例外でラップする",
+   "検査例外を宣言した関数型インターフェイスを定義する",
+   "reader.read(\"file1.txt\")を呼び出す側で、IOExceptionをキャッチするか宣言する"
+  ],
+  "terms": "import java.nio.file.Files java nio file Files java.nio.file.Path Path java.util.function.Function util function Function String reader Files.readString readString Path.of of java.io.IOException io IOException java.io.UncheckedIOException UncheckedIOException try return catch throw new FunctionalInterface interface FileReaderFunction read throws"
  },
  {
   "id": "note-11-04",
   "sectionId": "ch11-07",
   "title": "変数スコープとキャプチャの問題",
-  "text": "エラーメッセージ: error: local variables referenced from a lambda expression must be final or effectively final\nコードの注釈: × 変数キャプチャの問題 / エラー: 実質的にfinalではありません / ○ 実質的にfinalな変数を使用 / finalキーワード / または、変更し終えた値を別の変数にコピーし、ラムダ式からはその変数を参照する / 変更する変数はラムダ式から参照しない / 以後変更しないので実質的にfinal"
+  "message": "error: local variables referenced from a lambda expression must be final or effectively final",
+  "points": [],
+  "fixes": [
+   "実質的にfinalな変数を使用",
+   "finalキーワード",
+   "または、変更し終えた値を別の変数にコピーし、ラムダ式からはその変数を参照する",
+   "変更する変数はラムダ式から参照しない"
+  ],
+  "terms": "public void processNumbers List Integer numbers int threshold filtered numbers.stream stream filter toList final processNumbersWithCopy currentThreshold"
  },
  {
   "id": "note-11-05",
   "sectionId": "ch11-07",
   "title": "関数型インターフェイスの実装間違い",
-  "text": "エラーメッセージ: error: Unexpected @FunctionalInterface annotation\nコードの注釈: × 関数型インターフェイスの誤用 / 複数の抽象メソッド / ○ 単一の抽象メソッドを持つ関数型インターフェイス / デフォルトメソッドまたは静的メソッドは許可される"
+  "message": "error: Unexpected @FunctionalInterface annotation",
+  "points": [],
+  "fixes": [
+   "単一の抽象メソッドを持つ関数型インターフェイス",
+   "デフォルトメソッドまたは静的メソッドは許可される"
+  ],
+  "terms": "FunctionalInterface interface Calculator int calculate subtract default return adder multiplier"
  },
  {
   "id": "note-11-06",
   "sectionId": "ch11-07",
   "title": "メソッド参照の型不一致",
-  "text": "エラーメッセージ: error: incompatible types: invalid method reference\nメソッド参照は、関数型インターフェイスの抽象メソッドと同じ引数で呼び出せるメソッドを指す必要があります。 Supplier<Integer>のget()は引数を取りませんが、Integer.parseIntには変換する文字列を渡す必要があるため、引数の数が合いません。 parseIntが返すintは、Function<String, Integer>の戻り値Integerへ自動で変換（オートボクシング）されます。\nコードの注釈: × 引数を取らないSupplierに、引数が必要なInteger.parseIntを参照させている / ○ Stringを受け取ってIntegerを返すFunctionにする"
+  "message": "error: incompatible types: invalid method reference",
+  "points": [
+   "メソッド参照は、関数型インターフェイスの抽象メソッドと同じ引数で呼び出せるメソッドを指す必要があります。",
+   "Supplier<Integer>のget()は引数を取りませんが、Integer.parseIntには変換する文字列を渡す必要があるため、引数の数が合いません。",
+   "parseIntが返すintは、Function<String, Integer>の戻り値Integerへ自動で変換（オートボクシング）されます。"
+  ],
+  "fixes": [
+   "Stringを受け取ってIntegerを返すFunctionにする"
+  ],
+  "terms": "import java.util.function.Supplier java util function Supplier Integer parser parseInt java.util.function.Function Function String IO.println IO println parser.apply apply"
  },
  {
   "id": "note-12-01",
   "sectionId": "ch12-06",
   "title": "Stream操作のチェーンエラー",
-  "text": "map(String::toUpperCase)で大文字に変換したあとに、小文字の\"a\"で始まるかを調べているため、条件に一致する要素がなく、何も出力されない コンパイルエラーにも実行時エラーにもならないため、誤りに気付きにくい 絞り込み（filter）を変換（map）より先に行うと、条件が書きやすくなるうえ、変換する要素の数も減らせます。\nコードの注釈: × 操作の順序を誤ったStream操作のチェーン / すでに大文字に変換済み / ○ 絞り込みを先に行うStream操作のチェーン / 大文字変換前にフィルター"
+  "points": [
+   "map(String::toUpperCase)で大文字に変換したあとに、小文字の\"a\"で始まるかを調べているため、条件に一致する要素がなく、何も出力されない。",
+   "コンパイルエラーにも実行時エラーにもならないため、誤りに気付きにくい。",
+   "絞り込み（filter）を変換（map）より先に行うと、条件が書きやすくなるうえ、変換する要素の数も減らせます。"
+  ],
+  "fixes": [
+   "絞り込みを先に行うStream操作のチェーン",
+   "大文字変換前にフィルター"
+  ],
+  "terms": "List String words Arrays.asList Arrays asList apple banana avocado cherry words.stream stream filter word word.length length map toUpperCase word.startsWith startsWith forEach IO println"
  },
  {
   "id": "note-12-02",
   "sectionId": "ch12-06",
   "title": "終端操作の忘れ",
-  "text": "終端操作がないため、中間操作は実行されない（遅延評価） コンパイルエラーは発生しないが、期待した処理が行われない\nコードの注釈: × 終端操作を忘れた場合 / 終端操作がない / ○ 終端操作を追加"
+  "points": [
+   "終端操作がないため、中間操作は実行されない（遅延評価）。",
+   "コンパイルエラーは発生しないが、期待した処理が行われない。"
+  ],
+  "fixes": [],
+  "terms": "List Integer numbers Arrays.asList Arrays asList numbers.stream stream filter map evenDoubled toList"
  },
  {
   "id": "note-12-03",
   "sectionId": "ch12-06",
   "title": "並列処理での問題",
-  "text": "複数のスレッドが同時にArrayListに追加操作を行う 追加した要素が失われる、nullが入る、内部の配列を広げる途中でArrayIndexOutOfBoundsExceptionが発生するなど、結果が実行のたびに変わる\nコードの注釈: × 並列処理での共有状態の変更 / スレッドセーフではない / 競合状態が発生 / ○ 並列処理に適した方法 / 方法1: 終端操作のtoList()で集める / 方法2: 同期化されたコレクション"
+  "points": [
+   "複数のスレッドが同時にArrayListに追加操作を行う。",
+   "追加した要素が失われる、nullが入る、内部の配列を広げる途中でArrayIndexOutOfBoundsExceptionが発生するなど、結果が実行のたびに変わる。"
+  ],
+  "fixes": [
+   "並列処理に適した方法",
+   "終端操作のtoList()で集める",
+   "同期化されたコレクション"
+  ],
+  "terms": "List Integer numbers Arrays.asList Arrays asList results new ArrayList numbers.parallelStream parallelStream filter forEach results.add add collected map toList synchronizedResults Collections.synchronizedList Collections synchronizedList synchronizedResults.add"
  },
  {
   "id": "note-12-04",
   "sectionId": "ch12-06",
   "title": "Optionalの誤用",
-  "text": "isPresent()とget()の組み合わせは冗長 Optionalの利点が活かされていない\nコードの注釈: × Optionalの誤った使用 / ○ Optionalの正しい使用 / またはデフォルト値を使用"
+  "points": [
+   "isPresent()とget()の組み合わせは冗長。",
+   "Optionalの利点が活かされていない。"
+  ],
+  "fixes": [
+   "Optionalの正しい使用",
+   "またはデフォルト値を使用"
+  ],
+  "terms": "List String names Arrays.asList Arrays asList Alice Bob Charlie Optional result names.stream stream filter name name.startsWith startsWith findFirst if result.isPresent isPresent IO.println IO println result.get get else Not found ifPresentOrElse orElse"
  },
  {
   "id": "note-12-05",
   "sectionId": "ch12-06",
   "title": "パフォーマンスの問題",
-  "text": "同じフィルタリング処理を複数回実行 プリミティブ型の不要なボクシング/アンボクシング 合計をintで受けると、もう1つ誤りが加わります。 偶数の合計は249999500000でintの範囲を超えるため、mapToInt(Integer::intValue).sum()はあふれて891396832という誤った値を返します。 例外にはならないので、合計が大きくなりうるときはlongで計算します。 IntSummaryStatisticsのgetSum()はlongを返すので、合計があふれません。\nコードの注釈: × 非効率なStream操作 / 毎回新しいStreamを作成 / ○ 効率的なStream操作 / 最初からIntStreamを使用 / 単一のStreamで複数の結果を取得"
+  "points": [
+   "同じフィルタリング処理を複数回実行。",
+   "プリミティブ型の不要なボクシング/アンボクシング。",
+   "合計をintで受けると、もう1つ誤りが加わります。",
+   "偶数の合計は249999500000でintの範囲を超えるため、mapToInt(Integer::intValue).sum()はあふれて891396832という誤った値を返します。",
+   "例外にはならないので、合計が大きくなりうるときはlongで計算します。",
+   "IntSummaryStatisticsのgetSum()はlongを返すので、合計があふれません。"
+  ],
+  "fixes": [
+   "効率的なStream操作",
+   "最初からIntStreamを使用",
+   "単一のStreamで複数の結果を取得"
+  ],
+  "terms": "List Integer numbers IntStream.range IntStream range boxed toList long sum numbers.stream stream filter mapToLong longValue count IntSummaryStatistics stats summaryStatistics IO.println IO println Sum stats.getSum getSum Count stats.getCount getCount"
  },
  {
   "id": "note-12-06",
   "sectionId": "ch12-06",
   "title": "例外処理の問題",
-  "text": "エラーメッセージ: error: unreported exception IOException; must be caught or declared to be thrown\nこの項のサンプルは、第13章「例外処理」で学ぶ検査例外と、第14章「ファイルI/O」で学ぶFiles.readStringを使います。 ここでは、ラムダ式の本体からは検査例外をそのまま投げられない、という点だけを押さえてください。\nコードの注釈: × Stream内での例外処理の問題 / ○ Stream内での確実な例外処理 / 方法1: 例外を無視してフィルター / 方法2: 例外をランタイム例外でラップ"
+  "message": "error: unreported exception IOException; must be caught or declared to be thrown",
+  "points": [
+   "この項のサンプルは、第13章「例外処理」で学ぶ検査例外と、第14章「ファイルI/O」で学ぶFiles.readStringを使います。",
+   "ここでは、ラムダ式の本体からは検査例外をそのまま投げられない、という点だけを押さえてください。"
+  ],
+  "fixes": [
+   "Stream内での確実な例外処理",
+   "例外を無視してフィルター",
+   "例外をランタイム例外でラップ"
+  ],
+  "terms": "List String files Arrays.asList Arrays asList file1.txt file1 txt file2.txt file2 nonexistent.txt nonexistent contents files.stream stream map file return Files.readString Files readString Path.of Path of toList try Optional.of Optional catch IOException Optional. empty filter isPresent get allContents throw new UncheckedIOException"
  },
  {
   "id": "note-13-01",
   "sectionId": "ch13-11",
   "title": "try-catch文の誤った使用",
-  "text": "すべての処理をひとつのtry-catchで囲んでいます。 特定のエラーがわかりません。 具体的な例外をキャッチし、確実にリソースを管理します。"
+  "points": [
+   "すべての処理をひとつのtry-catchで囲んでいます。",
+   "特定のエラーがわかりません。",
+   "具体的な例外をキャッチし、確実にリソースを管理します。"
+  ],
+  "fixes": [],
+  "terms": "try FileReader reader new file.txt file txt BufferedReader br String line br.readLine readLine int number Integer.parseInt Integer parseInt IO.println IO println catch Exception if null NumberFormatException System.err.println System err FileNotFoundException e.getMessage getMessage IOException"
  },
  {
   "id": "note-13-02",
   "sectionId": "ch13-11",
   "title": "例外の握りつぶし",
-  "text": "空のcatchブロックで例外を無視しています。 最低限ログを記録し、意味のある処理をします。\nコードの注釈: 何もしない（例外を握りつぶす） / 必要に応じてユーザーに通知"
+  "points": [
+   "空のcatchブロックで例外を無視しています。",
+   "最低限ログを記録し、意味のある処理をします。"
+  ],
+  "fixes": [
+   "必要に応じてユーザーに通知"
+  ],
+  "terms": "try processImportantData catch Exception BusinessException logger.warn logger warn e.getMessage getMessage notifyUser logger.error error throw new SystemException"
  },
  {
   "id": "note-13-03",
   "sectionId": "ch13-11",
   "title": "誤った例外型の使用",
-  "text": "汎用のRuntimeExceptionをそのままスローしています。 呼び出し元は、どのような失敗なのかを例外の型で見分けられません。 catch (RuntimeException e)と書くと、NullPointerExceptionのような無関係なバグまで一緒に捕まえてしまいます。 目的に合う型の例外を選びます。 引数の値がメソッドの前提を満たさないのは、呼び出し側のプログラムの誤りです。 このような場合は、標準の非検査例外IllegalArgumentExceptionを使うのがJavaの慣習です。 ユーザーが入力した値を確かめる場合のように、呼び出し元に対処（入力のやり直しなど）を求めたいときは、検査例外を定義します。 検査例外にすると、呼び出し元はtry-catchかthrowsを書かないとコンパイルできないので、対処を忘れません。\nコードの注釈: 良い例1：プログラムの誤りとして扱う / 良い例2：呼び出し元に回復させたい場合は検査例外にする"
+  "points": [
+   "汎用のRuntimeExceptionをそのままスローしています。",
+   "呼び出し元は、どのような失敗なのかを例外の型で見分けられません。",
+   "catch (RuntimeException e)と書くと、NullPointerExceptionのような無関係なバグまで一緒に捕まえてしまいます。",
+   "目的に合う型の例外を選びます。",
+   "引数の値がメソッドの前提を満たさないのは、呼び出し側のプログラムの誤りです。",
+   "このような場合は、標準の非検査例外IllegalArgumentExceptionを使うのがJavaの慣習です。",
+   "ユーザーが入力した値を確かめる場合のように、呼び出し元に対処（入力のやり直しなど）を求めたいときは、検査例外を定義します。",
+   "検査例外にすると、呼び出し元はtry-catchかthrowsを書かないとコンパイルできないので、対処を忘れません。"
+  ],
+  "fixes": [
+   "プログラムの誤りとして扱う",
+   "呼び出し元に回復させたい場合は検査例外にする"
+  ],
+  "terms": "public void validateAge int age if throw new RuntimeException IllegalArgumentException class ValidationException extends Exception String message super throws"
  },
  {
   "id": "note-13-04",
   "sectionId": "ch13-11",
   "title": "リソース管理の問題",
-  "text": "finallyブロックでのリソース解放時の例外処理が漏れています。 error: unreported exception IOException; must be caught or declared to be thrownというコンパイルエラーになります。 try-with-resourcesを使用します。\nコードの注釈: IOExceptionが発生する可能性"
+  "points": [
+   "finallyブロックでのリソース解放時の例外処理が漏れています。",
+   "error: unreported exception IOException; must be caught or declared to be thrownというコンパイルエラーになります。",
+   "try-with-resourcesを使用します。"
+  ],
+  "fixes": [],
+  "terms": "FileInputStream fis null try new file.txt file txt catch IOException e.printStackTrace printStackTrace finally if fis.close close logger.error logger error throw ProcessingException"
  },
  {
   "id": "note-13-05",
   "sectionId": "ch13-11",
   "title": "カスタム例外の設計ミス",
-  "text": "例外クラスに必要なコンストラクターがありません。 標準的なコンストラクターを提供します。\nコードの注釈: 原因となった例外を保持できない"
+  "points": [
+   "例外クラスに必要なコンストラクターがありません。",
+   "標準的なコンストラクターを提供します。"
+  ],
+  "fixes": [],
+  "terms": "public class CustomException extends Exception String message super Throwable cause"
  },
  {
   "id": "note-13-06",
   "sectionId": "ch13-11",
   "title": "例外の再スロー時の問題",
-  "text": "例外を投げ直すときに、スタックトレースの情報が失われます。 原因例外を保持します。"
+  "points": [
+   "例外を投げ直すときに、スタックトレースの情報が失われます。"
+  ],
+  "fixes": [],
+  "terms": "try dangerousOperation catch Exception throw new RuntimeException SpecificException logger.error logger error BusinessException SystemException"
  },
  {
   "id": "note-13-07",
   "sectionId": "ch13-11",
   "title": "並行処理での例外処理",
-  "text": "この項のサンプルは、第15章「マルチスレッドプログラミング」で学ぶスレッドやCompletableFutureを使います。 第15章を学んだあとに読み返すと理解しやすくなります。 別のスレッドで発生した例外を、スレッドを起動した側のcatchで捕まえようとしています。 thread.start()はスレッドを起動するとすぐに戻るので、tryブロックはその時点で終わります。 例外は起動したスレッドのなかで発生し、そのスレッドのスタックトレースが標準エラー出力に表示されるだけで、catchブロックは実行されません。 ExecutorServiceやCompletableFutureを使い、別スレッドの結果と例外を、起動した側で受け取ります。 exceptionallyは新しいCompletableFutureを返すので、その戻り値に対してjoin()などで結果を受け取ります。 exceptionallyに渡される例外は、元の例外を包んだCompletionExceptionです。元の例外はgetCause()で取り出せます。\nコードの注釈: ここで例外が発生する / 別スレッドの例外はここには届かない / 失敗したときは、exc"
+  "points": [
+   "この項のサンプルは、第15章「マルチスレッドプログラミング」で学ぶスレッドやCompletableFutureを使います。",
+   "第15章を学んだあとに読み返すと理解しやすくなります。",
+   "別のスレッドで発生した例外を、スレッドを起動した側のcatchで捕まえようとしています。",
+   "thread.start()はスレッドを起動するとすぐに戻るので、tryブロックはその時点で終わります。",
+   "例外は起動したスレッドのなかで発生し、そのスレッドのスタックトレースが標準エラー出力に表示されるだけで、catchブロックは実行されません。",
+   "ExecutorServiceやCompletableFutureを使い、別スレッドの結果と例外を、起動した側で受け取ります。",
+   "exceptionallyは新しいCompletableFutureを返すので、その戻り値に対してjoin()などで結果を受け取ります。",
+   "exceptionallyに渡される例外は、元の例外を包んだCompletionExceptionです。"
+  ],
+  "fixes": [
+   "失敗したときは、exceptionallyで代わりの値にする",
+   "shutdownしないとプログラムが終了しない"
+  ],
+  "terms": "try Thread thread new String result riskyOperation IO.println IO println thread.start start catch RuntimeException ExecutorService executor Executors.newFixedThreadPool Executors newFixedThreadPool CompletableFuture future CompletableFuture.supplyAsync supplyAsync future.exceptionally exceptionally ex logger.error logger error return join finally executor.shutdown shutdown"
  },
  {
   "id": "note-14-01",
   "sectionId": "ch14-10",
   "title": "ファイルパスの問題",
-  "text": "相対パスと絶対パスが混在し、ファイルが見つからないエラーになります。 File.exists()は例外をスローしないので、このコードは「ファイルが見つかりません」と表示するだけです。 同じパスのファイルをnew FileReader(\"data/config.txt\")で開くとFileNotFoundException、Files.readString(Path.of(\"data/config.txt\"))で読むとNoSuchFileExceptionが発生します。 相対パスは、プログラムを実行したときの作業ディレクトリ（System.getProperty(\"user.dir\")）が基準になります。IDEから実行したときとコマンドラインから実行したときで、作業ディレクトリが変わることがあります。 確実なパス管理と存在チェックを実装します。\nコードの注釈: デフォルト設定を作成"
+  "points": [
+   "相対パスと絶対パスが混在し、ファイルが見つからないエラーになります。",
+   "File.exists()は例外をスローしないので、このコードは「ファイルが見つかりません」と表示するだけです。",
+   "同じパスのファイルをnew FileReader(\"data/config.txt\")で開くとFileNotFoundException、Files.readString(Path.of(\"data/config.txt\"))で読むとNoSuchFileExceptionが発生します。",
+   "相対パスは、プログラムを実行したときの作業ディレクトリ（System.getProperty(\"user.dir\")）が基準になります。",
+   "IDEから実行したときとコマンドラインから実行したときで、作業ディレクトリが変わることがあります。",
+   "確実なパス管理と存在チェックを実装します。"
+  ],
+  "fixes": [
+   "デフォルト設定を作成"
+  ],
+  "terms": "File file new data config.txt config txt if file.exists exists IO.println IO println Path configPath Path.of of absolutePath configPath.toAbsolutePath toAbsolutePath Files.exists Files try String content Files.readString readString catch IOException System.err.println System err e.getMessage getMessage else createDefaultConfig"
  },
  {
   "id": "note-14-02",
   "sectionId": "ch14-10",
   "title": "エンコーディングの問題",
-  "text": "ファイルの文字コードと、読むときに使う文字コードが食い違い、文字化けや不正な文字のエラーが起こります。 Java 18からは、文字コードを指定しないときの既定がOSによらずUTF-8になりました（JEP 400）。 そのため、Windowsのツール（古いメモ帳やExcelのCSV出力など）で作ったShift_JISのファイルを、文字コードを指定せずに読むと問題になります。 「こんにちは」をShift_JISで保存したファイルで試すと、例外にはならず、文字化けした文字列が表示されます。 FileReaderは、解釈できないバイト列を置換文字（U+FFFD）に置き換えて読み進めます。 一方、Files.newBufferedReaderやFiles.readStringは、解釈できないバイト列があるとMalformedInputExceptionをスローします。 StandardCharsets.UTF_8を指定しても、Java 18以降では既定と同じなので解決しません。 ファイルが実際に使っている文字コードを指定して読みます。 ファイルの文字コードがわからないときは、エディターの表示（VS Codeなら右下のステータスバー）で"
+  "points": [
+   "ファイルの文字コードと、読むときに使う文字コードが食い違い、文字化けや不正な文字のエラーが起こります。",
+   "Java 18からは、文字コードを指定しないときの既定がOSによらずUTF-8になりました（JEP 400）。",
+   "そのため、Windowsのツール（古いメモ帳やExcelのCSV出力など）で作ったShift_JISのファイルを、文字コードを指定せずに読むと問題になります。",
+   "「こんにちは」をShift_JISで保存したファイルで試すと、例外にはならず、文字化けした文字列が表示されます。",
+   "FileReaderは、解釈できないバイト列を置換文字（U+FFFD）に置き換えて読み進めます。",
+   "一方、Files.newBufferedReaderやFiles.readStringは、解釈できないバイト列があるとMalformedInputExceptionをスローします。",
+   "StandardCharsets.UTF_8を指定しても、Java 18以降では既定と同じなので解決しません。",
+   "ファイルが実際に使っている文字コードを指定して読みます。"
+  ],
+  "fixes": [
+   "ファイルの文字コード（Shift_JIS）を指定して読む",
+   "Windowsの拡張文字を含むなら\"windows-31j\"",
+   "書き込むときは、読む側と同じ文字コードを明示する"
+  ],
+  "terms": "try BufferedReader br new FileReader japanese.txt japanese txt IO.println IO println br.readLine readLine Charset sjis Charset.forName forName Shift_JIS reader Files.newBufferedReader Files newBufferedReader Path.of Path of String line while reader.readLine null catch IOException System.err.println System err e.getMessage getMessage BufferedWriter writer Files.newBufferedWriter newBufferedWriter output.txt output StandardCharsets.UTF_8 StandardCharsets UTF_8 writer.write write"
  },
  {
   "id": "note-14-03",
   "sectionId": "ch14-10",
   "title": "ファイルロックとアクセス権限の問題",
-  "text": "ファイルがほかのプロセスに使われているか、アクセス権限が足りません。 AccessDeniedExceptionまたはFileSystemExceptionが発生します。 事前の権限チェックとエラーハンドリングを実装します。 tryLock()は、ほかのプロセスがロックしているときにnullを返します。 同じJVMの中ですでにロックしている範囲を重ねてロックしようとすると、nullではなくOverlappingFileLockExceptionがスローされます。 同じプログラムの複数のスレッドから書き込むときは、後の「並行ファイルアクセスの問題」のようにsynchronizedで守ります。\nコードの注釈: 問題のあるコード / 権限エラーの詳細が不明 / ディレクトリの存在チェックと作成 / 書き込み権限の確認 / ファイルロックを考慮した書き込み"
+  "points": [
+   "ファイルがほかのプロセスに使われているか、アクセス権限が足りません。",
+   "AccessDeniedExceptionまたはFileSystemExceptionが発生します。",
+   "事前の権限チェックとエラーハンドリングを実装します。",
+   "tryLock()は、ほかのプロセスがロックしているときにnullを返します。",
+   "同じJVMの中ですでにロックしている範囲を重ねてロックしようとすると、nullではなくOverlappingFileLockExceptionがスローされます。",
+   "同じプログラムの複数のスレッドから書き込むときは、後の「並行ファイルアクセスの問題」のようにsynchronizedで守ります。"
+  ],
+  "fixes": [
+   "ディレクトリの存在チェックと作成",
+   "書き込み権限の確認",
+   "ファイルロックを考慮した書き込み"
+  ],
+  "terms": "try Files.write Files write Path.of Path of Windows system.log system log data getBytes catch IOException e.printStackTrace printStackTrace logFile logs application.log application Files.createDirectories createDirectories logFile.getParent getParent if Files.isWritable isWritable throw new FileChannel channel FileChannel.open open StandardOpenOption.CREATE StandardOpenOption CREATE StandardOpenOption.APPEND APPEND FileLock lock channel.tryLock tryLock null channel.write ByteBuffer.wrap ByteBuffer wrap else System.err.println System err println AccessDeniedException e.getMessage getMessage"
  },
  {
   "id": "note-14-04",
   "sectionId": "ch14-10",
   "title": "メモリ効率の問題",
-  "text": "大きなファイルを一度にメモリに読み込んでいます。 OutOfMemoryErrorが発生します。 ストリーミング処理やBufferedReaderを使用します。\nコードの注釈: 悪い例（大きなファイルでOutOfMemoryError） / 良い例1: ストリーミング処理 / 良い例2: バッファリングによる効率的な処理 / 進捗表示（10000行ごと）"
+  "points": [
+   "大きなファイルを一度にメモリに読み込んでいます。",
+   "OutOfMemoryErrorが発生します。",
+   "ストリーミング処理やBufferedReaderを使用します。"
+  ],
+  "fixes": [
+   "ストリーミング処理",
+   "バッファリングによる効率的な処理"
+  ],
+  "terms": "String content Files.readString Files readString Path.of Path of large_file.txt large_file txt lines content.split split try Stream Files.lines lines.filter filter line line.contains contains ERROR forEach IO println catch IOException System.err.println System err e.getMessage getMessage BufferedReader reader Files.newBufferedReader newBufferedReader int lineCount while reader.readLine readLine null if IO.println Line"
  },
  {
   "id": "note-14-05",
   "sectionId": "ch14-10",
   "title": "クロスプラットフォーム対応の問題",
-  "text": "特定のOSに固有のパス区切り文字やファイル名の制限に依存しています。 java.nio.file.Pathとシステムプロパティを活用します。\nコードの注釈: Windows固有 / Unix固有 / ディレクトリの作成 / プラットフォーム固有の区切り文字を自動処理 / 無効な文字のチェック / ファイル操作 / 各OS共通の無効文字をチェック"
+  "points": [
+   "特定のOSに固有のパス区切り文字やファイル名の制限に依存しています。",
+   "java.nio.file.Pathとシステムプロパティを活用します。"
+  ],
+  "fixes": [
+   "ディレクトリの作成",
+   "プラットフォーム固有の区切り文字を自動処理",
+   "無効な文字のチェック",
+   "各OS共通の無効文字をチェック"
+  ],
+  "terms": "File file new data config settings.txt settings txt String path home user data.txt Path dataDir Path.of of System.getProperty System getProperty user.home myapp configFile dataDir.resolve resolve config.properties properties try Files.createDirectories Files createDirectories IO.println IO println configFile.toAbsolutePath toAbsolutePath if isValidFileName configFile.getFileName getFileName toString Files.notExists notExists Files.createFile createFile catch IOException System.err.println err e.getMessage getMessage private static boolean fileName invalidChars for char invalidChars.toCharArray toCharArray fileName.indexOf indexOf return false true"
  },
  {
   "id": "note-14-06",
   "sectionId": "ch14-10",
   "title": "並行ファイルアクセスの問題",
-  "text": "複数のスレッドから同時に同じファイルにアクセスしています。 必要な同期化とファイルロックを実装します。 synchronizedは、複数のスレッドが同じ処理を同時に実行しないようにするキーワードで、第15章「マルチスレッドプログラミング」で詳しく学びます。"
+  "points": [
+   "複数のスレッドから同時に同じファイルにアクセスしています。",
+   "必要な同期化とファイルロックを実装します。",
+   "synchronizedは、複数のスレッドが同じ処理を同時に実行しないようにするキーワードで、第15章「マルチスレッドプログラミング」で詳しく学びます。"
+  ],
+  "fixes": [],
+  "terms": "public void appendLog String message try FileWriter writer new app.log app log true writer.write write catch IOException e.printStackTrace printStackTrace class ThreadSafeFileLogger private final Path logFile Object lock filename this.logFile this Path.of of synchronized FileChannel channel FileChannel.open open StandardOpenOption.CREATE StandardOpenOption CREATE StandardOpenOption.APPEND APPEND timestampedMessage LocalDateTime.now LocalDateTime now channel.write ByteBuffer.wrap ByteBuffer wrap timestampedMessage.getBytes getBytes System.err.println System err println e.getMessage getMessage"
  },
  {
   "id": "note-14-07",
   "sectionId": "ch14-10",
   "title": "一時ファイルの管理の問題",
-  "text": "一時ファイルを削除し忘れ、ディスク容量を浪費します。 体系的な一時ファイル管理を実装します。 プログラムが終了するまで一時ファイルを使い続ける場合は、作った直後にdeleteOnExit()で、JVMが正常に終了したときに削除するよう登録する方法もあります。 deleteOnExit()は、JVMが強制終了されたときには削除しません。登録した情報はJVMが終了するまでメモリに残るので、一時ファイルを大量に作る処理では、使い終わるたびにfinallyで削除します。\nコードの注釈: 削除していないので、処理後もファイルが残る / processTemporaryFileで例外が発生した場合も残る / 一時ファイルでの処理 / 確実にクリーンアップ / JVMの正常終了時に削除される"
+  "points": [
+   "一時ファイルを削除し忘れ、ディスク容量を浪費します。",
+   "体系的な一時ファイル管理を実装します。",
+   "プログラムが終了するまで一時ファイルを使い続ける場合は、作った直後にdeleteOnExit()で、JVMが正常に終了したときに削除するよう登録する方法もあります。",
+   "deleteOnExit()は、JVMが強制終了されたときには削除しません。",
+   "登録した情報はJVMが終了するまでメモリに残るので、一時ファイルを大量に作る処理では、使い終わるたびにfinallyで削除します。"
+  ],
+  "fixes": [
+   "一時ファイルでの処理",
+   "確実にクリーンアップ",
+   "JVMの正常終了時に削除される"
+  ],
+  "terms": "Path tempFile Path.of of temp_ System.currentTimeMillis System currentTimeMillis tmp Files.writeString Files writeString processTemporaryFile null try Files.createTempFile createTempFile myapp_ IO.println IO println catch IOException System.err.println err e.getMessage getMessage finally if Files.deleteIfExists deleteIfExists workFile workFile.toFile toFile deleteOnExit"
  },
  {
   "id": "note-15-01",
   "sectionId": "ch15-09",
   "title": "基本的な競合状態",
-  "text": "複数のスレッドが同じデータに同時にアクセスし、値が壊れます。 共有データへのアクセスは同期化が必要 単純な演算でもAtomicクラスを検討 volatileは可視性のみ保証\nコードの注釈: 非原子的操作 / synchronized使用 / Atomicクラス使用"
+  "points": [
+   "複数のスレッドが同じデータに同時にアクセスし、値が壊れます。",
+   "共有データへのアクセスは同期化が必要。",
+   "単純な演算でもAtomicクラスを検討。",
+   "volatileは可視性のみ保証。"
+  ],
+  "fixes": [
+   "synchronized使用",
+   "Atomicクラス使用"
+  ],
+  "terms": "public class Counter private int count void increment synchronized final AtomicInteger new count.incrementAndGet incrementAndGet"
  },
  {
   "id": "note-15-02",
   "sectionId": "ch15-09",
   "title": "デッドロックの基礎",
-  "text": "複数のスレッドが互いのロックを待ち、停止します。 method1を実行するスレッドがlock1を、method2を実行するスレッドがlock2を取ったところで、互いに相手のロックを待ち続けます。 ロック順序を統一する 必要最小限のロック範囲 tryLockでタイムアウト設定\nコードの注釈: エラー例：ロック順序の不一致 / method2がlock2を持っていると、ここで待ち続ける / method1と逆の順序 / method1がlock1を持っていると、ここで待ち続ける / 常に同じ順序でロック取得"
+  "points": [
+   "複数のスレッドが互いのロックを待ち、停止します。",
+   "method1を実行するスレッドがlock1を、method2を実行するスレッドがlock2を取ったところで、互いに相手のロックを待ち続けます。",
+   "tryLockでタイムアウト設定。"
+  ],
+  "fixes": [
+   "常に同じ順序でロック取得"
+  ],
+  "terms": "public void method1 synchronized lock1 lock2 method2"
  },
  {
   "id": "note-15-03",
   "sectionId": "ch15-09",
   "title": "スレッドセーフでないコレクション",
-  "text": "通常のコレクションをマルチスレッドで使っています。 java.util.concurrentパッケージを活用 読み込み頻度が高い場合はCopyOnWriteを検討 Collections.synchronizedXXX()は性能に注意\nコードの注釈: 複数スレッドから同時にadd → 要素が失われる、nullが入る、 / 内部の配列を広げる途中でArrayIndexOutOfBoundsExceptionが発生するなど、結果が実行のたびに変わる / あるスレッドが拡張for文で反復している最中に別のスレッドが変更すると、ConcurrentModificationExceptionになる / 並行コレクション使用"
+  "points": [
+   "通常のコレクションをマルチスレッドで使っています。",
+   "java.util.concurrentパッケージを活用。",
+   "読み込み頻度が高い場合はCopyOnWriteを検討。",
+   "Collections.synchronizedXXX()は性能に注意。"
+  ],
+  "fixes": [
+   "並行コレクション使用"
+  ],
+  "terms": "List String list new ArrayList CopyOnWriteArrayList Map map ConcurrentHashMap Queue queue ConcurrentLinkedQueue"
  },
  {
   "id": "note-15-04",
   "sectionId": "ch15-09",
   "title": "ExecutorServiceのリソース管理",
-  "text": "スレッドプールが正しくシャットダウンされません。 必ずfinallyでshutdown awaitTerminationでタスク完了を待つ タイムアウト時はshutdownNow\nコードの注釈: shutdownを呼ばない → リソースリーク / 割り込まれた状態を戻す"
+  "points": [
+   "スレッドプールが正しくシャットダウンされません。",
+   "必ずfinallyでshutdown。",
+   "awaitTerminationでタスク完了を待つ。",
+   "タイムアウト時はshutdownNow。"
+  ],
+  "fixes": [
+   "割り込まれた状態を戻す"
+  ],
+  "terms": "ExecutorService executor Executors.newFixedThreadPool Executors newFixedThreadPool executor.submit submit task try finally executor.shutdown shutdown if executor.awaitTermination awaitTermination TimeUnit.SECONDS TimeUnit SECONDS executor.shutdownNow shutdownNow catch InterruptedException Thread.currentThread Thread currentThread interrupt"
  },
  {
   "id": "note-16-01",
   "sectionId": "ch16-12",
   "title": "基本的な接続エラー",
-  "text": "サーバーへの接続が失敗します。 必ずタイムアウトを設定 UnknownHostExceptionはリトライ不要 指数バックオフで待機時間を増やす\nコードの注釈: タイムアウト設定とリトライ / 5秒タイムアウト / リトライロジック / 指数バックオフ（1倍、2倍、4倍…）"
+  "points": [
+   "サーバーへの接続が失敗します。",
+   "UnknownHostExceptionはリトライ不要。",
+   "指数バックオフで待機時間を増やす。"
+  ],
+  "fixes": [
+   "タイムアウト設定とリトライ",
+   "リトライロジック"
+  ],
+  "terms": "Socket socket new example.com example com socket.connect connect InetSocketAddress host port for int MAX_RETRIES try catch IOException if throw Thread.sleep Thread sleep RETRY_DELAY"
  },
  {
   "id": "note-16-02",
   "sectionId": "ch16-12",
   "title": "データ送受信エラー",
-  "text": "文字エンコーディングの誤りや、データの不完全な受信が起こります。 Java 18以降はgetBytes()の既定がUTF-8なので、Javaどうしの通信なら文字化けしにくくなりました。 しかし、通信相手がJava 17以前で動いている場合や、別の言語で書かれていて別の文字コードを使う場合は、文字化けします。 また、TCPは送ったまとまりの区切りを保たないので、1回のread()で全体が届くとは限りません。 常にUTF-8を使用 データサイズを事前に送信 readFully()で完全受信保証\nコードの注釈: 文字コードを指定していない / データが分割されて到着する可能性 / UTF-8を明示的に指定 / データサイズを先に送信 / 完全な受信を保証 / すべて読み込むまで待機"
+  "points": [
+   "文字エンコーディングの誤りや、データの不完全な受信が起こります。",
+   "Java 18以降はgetBytes()の既定がUTF-8なので、Javaどうしの通信なら文字化けしにくくなりました。",
+   "しかし、通信相手がJava 17以前で動いている場合や、別の言語で書かれていて別の文字コードを使う場合は、文字化けします。",
+   "また、TCPは送ったまとまりの区切りを保たないので、1回のread()で全体が届くとは限りません。",
+   "データサイズを事前に送信。",
+   "readFully()で完全受信保証。"
+  ],
+  "fixes": [
+   "UTF-8を明示的に指定",
+   "データサイズを先に送信",
+   "完全な受信を保証",
+   "すべて読み込むまで待機"
+  ],
+  "terms": "out.write out write data.getBytes data getBytes byte bytes StandardCharsets.UTF_8 StandardCharsets UTF_8 DataOutputStream new socket.getOutputStream socket getOutputStream out.writeInt writeInt bytes.length length DataInputStream in socket.getInputStream getInputStream int size in.readInt readInt buffer in.readFully readFully"
  },
  {
   "id": "note-16-03",
   "sectionId": "ch16-12",
   "title": "HTTPクライアントエラー",
-  "text": "HTTPステータスコードを確認していません。 古いHttpURLConnectionを使う場合は、エラーのレスポンス（4xx・5xx）でgetInputStream()がIOExceptionをスローします。 先にgetResponseCode()でステータスコードを確かめ、エラーのときのボディはgetErrorStream()で読みます。 2xxは成功、4xxはクライアントエラー、5xxはサーバーエラー エラーレスポンスのボディも確認 リトライ可能なエラーを識別\nコードの注釈: ステータスコードを確認しない"
+  "points": [
+   "HTTPステータスコードを確認していません。",
+   "古いHttpURLConnectionを使う場合は、エラーのレスポンス（4xx・5xx）でgetInputStream()がIOExceptionをスローします。",
+   "先にgetResponseCode()でステータスコードを確かめ、エラーのときのボディはgetErrorStream()で読みます。",
+   "2xxは成功、4xxはクライアントエラー、5xxはサーバーエラー。",
+   "エラーレスポンスのボディも確認。",
+   "リトライ可能なエラーを識別。"
+  ],
+  "fixes": [],
+  "terms": "HttpResponse String response client.send client send request BodyHandlers.ofString BodyHandlers ofString body response.body int status response.statusCode statusCode if return else throw new IOException HttpURLConnection conn URI.create URI create url toURL openConnection conn.getResponseCode getResponseCode InputStream in conn.getInputStream getInputStream conn.getErrorStream getErrorStream"
  },
  {
   "id": "note-16-04",
   "sectionId": "ch16-12",
   "title": "リソース管理エラー",
-  "text": "ソケットやストリームが適切に閉じられていません。 try-with-resourcesで自動クローズ 複数のクライアントを同時に処理するときは、accept()で受け取ったソケットをスレッドプールのタスクに渡し、タスクのなかのtry-with-resourcesで閉じる（上のコードのようにaccept()したスレッドで閉じると、別スレッドが使う前に閉じてしまう） サーバーを止めるときにServerSocketを閉じると、accept()で待っているスレッドにSocketExceptionが発生して待ちが終わる\nコードの注釈: clientが閉じられない / try-with-resources使用 / クライアントエラーをログ"
+  "points": [
+   "ソケットやストリームが適切に閉じられていません。",
+   "try-with-resourcesで自動クローズ。",
+   "複数のクライアントを同時に処理するときは、accept()で受け取ったソケットをスレッドプールのタスクに渡し、タスクのなかのtry-with-resourcesで閉じる（上のコードのようにaccept()したスレッドで閉じると、別スレッドが使う前に閉じてしまう）。",
+   "サーバーを止めるときにServerSocketを閉じると、accept()で待っているスレッドにSocketExceptionが発生して待ちが終わる。"
+  ],
+  "fixes": [
+   "try-with-resources使用"
+  ],
+  "terms": "ServerSocket server new while true Socket client server.accept accept handleClient try running catch IOException"
  },
  {
   "id": "note-17-01",
   "sectionId": "ch17-04",
   "title": "コンポーネントが表示されない",
-  "text": "frame.setSize()またはframe.pack()が呼び出されていない レイアウトマネージャーの制約が正しく設定されていない これはコンポーネントが表示されない問題の対処法です。setSize()またはpack()でウィンドウのサイズを決めてからsetVisible(true)を呼ぶと、コンポーネントが表示されます。pack()は追加した部品の推奨サイズから大きさを計算するので、部品をすべて追加したあとに呼びます。 表示したあとに部品を追加・削除しても、レイアウトの計算はやり直されない ウィンドウの大きさを変えたときなど、次にレイアウトが計算されるまで画面に反映されない 部品を追加・削除したコンテナーに対してrevalidate()とrepaint()を呼びます。 revalidate()はレイアウトを計算し直し、repaint()は古い表示が残らないように描き直します。\nコードの注釈: ボタンが表示されない / サイズを明示的に設定 / または frame.pack();   // 部品の推奨サイズに合わせる / サイズを決めてから表示する / ボタンが表示されない（ウィンドウの大きさを変えると表示される） / "
+  "points": [
+   "frame.setSize()またはframe.pack()が呼び出されていない。",
+   "レイアウトマネージャーの制約が正しく設定されていない。",
+   "これはコンポーネントが表示されない問題の対処法です。",
+   "setSize()またはpack()でウィンドウのサイズを決めてからsetVisible(true)を呼ぶと、コンポーネントが表示されます。",
+   "pack()は追加した部品の推奨サイズから大きさを計算するので、部品をすべて追加したあとに呼びます。",
+   "表示したあとに部品を追加・削除しても、レイアウトの計算はやり直されない。",
+   "ウィンドウの大きさを変えたときなど、次にレイアウトが計算されるまで画面に反映されない。",
+   "部品を追加・削除したコンテナーに対してrevalidate()とrepaint()を呼びます。"
+  ],
+  "fixes": [
+   "サイズを明示的に設定",
+   "または frame.pack();   // 部品の推奨サイズに合わせる",
+   "サイズを決めてから表示する",
+   "レイアウトの計算をやり直す"
+  ],
+  "terms": "JFrame frame new frame.add add JButton frame.setVisible setVisible true frame.setSize setSize JPanel panel BorderLayout.CENTER BorderLayout CENTER panel.add panel.revalidate revalidate panel.repaint repaint"
  },
  {
   "id": "note-17-02",
   "sectionId": "ch17-04",
   "title": "BorderLayoutで複数のコンポーネントが重なる",
-  "text": "これはBorderLayoutで位置指定なしにコンポーネントを追加した例です。後から追加したボタン2がボタン1を上書きしてしまいます。 BorderLayoutの位置指定が省略されている 同じ位置に複数のコンポーネントが配置されている これは正しい位置指定の例です。BorderLayout.NORTHとBorderLayout.SOUTHを指定することで、両方のボタンが正しく表示されます。\nコードの注釈: ボタン1が見えない"
+  "points": [
+   "これはBorderLayoutで位置指定なしにコンポーネントを追加した例です。",
+   "後から追加したボタン2がボタン1を上書きしてしまいます。",
+   "BorderLayoutの位置指定が省略されている。",
+   "同じ位置に複数のコンポーネントが配置されている。",
+   "これは正しい位置指定の例です。",
+   "BorderLayout.NORTHとBorderLayout.SOUTHを指定することで、両方のボタンが正しく表示されます。"
+  ],
+  "fixes": [],
+  "terms": "frame.setLayout frame setLayout new BorderLayout frame.add add JButton BorderLayout.NORTH NORTH BorderLayout.SOUTH SOUTH"
  },
  {
   "id": "note-17-03",
   "sectionId": "ch17-04",
   "title": "JLabelの背景色が反映されない",
-  "text": "これは背景色が表示されない問題の例です。JLabelは既定で透明（isOpaque()がfalse）なので、setBackgroundで色を指定しても背景を塗りません。 なお、JPanelは標準のLook&Feelでは既定で不透明なので、setBackgroundだけで背景色が表示されます。 既定で透明なコンポーネント（JLabelなど）にsetOpaque(true)を設定していない コンポーネントが透明なため、親コンポーネントの背景がそのまま見えている これは背景色を正しく表示させる対処法です。setOpaque(true)により、ラベルが不透明になり、背景色が表示されます。\nコードの注釈: 背景色が表示されない / 不透明に設定"
+  "points": [
+   "これは背景色が表示されない問題の例です。",
+   "JLabelは既定で透明（isOpaque()がfalse）なので、setBackgroundで色を指定しても背景を塗りません。",
+   "なお、JPanelは標準のLook&Feelでは既定で不透明なので、setBackgroundだけで背景色が表示されます。",
+   "既定で透明なコンポーネント（JLabelなど）にsetOpaque(true)を設定していない。",
+   "コンポーネントが透明なため、親コンポーネントの背景がそのまま見えている。",
+   "これは背景色を正しく表示させる対処法です。",
+   "setOpaque(true)により、ラベルが不透明になり、背景色が表示されます。"
+  ],
+  "fixes": [],
+  "terms": "JLabel label new label.setBackground setBackground Color.RED Color RED label.setOpaque setOpaque true"
  },
  {
   "id": "note-17-04",
   "sectionId": "ch17-04",
   "title": "JTextFieldが編集できない",
-  "text": "これは編集不可能なテキストフィールドの問題例です。デフォルトでは編集可能ですが、何らかの理由で編集できない状態になっています。 どこかでsetEditable(false)が設定されている（文字は普通の色で表示されるが、入力できない） どこかでsetEnabled(false)が設定されている（文字が灰色になり、クリックもできない） setFocusable(false)が設定されていて、キーボードの入力を受け取れない これは編集可能にする対処法です。setEditableとsetEnabledの呼び出しをコードから探し、意図せずfalseにしている箇所を直します。表示するだけで書き換えさせたくない欄にはsetEditable(false)、いまは操作させたくない欄にはsetEnabled(false)と使い分けます。\nコードの注釈: テキストが編集できない / 編集できるようにする / 操作できるようにする"
+  "points": [
+   "これは編集不可能なテキストフィールドの問題例です。",
+   "デフォルトでは編集可能ですが、何らかの理由で編集できない状態になっています。",
+   "どこかでsetEditable(false)が設定されている（文字は普通の色で表示されるが、入力できない）。",
+   "どこかでsetEnabled(false)が設定されている（文字が灰色になり、クリックもできない）。",
+   "setFocusable(false)が設定されていて、キーボードの入力を受け取れない。",
+   "これは編集可能にする対処法です。",
+   "setEditableとsetEnabledの呼び出しをコードから探し、意図せずfalseにしている箇所を直します。",
+   "表示するだけで書き換えさせたくない欄にはsetEditable(false)、いまは操作させたくない欄にはsetEnabled(false)と使い分けます。"
+  ],
+  "fixes": [
+   "編集できるようにする",
+   "操作できるようにする"
+  ],
+  "terms": "JTextField textField new textField.setEditable setEditable true textField.setEnabled setEnabled"
  },
  {
   "id": "note-17-05",
   "sectionId": "ch17-04",
   "title": "Exception in thread \"AWT-EventQueue-0\"が表示される",
-  "text": "エラーメッセージ: Exception in thread \"AWT-EventQueue-0\" java.lang.NullPointerException: Cannot invoke \"javax.swing.JLabel.setText(String)\nAWT-EventQueue-0は、イベントディスパッチスレッド（EDT）の名前です。 このメッセージは、ボタンのリスナーなど、EDTの上で実行した処理で例外が発生したことを示します。 EDT以外のスレッドから部品を操作したことを示すものではありません。 フィールドのlabelに部品を代入する前に、リスナーから使っている コンストラクターのなかでJLabel label = new JLabel(...)と書き、フィールドではなく同じ名前のローカル変数に代入している Java 15からは、NullPointerExceptionのメッセージに、どの式がnullだったか（ここではthis.label）が表示されます。 これはNullPointerExceptionの対処法です。メッセージに表示された式（this.label）がどこで代入されるかを確かめ、使う前にフィール"
+  "message": "Exception in thread \"AWT-EventQueue-0\" java.lang.NullPointerException: Cannot invoke \"javax.swing.JLabel.setText(String)\" because \"this.label\" is null",
+  "points": [
+   "AWT-EventQueue-0は、イベントディスパッチスレッド（EDT）の名前です。",
+   "このメッセージは、ボタンのリスナーなど、EDTの上で実行した処理で例外が発生したことを示します。",
+   "EDT以外のスレッドから部品を操作したことを示すものではありません。",
+   "フィールドのlabelに部品を代入する前に、リスナーから使っている。",
+   "コンストラクターのなかでJLabel label = new JLabel(...)と書き、フィールドではなく同じ名前のローカル変数に代入している。",
+   "Java 15からは、NullPointerExceptionのメッセージに、どの式がnullだったか（ここではthis.label）が表示されます。",
+   "これはNullPointerExceptionの対処法です。",
+   "メッセージに表示された式（this.label）がどこで代入されるかを確かめ、使う前にフィールドへ代入します。"
+  ],
+  "fixes": [
+   "フィールドに代入する"
+  ],
+  "terms": "public class SwingApplication private final JFrame frame new JLabel label JButton button button.addActionListener addActionListener label.setText setText frame.add add BorderLayout.CENTER BorderLayout CENTER BorderLayout.SOUTH SOUTH"
  },
  {
   "id": "note-17-06",
   "sectionId": "ch17-04",
   "title": "EDT以外のスレッドからGUIを更新している",
-  "text": "EDT以外のスレッドから部品を操作しても、多くの場合は例外になりません。 表示が更新されない、まれに表示が乱れる、といった再現しにくい問題になります。 SwingUtilities.invokeLater()に渡した処理は、EDTの上で実行されます。\nコードの注釈: 別スレッドからGUIを更新する場合"
+  "points": [
+   "EDT以外のスレッドから部品を操作しても、多くの場合は例外になりません。",
+   "表示が更新されない、まれに表示が乱れる、といった再現しにくい問題になります。",
+   "SwingUtilities.invokeLater()に渡した処理は、EDTの上で実行されます。"
+  ],
+  "fixes": [
+   "別スレッドからGUIを更新する場合"
+  ],
+  "terms": "SwingUtilities.invokeLater SwingUtilities invokeLater label.setText label setText"
  },
  {
   "id": "note-17-07",
   "sectionId": "ch17-04",
   "title": "JTextAreaが1行しか表示されない",
-  "text": "これはJTextAreaが1行しか表示されない問題の例です。デフォルトのJTextAreaは1行分の高さしか確保されません。 JScrollPaneに配置されていない 必要なサイズが設定されていない これは正しい対処法です。行数と列数を指定し、JScrollPaneで囲むことで、指定した行数と列数に合った大きさで複数行のテキストが表示されます。\nコードの注釈: 1行しか見えない / 行数と列数を指定 / 行の折り返しを有効 / 単語単位で折り返し"
+  "points": [
+   "これはJTextAreaが1行しか表示されない問題の例です。",
+   "デフォルトのJTextAreaは1行分の高さしか確保されません。",
+   "JScrollPaneに配置されていない。",
+   "必要なサイズが設定されていない。",
+   "これは正しい対処法です。",
+   "行数と列数を指定し、JScrollPaneで囲むことで、指定した行数と列数に合った大きさで複数行のテキストが表示されます。"
+  ],
+  "fixes": [
+   "行数と列数を指定",
+   "行の折り返しを有効",
+   "単語単位で折り返し"
+  ],
+  "terms": "JTextArea textArea new textArea.setText setText textArea.setLineWrap setLineWrap true textArea.setWrapStyleWord setWrapStyleWord JScrollPane scrollPane frame.add frame add"
  },
  {
   "id": "note-17-08",
   "sectionId": "ch17-04",
   "title": "JButtonのサイズが意図どおりにならない",
-  "text": "これはボタンサイズが反映されない問題の例です。レイアウトマネージャーがsetSize()の設定を無視します。 レイアウトマネージャーがサイズを制御している setPreferredSize()を使用していない これは2つの対処法です。setPreferredSize()を使うか、レイアウトマネージャーをnullにしてsetBounds()で絶対位置とサイズを指定します。\nコードの注釈: サイズが反映されない / または、レイアウトマネージャーをnullに設定"
+  "points": [
+   "これはボタンサイズが反映されない問題の例です。",
+   "レイアウトマネージャーがsetSize()の設定を無視します。",
+   "レイアウトマネージャーがサイズを制御している。",
+   "setPreferredSize()を使用していない。",
+   "これは2つの対処法です。",
+   "setPreferredSize()を使うか、レイアウトマネージャーをnullにしてsetBounds()で絶対位置とサイズを指定します。"
+  ],
+  "fixes": [
+   "または、レイアウトマネージャーをnullに設定"
+  ],
+  "terms": "JButton button new button.setSize setSize button.setPreferredSize setPreferredSize Dimension frame.setLayout frame setLayout null button.setBounds setBounds"
  },
  {
   "id": "note-17-09",
   "sectionId": "ch17-04",
   "title": "独自の描画で画面がちらつく",
-  "text": "これは描画がちらつく、または描いたものが消える例です。ウィンドウの大きさを変えたり、repaint()で何度も描き直したりすると、画面を消す処理と描く処理が別々に見えて、ちらつきます。getGraphics()で描いたものは、次にSwingが再描画したときに消えてしまいます。 Swingのコンポーネントは、既定でダブルバッファリング（画面の外のバッファーに描いてから、一度に画面へ写すしくみ）を使って描画される JFrameはOSのウィンドウを使うAWTのコンポーネントを継承しており、そのpaint()で描いた内容はSwingのダブルバッファリングを通らずに画面へ直接描かれる getGraphics()で描いた内容は、SwingがpaintComponent()を呼んで再描画したときに上書きされる 描画はJPanelなどのSwingのコンポーネントのpaintComponent()に書き、フレームにはそのパネルを追加します。描く内容を変えたときは、自分でpaint()やgetGraphics()を使わず、repaint()を呼んでSwingに再描画を頼みます。paintComponent()の中では時間のかかる処理をしないよう"
+  "points": [
+   "これは描画がちらつく、または描いたものが消える例です。",
+   "ウィンドウの大きさを変えたり、repaint()で何度も描き直したりすると、画面を消す処理と描く処理が別々に見えて、ちらつきます。",
+   "getGraphics()で描いたものは、次にSwingが再描画したときに消えてしまいます。",
+   "Swingのコンポーネントは、既定でダブルバッファリング（画面の外のバッファーに描いてから、一度に画面へ写すしくみ）を使って描画される。",
+   "JFrameはOSのウィンドウを使うAWTのコンポーネントを継承しており、そのpaint()で描いた内容はSwingのダブルバッファリングを通らずに画面へ直接描かれる。",
+   "getGraphics()で描いた内容は、SwingがpaintComponent()を呼んで再描画したときに上書きされる。",
+   "描画はJPanelなどのSwingのコンポーネントのpaintComponent()に書き、フレームにはそのパネルを追加します。",
+   "描く内容を変えたときは、自分でpaint()やgetGraphics()を使わず、repaint()を呼んでSwingに再描画を頼みます。"
+  ],
+  "fixes": [
+   "JPanelを継承し、paintComponent()に描く",
+   "描く内容を変えたら、描画をSwingに頼む"
+  ],
+  "terms": "public class FlickerFrame extends JFrame Override void paint Graphics super.paint super g.setColor setColor Color.BLUE Color BLUE g.fillRect fillRect panel.getGraphics panel getGraphics g.fillOval fillOval DrawingPanel JPanel protected paintComponent super.paintComponent panel.repaint repaint"
  },
  {
   "id": "note-18-01",
   "sectionId": "ch18-07",
   "title": "ラムダ式の中でローカル変数を変更しようとする",
-  "text": "エラーメッセージ: CounterFrame.java:10: エラー: ラムダ式から参照されるローカル変数は、finalまたは事実上のfinalである必要があります\nラムダ式や匿名クラスの中から使えるローカル変数は、一度も値を変えない変数（finalまたは事実上のfinal）だけ（第11章） リスナーは、ボタンが押されたときにあとから呼ばれる。メソッドが終わったあとのローカル変数を書き換えることはできない buttonは値を変えていないので使えるが、countはcount++で変えているので使えない。変えている箇所だけでなく、読んでいる行もエラーになる 状態を持つ画面は、状態をフィールドに持つクラスにします（第18章のカウンターの例と同じ形）。 int[] count = {0};のように要素1つの配列にする書き方も見かけますが、何を表すのかが読み取りにくくなります。\nコードの注釈: ローカル変数を変更している / フィールドなら、ラムダ式の中で変更できる"
+  "message": "CounterFrame.java:10: エラー: ラムダ式から参照されるローカル変数は、finalまたは事実上のfinalである必要があります",
+  "points": [
+   "ラムダ式や匿名クラスの中から使えるローカル変数は、一度も値を変えない変数（finalまたは事実上のfinal）だけ（第11章）。",
+   "リスナーは、ボタンが押されたときにあとから呼ばれる。",
+   "メソッドが終わったあとのローカル変数を書き換えることはできない。",
+   "buttonは値を変えていないので使えるが、countはcount++で変えているので使えない。",
+   "変えている箇所だけでなく、読んでいる行もエラーになる。",
+   "状態を持つ画面は、状態をフィールドに持つクラスにします（第18章のカウンターの例と同じ形）。",
+   "int[] count = {0};のように要素1つの配列にする書き方も見かけますが、何を表すのかが読み取りにくくなります。"
+  ],
+  "fixes": [
+   "フィールドなら、ラムダ式の中で変更できる"
+  ],
+  "terms": "JButton button new int count button.addActionListener addActionListener button.setText setText public class CounterFrame private final JFrame frame"
  },
  {
   "id": "note-18-02",
   "sectionId": "ch18-07",
   "title": "Timerの参照があいまいになる",
-  "text": "エラーメッセージ: ClockFrame.java:6: エラー: Timerの参照はあいまいです\nTimerという名前のクラスは、javax.swingとjava.utilの両方にある 両方のパッケージを*でimportすると、どちらを使うのかをコンパイラーが決められない 画面を定期的に更新するのはjavax.swing.Timer（リスナーをEDTで呼ぶ）。java.util.Timerは別のスレッドで動くので、Swingの部品を操作するのには使わない import javax.swing.Timer;のようにクラスを1つずつimportする（本書のコードの書き方） または、javax.swing.Timer timer = new javax.swing.Timer(...)のようにパッケージ名まで書く"
+  "message": "ClockFrame.java:6: エラー: Timerの参照はあいまいです",
+  "points": [
+   "Timerという名前のクラスは、javax.swingとjava.utilの両方にある。",
+   "両方のパッケージを*でimportすると、どちらを使うのかをコンパイラーが決められない。",
+   "画面を定期的に更新するのはjavax.swing.Timer（リスナーをEDTで呼ぶ）。",
+   "java.util.Timerは別のスレッドで動くので、Swingの部品を操作するのには使わない。",
+   "import javax.swing.Timer;のようにクラスを1つずつimportする（本書のコードの書き方）。",
+   "または、javax.swing.Timer timer = new javax.swing.Timer(...)のようにパッケージ名まで書く。"
+  ],
+  "fixes": [],
+  "terms": "import java.util. java util javax.swing. javax swing Timer timer new IO.println IO println tick"
  },
  {
   "id": "note-18-03",
   "sectionId": "ch18-07",
   "title": "リスナーを書いたのに何も起きない",
-  "text": "リスナーのオブジェクトを作っただけでは、イベントソースとつながらない エラーも例外も出ないため、気づきにくい 別の部品（たとえばbutton2）に登録している、addActionListenerではなく別のリスナーの登録メソッドを呼んでいる、という誤りもある イベントソース・イベントオブジェクト・リスナーの3つがそろっているかを確かめる（第18章の「イベント処理の3要素」） リスナーの最初の行にIO.println(\"呼ばれた\");を書いて、呼ばれているかを確かめる。呼ばれていなければ登録の誤り、呼ばれているなら処理の中身の誤り\nコードの注釈: button.addActionListener(listener); を書き忘れている"
+  "points": [
+   "リスナーのオブジェクトを作っただけでは、イベントソースとつながらない。",
+   "エラーも例外も出ないため、気づきにくい。",
+   "別の部品（たとえばbutton2）に登録している、addActionListenerではなく別のリスナーの登録メソッドを呼んでいる、という誤りもある。",
+   "イベントソース・イベントオブジェクト・リスナーの3つがそろっているかを確かめる（第18章の「イベント処理の3要素」）。",
+   "リスナーの最初の行にIO.println(\"呼ばれた\");を書いて、呼ばれているかを確かめる。",
+   "呼ばれていなければ登録の誤り、呼ばれているなら処理の中身の誤り。"
+  ],
+  "fixes": [],
+  "terms": "JButton button new ActionListener listener label.setText label setText frame.add frame add"
  },
  {
   "id": "note-18-04",
   "sectionId": "ch18-07",
   "title": "ボタンを押すと画面が固まる",
-  "text": "リスナーはイベントディスパッチスレッド（EDT）で動く。EDTが長い処理をしている間は、画面の再描画もほかのボタンへの反応もできない 「処理中...」の表示もEDTが描くので、処理が終わるまで表示されず、いきなり「完了」になる 例外もエラーも出ず、ウィンドウが応答しなくなったように見える 長い処理は別のスレッドで行い、画面の更新だけをEDTに戻す（第18章の「長時間処理の回避」） 処理の途中経過を表示したり、終わったあとに結果を画面に出したりするには、第19章で学ぶSwingWorkerを使う 一定の間隔で画面を更新するだけなら、Thread.sleepで待たずにjavax.swing.Timerを使う\nコードの注釈: 数秒かかる処理をEDTで実行している"
+  "points": [
+   "リスナーはイベントディスパッチスレッド（EDT）で動く。",
+   "EDTが長い処理をしている間は、画面の再描画もほかのボタンへの反応もできない。",
+   "「処理中...」の表示もEDTが描くので、処理が終わるまで表示されず、いきなり「完了」になる。",
+   "例外もエラーも出ず、ウィンドウが応答しなくなったように見える。",
+   "長い処理は別のスレッドで行い、画面の更新だけをEDTに戻す（第18章の「長時間処理の回避」）。",
+   "処理の途中経過を表示したり、終わったあとに結果を画面に出したりするには、第19章で学ぶSwingWorkerを使う。",
+   "一定の間隔で画面を更新するだけなら、Thread.sleepで待たずにjavax.swing.Timerを使う。"
+  ],
+  "fixes": [],
+  "terms": "button.addActionListener button addActionListener label.setText label setText heavyTask"
  },
  {
   "id": "note-18-05",
   "sectionId": "ch18-07",
   "title": "ディスプレイのない環境で画面を開こうとする",
-  "text": "エラーメッセージ: Exception in thread \"main\" java.awt.HeadlessException:\nLinuxのサーバーやコンテナーのように、画面（ディスプレイ）のない環境でSwingのプログラムを実行すると、次の例外が発生します（Dockerのeclipse-temurin:25-jdkで確かめたもの）。 JFrameなどのウィンドウを作るには、画面を表示する仕組み（LinuxではX11など）が必要 リモートのサーバーにSSHでつないで実行した場合や、CIで実行した場合に起こる 画面のある手元の環境で実行する CIで画面のテストを動かすときは、仮想のディスプレイ（Linuxのxvfb-runなど）の上で実行する 画面を開かずに確かめたい処理（計算や入力の検査）は、画面のクラスから分けておくと、ディスプレイがなくてもテストできる（第21章）"
+  "message": "Exception in thread \"main\" java.awt.HeadlessException:",
+  "points": [
+   "Linuxのサーバーやコンテナーのように、画面（ディスプレイ）のない環境でSwingのプログラムを実行すると、次の例外が発生します（Dockerのeclipse-temurin:25-jdkで確かめたもの）。",
+   "JFrameなどのウィンドウを作るには、画面を表示する仕組み（LinuxではX11など）が必要。",
+   "リモートのサーバーにSSHでつないで実行した場合や、CIで実行した場合に起こる。",
+   "画面のある手元の環境で実行する。",
+   "CIで画面のテストを動かすときは、仮想のディスプレイ（Linuxのxvfb-runなど）の上で実行する。",
+   "画面を開かずに確かめたい処理（計算や入力の検査）は、画面のクラスから分けておくと、ディスプレイがなくてもテストできる（第21章）。"
+  ],
+  "fixes": [],
+  "terms": ""
  },
  {
   "id": "note-19-01",
   "sectionId": "ch19-06",
   "title": "SwingWorkerから直接UIを更新してしまう",
-  "text": "doInBackground()メソッドはバックグラウンドスレッドで実行される Swingコンポーネントの更新はEDT上でのみ安全\nコードの注釈: エラー：EDT外からUIを更新 / EDT上で実行される"
+  "points": [
+   "doInBackground()メソッドはバックグラウンドスレッドで実行される。",
+   "Swingコンポーネントの更新はEDT上でのみ安全。"
+  ],
+  "fixes": [
+   "EDT上で実行される"
+  ],
+  "terms": "SwingWorker Void worker new Override protected doInBackground throws Exception for int progressBar.setValue progressBar setValue Thread.sleep Thread sleep return null Integer publish void process List chunks latest chunks.get get chunks.size size"
  },
  {
   "id": "note-19-02",
   "sectionId": "ch19-06",
   "title": "DocumentListenerのなかで同じドキュメントを変更して例外が発生する",
-  "text": "エラーメッセージ: Exception in thread \"AWT-EventQueue-0\" java.lang.IllegalStateException: Attempt to mutate in notification\n文字を入力すると、次の例外が発生し、テキストは書き換わりません。 AbstractDocumentは、リスナーへ変更を通知しているあいだ、同じドキュメントへの変更を受け付けない 変更を許すと通知が入れ子になり、リスナーが再帰的に呼ばれてしまうため、例外にして防いでいる 入力された文字を大文字にする、数字以外を受け付けないといった処理は、ドキュメントに入る前に書き換えるDocumentFilterで行います。 リスナーのなかでどうしても変更するときは、invokeLater()で通知が終わったあとに変更します。 変更によって再びリスナーが呼ばれるので、フラグで二重の書き換えを防ぎます。\nコードの注釈: 例外が発生する / 他のメソッドも同様"
+  "message": "Exception in thread \"AWT-EventQueue-0\" java.lang.IllegalStateException: Attempt to mutate in notification",
+  "points": [
+   "文字を入力すると、次の例外が発生し、テキストは書き換わりません。",
+   "AbstractDocumentは、リスナーへ変更を通知しているあいだ、同じドキュメントへの変更を受け付けない。",
+   "変更を許すと通知が入れ子になり、リスナーが再帰的に呼ばれてしまうため、例外にして防いでいる。",
+   "入力された文字を大文字にする、数字以外を受け付けないといった処理は、ドキュメントに入る前に書き換えるDocumentFilterで行います。",
+   "リスナーのなかでどうしても変更するときは、invokeLater()で通知が終わったあとに変更します。",
+   "変更によって再びリスナーが呼ばれるので、フラグで二重の書き換えを防ぎます。"
+  ],
+  "fixes": [
+   "他のメソッドも同様"
+  ],
+  "terms": "textField.getDocument textField getDocument addDocumentListener new DocumentListener Override public void insertUpdate DocumentEvent textField.setText setText textField.getText getText toUpperCase AbstractDocument setDocumentFilter DocumentFilter insertString FilterBypass fb int offset String text AttributeSet attr throws BadLocationException super.insertString super text.toUpperCase replace length attrs super.replace null private boolean updating false if true SwingUtilities.invokeLater SwingUtilities invokeLater try finally"
  },
  {
   "id": "note-19-03",
   "sectionId": "ch19-06",
   "title": "リスナーが削除されずメモリリークが発生する",
-  "text": "イベントソースはリスナーへの参照を一覧に持ち続ける イベントソースが生存する限り、リスナーと、リスナーが参照する画面などのオブジェクトもGCされない イベントソースに削除のメソッドを用意し、リスナーを登録した側が、不要になった時点で削除します。 リスナーをWeakReferenceで持つ方法もありますが、ラムダ式や匿名クラスのリスナーをほかのどこからも参照していないと、すぐにGCされて通知が届かなくなります。 まずは登録と削除を対にする書き方を守ってください。\nコードの注釈: 削除されない限り保持される / removeListenerメソッドがない、または呼ばれない / リスナーを登録した画面を閉じるときに削除する"
+  "points": [
+   "イベントソースはリスナーへの参照を一覧に持ち続ける。",
+   "イベントソースが生存する限り、リスナーと、リスナーが参照する画面などのオブジェクトもGCされない。",
+   "イベントソースに削除のメソッドを用意し、リスナーを登録した側が、不要になった時点で削除します。",
+   "リスナーをWeakReferenceで持つ方法もありますが、ラムダ式や匿名クラスのリスナーをほかのどこからも参照していないと、すぐにGCされて通知が届かなくなります。",
+   "まずは登録と削除を対にする書き方を守ってください。"
+  ],
+  "fixes": [
+   "リスナーを登録した画面を閉じるときに削除する"
+  ],
+  "terms": "public class EventSource private List CustomListener listeners new ArrayList void addListener listener listeners.add add final removeListener listeners.remove remove event label.setText label setText event.toString toString source.addListener source dialog.addWindowListener dialog addWindowListener WindowAdapter Override windowClosed WindowEvent source.removeListener"
  },
  {
   "id": "note-19-04",
   "sectionId": "ch19-06",
   "title": "ドラッグ&ドロップでドロップが受け入れられない",
-  "text": "acceptDrop()メソッドを呼び出していない ドロップされたデータの形式（DataFlavor）に対応していない DropTargetListenerはインターフェイスなので、使わないdragOver・dropActionChanged・dragExitも実装する必要があります。 空の実装を持つDropTargetAdapterクラスを継承すると、dropと必要なメソッドだけを書けます。\nコードの注釈: ドロップを受け入れていない / ドロップを受け入れる / 適切なDataFlavorをチェック / 他のメソッドも実装"
+  "points": [
+   "acceptDrop()メソッドを呼び出していない。",
+   "ドロップされたデータの形式（DataFlavor）に対応していない。",
+   "DropTargetListenerはインターフェイスなので、使わないdragOver・dropActionChanged・dragExitも実装する必要があります。",
+   "空の実装を持つDropTargetAdapterクラスを継承すると、dropと必要なメソッドだけを書けます。"
+  ],
+  "fixes": [
+   "ドロップを受け入れる",
+   "適切なDataFlavorをチェック",
+   "他のメソッドも実装"
+  ],
+  "terms": "new DropTarget component DropTargetListener Override public void drop DropTargetDropEvent dtde Transferable transferable dtde.getTransferable getTransferable try dtde.acceptDrop acceptDrop DnDConstants.ACTION_COPY DnDConstants ACTION_COPY if transferable.isDataFlavorSupported isDataFlavorSupported DataFlavor.stringFlavor DataFlavor stringFlavor String data transferable.getTransferData getTransferData dtde.dropComplete dropComplete true else dtde.rejectDrop rejectDrop catch Exception e.printStackTrace printStackTrace false dragEnter DropTargetDragEvent dtde.isDataFlavorSupported dtde.acceptDrag acceptDrag dtde.rejectDrag rejectDrag"
  },
  {
   "id": "note-20-01",
   "sectionId": "ch20-08",
   "title": "並べ替えた表で、選択したのと違う行が削除・変更される",
-  "text": "getSelectedRow()が返すのは、画面に表示している順での行番号（ビューの行番号） 並べ替えや絞り込みをすると、画面の順とモデルの中の順が食い違う。ビューの行番号をそのままモデルに渡すと、別の行を操作してしまう 並べ替えていないうちは番号が一致するため、気づきにくい 逆に、モデルの行番号から画面の行を選ぶときはconvertRowIndexToViewを使います。 列も、利用者がドラッグで並べ替えられるので、convertColumnIndexToModelで変換します。\nコードの注釈: 並べ替えた後は、別の行が消える / 画面上の行番号 / 何も選択されていない / 並べ替えた後は画面の行番号とモデルの行番号が違うので、変換してから使う"
+  "points": [
+   "getSelectedRow()が返すのは、画面に表示している順での行番号（ビューの行番号）。",
+   "並べ替えや絞り込みをすると、画面の順とモデルの中の順が食い違う。",
+   "ビューの行番号をそのままモデルに渡すと、別の行を操作してしまう。",
+   "並べ替えていないうちは番号が一致するため、気づきにくい。",
+   "逆に、モデルの行番号から画面の行を選ぶときはconvertRowIndexToViewを使います。",
+   "列も、利用者がドラッグで並べ替えられるので、convertColumnIndexToModelで変換します。"
+  ],
+  "fixes": [
+   "何も選択されていない",
+   "並べ替えた後は画面の行番号とモデルの行番号が違うので、変換してから使う"
+  ],
+  "terms": "table.setAutoCreateRowSorter table setAutoCreateRowSorter true deleteButton.addActionListener deleteButton addActionListener int row table.getSelectedRow getSelectedRow model.removeRow model removeRow viewRow if return modelRow table.convertRowIndexToModel convertRowIndexToModel"
  },
  {
   "id": "note-20-02",
   "sectionId": "ch20-08",
   "title": "自作のテーブルモデルでデータを変えても、表示が変わらない",
-  "text": "JTableは、モデルから変更の知らせ（TableModelEvent）を受け取ったときだけ表示を描き直す AbstractTableModelを継承したモデルでは、データを変えたあとに知らせを送るのはモデルを書いた人の仕事。DefaultTableModelのaddRowなどは、中で知らせを送っている 画面をクリックしたりウィンドウの大きさを変えたりすると表示が直ることがあるため、原因がわかりにくい どの行が変わったかわからないほど大きく変えたときは、fireTableDataChanged()ですべての行を描き直させます。 AbstractListModelを継承したJListのモデルでも同じで、fireIntervalAdded・fireIntervalRemoved・fireContentsChangedで知らせます。\nコードの注釈: リストには入るが、テーブルの表示は増えない / 追加した行をテーブルに知らせる。これがないと画面が更新されない"
+  "points": [
+   "JTableは、モデルから変更の知らせ（TableModelEvent）を受け取ったときだけ表示を描き直す。",
+   "AbstractTableModelを継承したモデルでは、データを変えたあとに知らせを送るのはモデルを書いた人の仕事。",
+   "DefaultTableModelのaddRowなどは、中で知らせを送っている。",
+   "画面をクリックしたりウィンドウの大きさを変えたりすると表示が直ることがあるため、原因がわかりにくい。",
+   "どの行が変わったかわからないほど大きく変えたときは、fireTableDataChanged()ですべての行を描き直させます。",
+   "AbstractListModelを継承したJListのモデルでも同じで、fireIntervalAdded・fireIntervalRemoved・fireContentsChangedで知らせます。"
+  ],
+  "fixes": [
+   "追加した行をテーブルに知らせる。これがないと画面が更新されない"
+  ],
+  "terms": "public class TaskTableModel extends AbstractTableModel private final List Task tasks new ArrayList void addTask task tasks.add add int row tasks.size size fireTableRowsInserted removeTask tasks.remove remove fireTableRowsDeleted setDone boolean done tasks.set set tasks.get get title fireTableCellUpdated"
  },
  {
   "id": "note-20-03",
   "sectionId": "ch20-08",
   "title": "JTreeにノードを追加しても、ツリーに表示されない",
-  "text": "DefaultMutableTreeNodeのaddは、ノードどうしをつなぐだけで、ツリーに変更を知らせない JTreeが変更を知るのは、DefaultTreeModelから知らせを受け取ったとき 削除はremoveNodeFromParentを使います。 ノードのaddでまとめて組み替えたあとは、model.reload(node)でそのノードより下を描き直させます。\nコードの注釈: ノードはつながるが、表示されているツリーは変わらない / root.add(child)だけではツリーに知らせが届かず、画面が変わらない"
+  "points": [
+   "DefaultMutableTreeNodeのaddは、ノードどうしをつなぐだけで、ツリーに変更を知らせない。",
+   "JTreeが変更を知るのは、DefaultTreeModelから知らせを受け取ったとき。",
+   "削除はremoveNodeFromParentを使います。",
+   "ノードのaddでまとめて組み替えたあとは、model.reload(node)でそのノードより下を描き直させます。"
+  ],
+  "fixes": [
+   "root.add(child)だけではツリーに知らせが届かず、画面が変わらない"
+  ],
+  "terms": "DefaultMutableTreeNode child new root.add root add DefaultTreeModel model JTree tree root.getChildCount getChildCount model.insertNodeInto insertNodeInto tree.scrollPathToVisible scrollPathToVisible TreePath child.getPath getPath"
  },
  {
   "id": "note-20-04",
   "sectionId": "ch20-08",
   "title": "JTableの列の見出しが表示されない",
-  "text": "JTableの見出し（JTableHeader）は、JTableをJScrollPaneに入れたときに、スクロールペインの上端に置かれる JTableを直接パネルに置くと、見出しを置く場所がないので表示されない。行が多いときにスクロールもできない どうしてもスクロールペインを使わないときは、table.getTableHeader()で見出しを取り出し、BorderLayout.NORTHなどに自分で置きます。\nコードの注釈: 見出しの行が出ない / 見出しが付き、スクロールもできる"
+  "points": [
+   "JTableの見出し（JTableHeader）は、JTableをJScrollPaneに入れたときに、スクロールペインの上端に置かれる。",
+   "JTableを直接パネルに置くと、見出しを置く場所がないので表示されない。",
+   "行が多いときにスクロールもできない。",
+   "どうしてもスクロールペインを使わないときは、table.getTableHeader()で見出しを取り出し、BorderLayout.NORTHなどに自分で置きます。"
+  ],
+  "fixes": [
+   "見出しが付き、スクロールもできる"
+  ],
+  "terms": "JTable table new data columnNames frame.add frame add JScrollPane"
  },
  {
   "id": "note-20-05",
   "sectionId": "ch20-08",
   "title": "セルの編集中にボタンを押すと、入力した値が保存されない",
-  "text": "セルに入力した値は、Enterキーを押すか別のセルを選んで編集を終えたときに、エディターからモデルへ書き込まれる 編集中のままボタンを押すと、編集は続いたままで、モデルには前の値が残っている stopCellEditing()は、入力した値をエディターが受け付けないとき（数値の列に文字を入れたときなど）にfalseを返し、編集を続けます。\nコードの注釈: 編集中のセルに入力した値が、まだモデルに入っていない / ほかの部品にフォーカスが移ったら、編集中の値を確定させる / 編集中のセルがあれば、値をモデルに書き込んで編集を終える"
+  "points": [
+   "セルに入力した値は、Enterキーを押すか別のセルを選んで編集を終えたときに、エディターからモデルへ書き込まれる。",
+   "編集中のままボタンを押すと、編集は続いたままで、モデルには前の値が残っている。",
+   "stopCellEditing()は、入力した値をエディターが受け付けないとき（数値の列に文字を入れたときなど）にfalseを返し、編集を続けます。"
+  ],
+  "fixes": [
+   "ほかの部品にフォーカスが移ったら、編集中の値を確定させる",
+   "編集中のセルがあれば、値をモデルに書き込んで編集を終える"
+  ],
+  "terms": "saveButton.addActionListener saveButton addActionListener for int row model.getRowCount model getRowCount IO.println IO println model.getValueAt getValueAt table.putClientProperty table putClientProperty terminateEditOnFocusLost Boolean.TRUE Boolean TRUE if table.isEditing isEditing table.getCellEditor getCellEditor stopCellEditing"
  },
  {
   "id": "note-20-06",
   "sectionId": "ch20-08",
   "title": "JTableのカスタムレンダラーで選択状態が正しく表示されない",
-  "text": "選択状態やフォーカス状態を適切に処理していない コンポーネントの設定が不完全\nコードの注釈: 常に黄色になってしまう / 親クラスの処理を利用 / 値に応じたカスタム表示"
+  "points": [
+   "選択状態やフォーカス状態を適切に処理していない。",
+   "コンポーネントの設定が不完全。"
+  ],
+  "fixes": [
+   "親クラスの処理を利用",
+   "値に応じたカスタム表示"
+  ],
+  "terms": "table.setDefaultRenderer table setDefaultRenderer Object.class Object class new DefaultTableCellRenderer Override public Component getTableCellRendererComponent JTable value boolean isSelected hasFocus int row column JLabel label value.toString toString label.setBackground setBackground Color.YELLOW Color YELLOW return super.getTableCellRendererComponent super if table.getSelectionBackground getSelectionBackground setForeground table.getSelectionForeground getSelectionForeground else Color.WHITE WHITE Color.LIGHT_GRAY LIGHT_GRAY table.getForeground getForeground setBorder BorderFactory.createLineBorder BorderFactory createLineBorder Color.BLUE BLUE BorderFactory.createEmptyBorder createEmptyBorder instanceof Number setHorizontalAlignment SwingConstants.RIGHT SwingConstants RIGHT SwingConstants.LEFT LEFT this"
  },
  {
   "id": "note-20-07",
   "sectionId": "ch20-08",
   "title": "大量のデータを表示するJTableの動作が遅い",
-  "text": "1行追加するたびにモデルが変更を通知し、テーブルが表示を計算し直している すべてのデータを一度に作り、メモリに読み込んでいる JTableが描くのは画面に見えている行だけなので、行数そのものより、データの作り方と通知の回数が問題になります。 データを先にそろえてからモデルを1回で設定するか、次のように、表示に必要な行だけをデータ源から読み込むモデルを作ります。\nコードの注釈: 10万行のデータを表示すると動作が非常に遅くなる / 1. 遅延読み込み（Lazy Loading）の実装 / 必要に応じてデータを読み込み / ページ単位でデータを読み込み / キャッシュを拡張 / データを設定 / 2. テーブルの設定 / 行の高さを固定にする / setAutoCreateRowSorter(true)で並べ替えを有効にすると、 / 並べ替えのために全行の値を読むので、遅延読み込みの効果がなくなる"
+  "points": [
+   "1行追加するたびにモデルが変更を通知し、テーブルが表示を計算し直している。",
+   "すべてのデータを一度に作り、メモリに読み込んでいる。",
+   "JTableが描くのは画面に見えている行だけなので、行数そのものより、データの作り方と通知の回数が問題になります。",
+   "データを先にそろえてからモデルを1回で設定するか、次のように、表示に必要な行だけをデータ源から読み込むモデルを作ります。"
+  ],
+  "fixes": [
+   "必要に応じてデータを読み込み",
+   "ページ単位でデータを読み込み",
+   "キャッシュを拡張",
+   "行の高さを固定にする"
+  ],
+  "terms": "DefaultTableModel model new for int model.addRow addRow Object Math.random Math random table.setModel table setModel public class LazyTableModel extends AbstractTableModel private final List dataCache ArrayList DataSource dataSource pageSize Override getValueAt row column ensureDataLoaded return dataCache.get get void if dataCache.size size null startIndex pageData dataSource.getData getData while pageData.size dataCache.add add dataCache.set set pageData.get JTable table.setFillsViewportHeight setFillsViewportHeight true table.setRowHeight setRowHeight"
  },
  {
   "id": "note-21-01",
   "sectionId": "ch21-11",
   "title": "テストケースが不十分",
-  "text": "期待どおりの入力の1組だけを確かめ、0や負の数、境界にある値をテストしていません。\nコードの注釈: 正常値のテスト / 0を含む値のテスト / 負数のテスト"
+  "points": [
+   "期待どおりの入力の1組だけを確かめ、0や負の数、境界にある値をテストしていません。"
+  ],
+  "fixes": [],
+  "terms": "Test void testAdd Calculator calc new assertEquals calc.add add"
  },
  {
   "id": "note-21-02",
   "sectionId": "ch21-11",
   "title": "アサーションの使い方の誤り",
-  "text": "浮動小数点数を誤差の許容範囲なしで比較し、計算は正しいのにテストが失敗します。 0.1 + 0.2は0.30000000000000004になるため、assertEquals(0.3, 0.1 + 0.2)は失敗します。\nコードの注釈: 許容誤差を指定"
+  "points": [
+   "浮動小数点数を誤差の許容範囲なしで比較し、計算は正しいのにテストが失敗します。",
+   "0.1 + 0.2は0.30000000000000004になるため、assertEquals(0.3, 0.1 + 0.2)は失敗します。"
+  ],
+  "fixes": [],
+  "terms": "Test void testDoubleCalculation double result assertEquals"
  },
  {
   "id": "note-21-03",
   "sectionId": "ch21-11",
   "title": "モックの設定不足",
-  "text": "テスト対象が呼び出すメソッドの振る舞いをモックに設定していません。 Mockitoのモックは、設定していないメソッドに対してnullや0などの既定値を返すため、期待と違う結果になります。 テスト対象が呼び出すメソッドの戻り値をwhen().thenReturn()で設定します（本文のサンプルコード21-15と同じUserRepositoryとUserServiceを使います）。\nコードの注釈: モックの振る舞いを設定"
+  "points": [
+   "テスト対象が呼び出すメソッドの振る舞いをモックに設定していません。",
+   "Mockitoのモックは、設定していないメソッドに対してnullや0などの既定値を返すため、期待と違う結果になります。",
+   "テスト対象が呼び出すメソッドの戻り値をwhen().thenReturn()で設定します（本文のサンプルコード21-15と同じUserRepositoryとUserServiceを使います）。"
+  ],
+  "fixes": [
+   "モックの振る舞いを設定"
+  ],
+  "terms": "Test void testGetUserProfile UserRepository mockRepo mock UserRepository.class class when mockRepo.findById findById thenReturn User UserService service new assertEquals Profile service.getUserProfile getUserProfile"
  },
  {
   "id": "note-21-04",
   "sectionId": "ch21-11",
   "title": "テスト間の依存関係",
-  "text": "複数のテストが同じオブジェクトを共有し、前のテストが残した状態に結果が左右されます。 JUnitはテストメソッドの実行順序を保証しないため、実行のたびに結果が変わることがあります。 testAddItemが先に動くと、testAddTwoItemsでは要素が3個になって失敗します。 逆の順序なら、testAddItemで要素が3個になって失敗します。 どちらの順序でも、後に実行されたほうのテストが失敗します。 @BeforeEachで、テストごとに新しいオブジェクトを用意します。\nコードの注釈: すべてのテストで共有される / 後に実行されたほうのテストが失敗する / 各テストの前に初期化"
+  "points": [
+   "複数のテストが同じオブジェクトを共有し、前のテストが残した状態に結果が左右されます。",
+   "JUnitはテストメソッドの実行順序を保証しないため、実行のたびに結果が変わることがあります。",
+   "testAddItemが先に動くと、testAddTwoItemsでは要素が3個になって失敗します。",
+   "逆の順序なら、testAddItemで要素が3個になって失敗します。",
+   "どちらの順序でも、後に実行されたほうのテストが失敗します。",
+   "@BeforeEachで、テストごとに新しいオブジェクトを用意します。"
+  ],
+  "fixes": [
+   "各テストの前に初期化"
+  ],
+  "terms": "public class CartTest private static List String cart new ArrayList Test void testAddItem cart.add add assertEquals cart.size size testAddTwoItems BeforeEach setUp"
  },
  {
   "id": "note-22-01",
   "sectionId": "ch22-04",
   "title": "Javadocコメントの構文エラー",
-  "text": "エラーメッセージ: UserService.java:3: error: invalid use of @param\nJavadocコメントの構文が正しくありません。 クラスのドキュメントでは、メソッドの引数を表す@param name（型パラメーターを表す@param <T>は除く）と、戻り値を表す@returnは使えません。 なお、/* /の中に//でコメントを書いても、Javadocの文章として出力されるだけです。 Java 25のjavadocでは、警告ではなくエラーになり、ドキュメントは生成されません。 次は英語の環境での表示です。日本語の環境では「エラー: 無効な@paramの使用」のように日本語で表示されます。 最後の警告は、コメントのない既定のコンストラクターについてのもので、この誤りとは別のものです。"
+  "message": "UserService.java:3: error: invalid use of @param",
+  "points": [
+   "Javadocコメントの構文が正しくありません。",
+   "クラスのドキュメントでは、メソッドの引数を表す@param name（型パラメーターを表す@param <T>は除く）と、戻り値を表す@returnは使えません。",
+   "なお、/* /の中に//でコメントを書いても、Javadocの文章として出力されるだけです。",
+   "Java 25のjavadocでは、警告ではなくエラーになり、ドキュメントは生成されません。",
+   "次は英語の環境での表示です。",
+   "日本語の環境では「エラー: 無効な@paramの使用」のように日本語で表示されます。",
+   "最後の警告は、コメントのない既定のコンストラクターについてのもので、この誤りとは別のものです。"
+  ],
+  "fixes": [],
+  "terms": "param name return public class UserService CRUD author version since null email throws IllegalArgumentException User createUser String"
  },
  {
   "id": "note-22-02",
   "sectionId": "ch22-04",
   "title": "Javadocの文字化け",
-  "text": "日本語のJavadocが文字化けします。 Java 18からは、javadocがソースファイルを読むときの既定の文字コードもUTF-8です。 そのため、文字化けは主に、ソースファイルをShift_JISなどUTF-8以外で保存している場合や、Java 17以前のJDKを使っている場合に起こります。 Mavenのmaven-javadoc-pluginは、ソースの文字コードにproject.build.sourceEncodingの値を使います。 pom.xmlに次の設定を書いておくと、コンパイルとJavadocの生成の両方でUTF-8が使われます。 mvn javadoc:javadoc -Dfile.encoding=UTF-8のように-Dでfile.encodingを指定しても、Mavenのプロパティが1つ増えるだけで、Javadocの文字コードは変わりません。"
+  "points": [
+   "日本語のJavadocが文字化けします。",
+   "Java 18からは、javadocがソースファイルを読むときの既定の文字コードもUTF-8です。",
+   "そのため、文字化けは主に、ソースファイルをShift_JISなどUTF-8以外で保存している場合や、Java 17以前のJDKを使っている場合に起こります。",
+   "Mavenのmaven-javadoc-pluginは、ソースの文字コードにproject.build.sourceEncodingの値を使います。",
+   "pom.xmlに次の設定を書いておくと、コンパイルとJavadocの生成の両方でUTF-8が使われます。",
+   "mvn javadoc:javadoc -Dfile.encoding=UTF-8のように-Dでfile.encodingを指定しても、Mavenのプロパティが1つ増えるだけで、Javadocの文字コードは変わりません。"
+  ],
+  "fixes": [],
+  "terms": ""
  },
  {
   "id": "note-22-03",
   "sectionId": "ch22-04",
   "title": "JavadocでのHTMLタグの誤用",
-  "text": "エラーメッセージ: UserService.java:3: error: block element not allowed within inline element <strong>: p\nJavadocでHTMLタグを間違って使っています。 <strong>を閉じていないため、その後ろの<p>や<ul>まで<strong>の中にあることになります。 <strong>のような文字の装飾（インライン要素）の中には、段落やリスト（ブロック要素）を置けません。 <li>や<p>の閉じタグはHTMLでは省略できるので、それだけではエラーになりません。 Java 25のjavadocでは、次のエラーになり、ドキュメントは生成されません。 <strong>を閉じます。<li>と<p>も閉じておくと、範囲がはっきりします。"
+  "message": "UserService.java:3: error: block element not allowed within inline element <strong>: p",
+  "points": [
+   "JavadocでHTMLタグを間違って使っています。",
+   "<strong>を閉じていないため、その後ろの<p>や<ul>まで<strong>の中にあることになります。",
+   "<strong>のような文字の装飾（インライン要素）の中には、段落やリスト（ブロック要素）を置けません。",
+   "<li>や<p>の閉じタグはHTMLでは省略できるので、それだけではエラーになりません。",
+   "Java 25のjavadocでは、次のエラーになり、ドキュメントは生成されません。",
+   "<strong>を閉じます。",
+   "<li>と<p>も閉じておくと、範囲がはっきりします。"
+  ],
+  "fixes": [],
+  "terms": "strong ul li public class UserService"
  },
  {
   "id": "note-22-04",
   "sectionId": "ch22-04",
   "title": "ライブラリのバージョン競合",
-  "text": "エラーメッセージ: java.lang.NoClassDefFoundError: com/fasterxml/jackson/core/StreamReadConstraints\n異なるバージョンのライブラリが競合します。 jackson-databind 2.15.0は同じ版のjackson-coreを前提にしていますが、次の例ではjackson-coreを2.12.0と直接指定しています。 Mavenは直接指定した版を優先するため、実行時には2.12.0のjackson-coreが使われます。 コンパイルは通り、単純な変換も動きます。 しかし、2.15で加わったjackson-coreのクラスを使う処理（ObjectMapper.convertValueなど）を呼ぶと、実行時に次のエラーになります。 どのメソッドで失敗するかは使う機能によって変わり、NoSuchMethodErrorになることもあります。"
+  "message": "java.lang.NoClassDefFoundError: com/fasterxml/jackson/core/StreamReadConstraints",
+  "points": [
+   "異なるバージョンのライブラリが競合します。",
+   "jackson-databind 2.15.0は同じ版のjackson-coreを前提にしていますが、次の例ではjackson-coreを2.12.0と直接指定しています。",
+   "Mavenは直接指定した版を優先するため、実行時には2.12.0のjackson-coreが使われます。",
+   "コンパイルは通り、単純な変換も動きます。",
+   "しかし、2.15で加わったjackson-coreのクラスを使う処理（ObjectMapper.convertValueなど）を呼ぶと、実行時に次のエラーになります。",
+   "どのメソッドで失敗するかは使う機能によって変わり、NoSuchMethodErrorになることもあります。"
+  ],
+  "fixes": [],
+  "terms": ""
  },
  {
   "id": "note-22-05",
   "sectionId": "ch22-04",
   "title": "推移的な依存関係の問題",
-  "text": "間接的に依存するライブラリの版が食い違い、意図しない古い版が選ばれます。 次のpom.xmlは、commons-configuration 1.10とhttpclient 4.5.14に直接依存しています。 commons-configurationはcommons-logging 1.1.1に、httpclientはcommons-logging 1.2に依存しています。 mvn dependency:treeの出力は次のとおりです（Maven 3.10.0、maven-dependency-plugin 3.11.0で実行。行頭の[INFO]は省略）。 Mavenは、同じライブラリの版が複数あるとき、依存の木で直接の依存に近いほうを選びます。 近さが同じなら、pom.xmlで先に書いたほうが選ばれます。 この例ではcommons-logging 1.1.1が選ばれ、httpclientが前提にしている1.2は使われません。 通常の表示では、選ばれなかった1.2は木に現れません。 -Dverboseを付けると、選ばれなかった版もomitted for conflictとして表示されます。 古い版を持ち込む依存に<exclu"
+  "points": [
+   "間接的に依存するライブラリの版が食い違い、意図しない古い版が選ばれます。",
+   "次のpom.xmlは、commons-configuration 1.10とhttpclient 4.5.14に直接依存しています。",
+   "commons-configurationはcommons-logging 1.1.1に、httpclientはcommons-logging 1.2に依存しています。",
+   "mvn dependency:treeの出力は次のとおりです（Maven 3.10.0、maven-dependency-plugin 3.11.0で実行。",
+   "行頭の[INFO]は省略）。",
+   "Mavenは、同じライブラリの版が複数あるとき、依存の木で直接の依存に近いほうを選びます。",
+   "近さが同じなら、pom.xmlで先に書いたほうが選ばれます。",
+   "この例ではcommons-logging 1.1.1が選ばれ、httpclientが前提にしている1.2は使われません。"
+  ],
+  "fixes": [],
+  "terms": ""
  },
  {
   "id": "note-22-06",
   "sectionId": "ch22-04",
   "title": "古いバージョンのライブラリの使用",
-  "text": "セキュリティ脆弱性のある古いライブラリを使っています。 ここで示した版は、書籍の第22章のサンプルコード22-12・22-13に合わせた2026年11月時点のものです。 使うときは、Maven Centralで最新の安定版を確かめます。"
+  "points": [
+   "セキュリティ脆弱性のある古いライブラリを使っています。",
+   "ここで示した版は、書籍の第22章のサンプルコード22-12・22-13に合わせた2026年11月時点のものです。",
+   "使うときは、Maven Centralで最新の安定版を確かめます。"
+  ],
+  "fixes": [],
+  "terms": ""
+ },
+ {
+  "id": "note-22-07",
+  "sectionId": "ch22-04",
+  "title": "バージョン範囲の誤用",
+  "points": [
+   "バージョン範囲が適切ではありません。"
+  ],
+  "fixes": [],
+  "terms": ""
  },
  {
   "id": "note-22-08",
   "sectionId": "ch22-04",
   "title": "コンパイル時と実行時のライブラリのバージョンの違い",
-  "text": "エラーメッセージ: Exception in thread \"main\" java.lang.NoSuchMethodError: 'java.util.Set com.fasterxml.jackson.databind.JsonNode.propertie\n新しいバージョンで加わったメソッドを使ってコンパイルしたコードを、古いバージョンのライブラリで実行しています。 コンパイルは通りますが、実行時にメソッドが見つからずエラーになります。 推移的な依存関係で古いバージョンが選ばれたときや、実行時のクラスパスに古いJARが残っているときに起こります。 実行時に2.14のjackson-databindが使われると、次のエラーになります。 mvn dependency:treeで実際に使われるバージョンを確かめ、コンパイル時と同じバージョンにそろえます。 Jacksonのように複数のモジュールからなるライブラリは、BOMを読み込むとモジュールのバージョンをまとめて固定できます。 古いバージョンでも動かす必要がある場合は、古いバージョンにもあるメソッドで書きます（properties()の代わりにfields()を使うなど）。 "
+  "message": "Exception in thread \"main\" java.lang.NoSuchMethodError: 'java.util.Set com.fasterxml.jackson.databind.JsonNode.properties()'",
+  "points": [
+   "新しいバージョンで加わったメソッドを使ってコンパイルしたコードを、古いバージョンのライブラリで実行しています。",
+   "コンパイルは通りますが、実行時にメソッドが見つからずエラーになります。",
+   "推移的な依存関係で古いバージョンが選ばれたときや、実行時のクラスパスに古いJARが残っているときに起こります。",
+   "実行時に2.14のjackson-databindが使われると、次のエラーになります。",
+   "mvn dependency:treeで実際に使われるバージョンを確かめ、コンパイル時と同じバージョンにそろえます。",
+   "Jacksonのように複数のモジュールからなるライブラリは、BOMを読み込むとモジュールのバージョンをまとめて固定できます。",
+   "古いバージョンでも動かす必要がある場合は、古いバージョンにもあるメソッドで書きます（properties()の代わりにfields()を使うなど）。",
+   "ただし、fields()は2.23では非推奨になっているので、古い版に合わせるのは移行するまでの一時的な対処にとどめます。"
+  ],
+  "fixes": [],
+  "terms": "ObjectMapper mapper new JsonNode node mapper.readTree readTree name Alice age for Map.Entry Map Entry String entry node.properties properties IO.println IO println entry.getKey getKey entry.getValue getValue"
  },
  {
   "id": "note-22-09",
   "sectionId": "ch22-04",
   "title": "廃止予定APIの使用",
-  "text": "廃止予定のAPIを使っています。 Date(int, int, int)は非推奨（deprecated）です。 年には1900を引いた値、月には0から数えた値を渡す仕様のため、この例は2023年1月1日ではなく3923年2月1日になります。 @SuppressWarnings(\"deprecation\")で警告を消すと、このような誤りにも気付けなくなります。\nコードの注釈: 非推奨のコンストラクター / 新しいAPIを使用 / 月は1から数える / 古いAPIにDateを渡す必要があるときだけ変換する"
+  "points": [
+   "廃止予定のAPIを使っています。",
+   "Date(int, int, int)は非推奨（deprecated）です。",
+   "年には1900を引いた値、月には0から数えた値を渡す仕様のため、この例は2023年1月1日ではなく3923年2月1日になります。",
+   "@SuppressWarnings(\"deprecation\")で警告を消すと、このような誤りにも気付けなくなります。"
+  ],
+  "fixes": [
+   "新しいAPIを使用",
+   "月は1から数える",
+   "古いAPIにDateを渡す必要があるときだけ変換する"
+  ],
+  "terms": "SuppressWarnings deprecation Date date new IO.println IO println LocalDate LocalDate.of of legacyDate Date.from from date.atStartOfDay atStartOfDay ZoneId.systemDefault ZoneId systemDefault toInstant"
  },
  {
   "id": "note-22-10",
   "sectionId": "ch22-04",
   "title": "クラスが見つからない",
-  "text": "エラーメッセージ: Exception in thread \"main\" java.lang.NoClassDefFoundError: org/apache/commons/lang3/StringUtils\n必要なクラスがクラスパスに存在しません。 コンパイルするときはクラスパスにcommons-lang3のJARがあったのに、実行するときにはない、という場合に起こります。 JARがなければ、そもそもコンパイルの時点でpackage org.apache.commons.lang3 does not existというエラーになります。 Java 25では次のように表示されます。 NoClassDefFoundErrorの原因（Caused by）に、クラスを探して見つからなかったことを表すClassNotFoundExceptionが示されます。 pom.xmlに依存を書くと、Mavenはコンパイル時にもテストの実行時にも同じJARをクラスパスに入れます。 JARを手でjavacとjavaに指定している場合は、次の節のように実行時にも同じクラスパスを指定します。"
+  "message": "Exception in thread \"main\" java.lang.NoClassDefFoundError: org/apache/commons/lang3/StringUtils",
+  "points": [
+   "必要なクラスがクラスパスに存在しません。",
+   "コンパイルするときはクラスパスにcommons-lang3のJARがあったのに、実行するときにはない、という場合に起こります。",
+   "JARがなければ、そもそもコンパイルの時点でpackage org.apache.commons.lang3 does not existというエラーになります。",
+   "Java 25では次のように表示されます。",
+   "NoClassDefFoundErrorの原因（Caused by）に、クラスを探して見つからなかったことを表すClassNotFoundExceptionが示されます。",
+   "pom.xmlに依存を書くと、Mavenはコンパイル時にもテストの実行時にも同じJARをクラスパスに入れます。",
+   "JARを手でjavacとjavaに指定している場合は、次の節のように実行時にも同じクラスパスを指定します。"
+  ],
+  "fixes": [],
+  "terms": "import org.apache.commons.lang3.StringUtils org apache commons lang3 StringUtils public class Example static void main String args StringUtils.isEmpty isEmpty test"
  },
  {
   "id": "note-22-11",
   "sectionId": "ch22-04",
   "title": "実行時とコンパイル時のクラスパスの違い",
-  "text": "コンパイルは成功しますが、実行時にエラーが発生します。 Mavenのプロジェクトでは、mvn clean packageで作られる通常のJARに、依存ライブラリも、実行するクラス（Main-Class）の情報も入りません。 そのため、java -jar target/myapp.jarとするだけでは実行できません。 依存ライブラリを含めた実行可能JARを作るには、maven-shade-pluginなどの設定が必要です。 設定の例は、付録V「高度なビルドとデプロイメント技術」で扱います。"
+  "points": [
+   "コンパイルは成功しますが、実行時にエラーが発生します。",
+   "Mavenのプロジェクトでは、mvn clean packageで作られる通常のJARに、依存ライブラリも、実行するクラス（Main-Class）の情報も入りません。",
+   "そのため、java -jar target/myapp.jarとするだけでは実行できません。",
+   "依存ライブラリを含めた実行可能JARを作るには、maven-shade-pluginなどの設定が必要です。"
+  ],
+  "fixes": [],
+  "terms": ""
  },
  {
   "id": "note-22-12",
   "sectionId": "ch22-04",
   "title": "設定ファイルの読み込みエラー",
-  "text": "エラーメッセージ: java.io.FileNotFoundException: application.properties (No such file or directory)\n設定ファイルが正しく読み込まれません。\nコードの注釈: application.propertiesが見つからない / クラスパスから読み込み"
+  "message": "java.io.FileNotFoundException: application.properties (No such file or directory)",
+  "points": [
+   "設定ファイルが正しく読み込まれません。"
+  ],
+  "fixes": [
+   "クラスパスから読み込み"
+  ],
+  "terms": "Properties props new props.load load FileInputStream application.properties application properties try InputStream input getClass getClassLoader getResourceAsStream if null throw RuntimeException"
  },
  {
   "id": "note-22-13",
   "sectionId": "ch22-04",
   "title": "設定値の型変換エラー",
-  "text": "エラーメッセージ: java.lang.NumberFormatException: For input string: \"8080abc\"\n設定値の型が期待と異なります。"
+  "message": "java.lang.NumberFormatException: For input string: \"8080abc\"",
+  "points": [
+   "設定値の型が期待と異なります。"
+  ],
+  "fixes": [],
+  "terms": "int port Integer.parseInt Integer parseInt props.getProperty props getProperty server.port server public static getIntProperty Properties String key defaultValue value if null return try value.trim trim catch NumberFormatException System.err.println System err println"
  },
  {
   "id": "note-22-14",
   "sectionId": "ch22-04",
   "title": "ログフレームワークの競合",
-  "text": "SLF4Jは、ログを書くためのAPI（slf4j-api）と、実際にログを出力する実装（プロバイダー）を分けたライブラリです。 クラスパスにプロバイダーが2つ以上あると、どちらが使われるかを選べず、意図しない設定でログが出力されます。 logback-classicを使うつもりで依存に加えたのに、別のライブラリがslf4j-reload4j（reload4jへ出力するプロバイダー）を推移的に持ち込んでいる場合です。 プログラムを実行すると、最初にLoggerFactory.getLoggerでロガーを取得したときに次の警告が表示されます（SLF4J 2.0.20、logback 1.5.38で実行）。 @の後ろの値は実行のたびに変わります。 SLF4J 1.7系では、同じ状況でSLF4J: Class path contains multiple SLF4J bindings.と表示されました。 mvn dependency:treeで、slf4j-reload4jを持ち込んでいる依存を探し、その依存に<exclusions>を付けて除きます。 次のcom.example:legacy-libは、slf4j-reload4j"
+  "points": [
+   "SLF4Jは、ログを書くためのAPI（slf4j-api）と、実際にログを出力する実装（プロバイダー）を分けたライブラリです。",
+   "クラスパスにプロバイダーが2つ以上あると、どちらが使われるかを選べず、意図しない設定でログが出力されます。",
+   "logback-classicを使うつもりで依存に加えたのに、別のライブラリがslf4j-reload4j（reload4jへ出力するプロバイダー）を推移的に持ち込んでいる場合です。",
+   "プログラムを実行すると、最初にLoggerFactory.getLoggerでロガーを取得したときに次の警告が表示されます（SLF4J 2.0.20、logback 1.5.38で実行）。",
+   "@の後ろの値は実行のたびに変わります。",
+   "SLF4J 1.7系では、同じ状況でSLF4J: Class path contains multiple SLF4J bindings.と表示されました。",
+   "mvn dependency:treeで、slf4j-reload4jを持ち込んでいる依存を探し、その依存に<exclusions>を付けて除きます。",
+   "次のcom.example:legacy-libは、slf4j-reload4jを持ち込んでいるライブラリの例です。"
+  ],
+  "fixes": [],
+  "terms": ""
  },
  {
   "id": "note-22-15",
   "sectionId": "ch22-04",
   "title": "異なるJSONライブラリの混在",
-  "text": "JacksonとGsonが混在してAPIが混乱します。 2つのライブラリで、nullのフィールドの扱いや日付の書き方などの既定が異なるため、同じオブジェクトでも出力されるJSONが変わる アノテーション（Jacksonの@JsonPropertyとGsonの@SerializedName）が片方にしか効かず、項目名がそろわない 依存するJARが増え、版の管理の手間も増える これらの問題を理解し、適切に対処することで、外部ライブラリを効果的に活用し、保守性の高いアプリケーションを開発できます。\nコードの注釈: ある箇所ではJackson / 別の箇所ではGson / 使用するJSONライブラリを統一"
+  "points": [
+   "JacksonとGsonが混在してAPIが混乱します。",
+   "2つのライブラリで、nullのフィールドの扱いや日付の書き方などの既定が異なるため、同じオブジェクトでも出力されるJSONが変わる。",
+   "アノテーション（Jacksonの@JsonPropertyとGsonの@SerializedName）が片方にしか効かず、項目名がそろわない。",
+   "依存するJARが増え、版の管理の手間も増える。",
+   "これらの問題を理解し、適切に対処することで、外部ライブラリを効果的に活用し、保守性の高いアプリケーションを開発できます。"
+  ],
+  "fixes": [
+   "使用するJSONライブラリを統一"
+  ],
+  "terms": "ObjectMapper mapper new String json1 mapper.writeValueAsString writeValueAsString user Gson gson json2 gson.toJson toJson public class JsonUtil private static final Object obj try return catch JsonProcessingException throw RuntimeException JSON fromJson json Class clazz mapper.readValue readValue"
  },
  {
   "id": "note-23-01",
   "sectionId": "ch23-05",
   "title": "「メイン・マニフェスト属性がありません」",
-  "text": "エラーメッセージ: app.jarにメイン・マニフェスト属性がありません\n英語の環境ではno main manifest attribute, in app.jarと表示されます。 java -jarは、JARの中のマニフェスト（META-INF/MANIFEST.MF）のMain-Classを見て、どのクラスのmainメソッドから始めるかを決める jar cf（mなし）で作ると、Main-Classのないマニフェストになる マニフェストのファイルを渡していても、最後の行のあとに改行がないと、その行は読み飛ばされる。Main-Class: Appが1行だけのファイルで改行を忘れると、同じエラーになる jar --create --file app.jar --main-class App App.classのように、--main-class（短い形はe）で指定すれば、マニフェストのファイルを書かなくてよい 作ったJARのマニフェストはunzip -p app.jar META-INF/MANIFEST.MFなどで確かめられる"
+  "message": "app.jarにメイン・マニフェスト属性がありません",
+  "points": [
+   "英語の環境ではno main manifest attribute, in app.jarと表示されます。",
+   "java -jarは、JARの中のマニフェスト（META-INF/MANIFEST.MF）のMain-Classを見て、どのクラスのmainメソッドから始めるかを決める。",
+   "jar cf（mなし）で作ると、Main-Classのないマニフェストになる。",
+   "マニフェストのファイルを渡していても、最後の行のあとに改行がないと、その行は読み飛ばされる。",
+   "Main-Class: Appが1行だけのファイルで改行を忘れると、同じエラーになる。",
+   "jar --create --file app.jar --main-class App App.classのように、--main-class（短い形はe）で指定すれば、マニフェストのファイルを書かなくてよい。",
+   "作ったJARのマニフェストはunzip -p app.jar META-INF/MANIFEST.MFなどで確かめられる。"
+  ],
+  "fixes": [],
+  "terms": ""
  },
  {
   "id": "note-23-02",
   "sectionId": "ch23-05",
   "title": "外部ライブラリのクラスが見つからない（NoClassDefFoundError）",
-  "text": "エラーメッセージ: Exception in thread \"main\" java.lang.NoClassDefFoundError: com/google/gson/Gson\nコンパイルのときにはライブラリをクラスパスに加えたが、実行のときにはクラスパスにない java -jarで実行すると、-cpの指定は無視される。クラスパスはJARのマニフェストのClass-Pathだけで決まる マニフェストにClass-Path: lib/gson-2.15.0.jarのように書き、JARの横のlibディレクトリにライブラリを置いて配る（第23章の「外部ライブラリを使うアプリケーションのJAR」） -jarを使わず、java -cp json.jar:gson-2.15.0.jar JsonAppのように実行する（Windowsでは;で区切る） ライブラリをまとめて1つのJARにする（Fat JAR。付録V）"
+  "message": "Exception in thread \"main\" java.lang.NoClassDefFoundError: com/google/gson/Gson",
+  "points": [
+   "コンパイルのときにはライブラリをクラスパスに加えたが、実行のときにはクラスパスにない。",
+   "java -jarで実行すると、-cpの指定は無視される。",
+   "クラスパスはJARのマニフェストのClass-Pathだけで決まる。",
+   "マニフェストにClass-Path: lib/gson-2.15.0.jarのように書き、JARの横のlibディレクトリにライブラリを置いて配る（第23章の「外部ライブラリを使うアプリケーションのJAR」）。",
+   "-jarを使わず、java -cp json.jar:gson-2.15.0.jar JsonAppのように実行する（Windowsでは;で区切る）。",
+   "ライブラリをまとめて1つのJARにする（Fat JAR。"
+  ],
+  "fixes": [],
+  "terms": ""
  },
  {
   "id": "note-23-03",
   "sectionId": "ch23-05",
   "title": "リソースファイルが読めない（getResourceAsStreamがnullを返す）",
-  "text": "エラーメッセージ: Exception in thread \"main\" java.lang.NullPointerException: inStream parameter is null\ngetResourceAsStreamは、リソースが見つからないと例外ではなくnullを返す JARを作るときにconfig.propertiesを入れ忘れている、またはJARの中の場所（パス）が違う IDEでは動くのにJARでは動かない場合は、IDEのプロジェクトのフォルダーから読めていただけのことが多い jar tf app.jarでJARの中身を表示し、config.propertiesがどこに入っているかを確かめる /で始まるパスはJARの根元から、/で始まらないパスはそのクラスのパッケージのディレクトリから探す nullのときに理由のわかる例外を投げる"
+  "message": "Exception in thread \"main\" java.lang.NullPointerException: inStream parameter is null",
+  "points": [
+   "getResourceAsStreamは、リソースが見つからないと例外ではなくnullを返す。",
+   "JARを作るときにconfig.propertiesを入れ忘れている、またはJARの中の場所（パス）が違う。",
+   "IDEでは動くのにJARでは動かない場合は、IDEのプロジェクトのフォルダーから読めていただけのことが多い。",
+   "jar tf app.jarでJARの中身を表示し、config.propertiesがどこに入っているかを確かめる。",
+   "/で始まるパスはJARの根元から、/で始まらないパスはそのクラスのパッケージのディレクトリから探す。",
+   "nullのときに理由のわかる例外を投げる。"
+  ],
+  "fixes": [],
+  "terms": "Properties config new try InputStream in ResourceApp.class.getResourceAsStream ResourceApp class getResourceAsStream config.properties properties config.load load if null throw IllegalStateException JAR"
  },
  {
   "id": "note-23-04",
   "sectionId": "ch23-05",
   "title": "古いJavaで実行できない（UnsupportedClassVersionError）",
-  "text": "エラーメッセージ: Error: LinkageError occurred while loading main class V\nJava 25でコンパイルしたクラスを、Java 24で実行した場合です（Dockerのeclipse-temurin:24-jdkで確かめたもの）。 クラスファイルには、どの版のJavaでコンパイルしたかを表す番号（Java 25は69、Java 24は68、Java 21は65）が入っている 古い版のJavaは、自分より新しい番号のクラスファイルを読めない JARを受け取った人のパソコンに、古いJavaしか入っていないときに起こる 受け取る人に、同じかより新しいJavaを入れてもらう javac --release 21のように、動かしたい環境の版を指定してコンパイルする。ただし、その版にないAPI（Java 25のIOクラスなど）は使えない Javaの実行環境ごと配る（第23章のjpackage）。受け取る人はJavaを入れなくてよい"
+  "message": "Error: LinkageError occurred while loading main class V",
+  "points": [
+   "Java 25でコンパイルしたクラスを、Java 24で実行した場合です（Dockerのeclipse-temurin:24-jdkで確かめたもの）。",
+   "クラスファイルには、どの版のJavaでコンパイルしたかを表す番号（Java 25は69、Java 24は68、Java 21は65）が入っている。",
+   "古い版のJavaは、自分より新しい番号のクラスファイルを読めない。",
+   "JARを受け取った人のパソコンに、古いJavaしか入っていないときに起こる。",
+   "受け取る人に、同じかより新しいJavaを入れてもらう。",
+   "javac --release 21のように、動かしたい環境の版を指定してコンパイルする。",
+   "ただし、その版にないAPI（Java 25のIOクラスなど）は使えない。",
+   "Javaの実行環境ごと配る（第23章のjpackage）。"
+  ],
+  "fixes": [],
+  "terms": ""
  },
  {
   "id": "note-23-05",
   "sectionId": "ch23-05",
   "title": "jpackageでインストーラーを作れない",
-  "text": "jpackageは、作るOSの上でだけ、そのOS向けのパッケージを作れる。macOSの上でWindowsの.exeは作れない Windowsのexe・msiにはWiX Toolset、Linuxのdebにはdpkg-debとfakeroot、rpmにはrpmbuildが必要。ないと、ツールが見つからないというエラーで止まる まず--type app-imageで、インストーラーではないアプリケーションのフォルダーを作れるかを確かめる。これが作れれば、残りはOSごとのツールの問題に絞れる"
+  "points": [
+   "jpackageは、作るOSの上でだけ、そのOS向けのパッケージを作れる。",
+   "macOSの上でWindowsの.exeは作れない。",
+   "Windowsのexe・msiにはWiX Toolset、Linuxのdebにはdpkg-debとfakeroot、rpmにはrpmbuildが必要。",
+   "ないと、ツールが見つからないというエラーで止まる。",
+   "まず--type app-imageで、インストーラーではないアプリケーションのフォルダーを作れるかを確かめる。",
+   "これが作れれば、残りはOSごとのツールの問題に絞れる。"
+  ],
+  "fixes": [],
+  "terms": ""
  },
  {
   "id": "note-24-01",
   "sectionId": "ch24-10",
   "title": "No suitable driver found",
-  "text": "エラーメッセージ: Exception in thread \"main\" java.sql.SQLException: No suitable driver found for jdbc:h2:mem:testdb\n接続URLに合うJDBCドライバーが、実行のときのクラスパスにない コンパイルは通る。JDBCのAPI（java.sql）はJDKに入っていて、ドライバーは実行のときに初めて探すから 接続URLの書き間違い（jdbc:h2:をjdbc:h2/と書くなど）でも同じメッセージになる java -cp .:h2-2.5.252.jar ConnectExampleのように、実行のときにもドライバーのJARを加える（Windowsでは;で区切る） Mavenではpom.xmlの依存を確かめる。<scope>test</scope>になっていると、テスト以外では使えない 接続URLの形を、データベースの説明（第24章の表）と見比べる"
+  "message": "Exception in thread \"main\" java.sql.SQLException: No suitable driver found for jdbc:h2:mem:testdb",
+  "points": [
+   "接続URLに合うJDBCドライバーが、実行のときのクラスパスにない。",
+   "JDBCのAPI（java.sql）はJDKに入っていて、ドライバーは実行のときに初めて探すから。",
+   "接続URLの書き間違い（jdbc:h2:をjdbc:h2/と書くなど）でも同じメッセージになる。",
+   "java -cp .:h2-2.5.252.jar ConnectExampleのように、実行のときにもドライバーのJARを加える（Windowsでは;で区切る）。",
+   "Mavenではpom.xmlの依存を確かめる。",
+   "<scope>test</scope>になっていると、テスト以外では使えない。",
+   "接続URLの形を、データベースの説明（第24章の表）と見比べる。"
+  ],
+  "fixes": [],
+  "terms": ""
  },
  {
   "id": "note-24-02",
   "sectionId": "ch24-10",
   "title": "Table \"USERS\" not found",
-  "text": "エラーメッセージ: org.h2.jdbc.JdbcSQLSyntaxErrorException: Table \"USERS\" not found (this database is empty); SQL statement:\n表を作る前に使っている メモリ上のデータベース（jdbc:h2:mem:testdb）は、最後の接続を閉じると表ごと消える。表を作った接続を閉じてから、別の接続で使うと見つからない 別のデータベースに接続している（URLの名前が違う、ファイルの場所が違う） 表を作る処理を、使う処理と同じ接続の中で先に実行する 接続を開き直しても残したいときは、URLに;DBCLOSEDELAY=-1を付けるか、ファイルのデータベース（jdbc:h2:./testdb）を使う 表を作るSQLにCREATE TABLE IF NOT EXISTSを使うと、何度実行しても失敗しない"
+  "message": "org.h2.jdbc.JdbcSQLSyntaxErrorException: Table \"USERS\" not found (this database is empty); SQL statement:",
+  "points": [
+   "メモリ上のデータベース（jdbc:h2:mem:testdb）は、最後の接続を閉じると表ごと消える。",
+   "表を作った接続を閉じてから、別の接続で使うと見つからない。",
+   "別のデータベースに接続している（URLの名前が違う、ファイルの場所が違う）。",
+   "表を作る処理を、使う処理と同じ接続の中で先に実行する。",
+   "接続を開き直しても残したいときは、URLに;DBCLOSEDELAY=-1を付けるか、ファイルのデータベース（jdbc:h2:./testdb）を使う。",
+   "表を作るSQLにCREATE TABLE IF NOT EXISTSを使うと、何度実行しても失敗しない。"
+  ],
+  "fixes": [],
+  "terms": ""
  },
  {
   "id": "note-24-03",
   "sectionId": "ch24-10",
   "title": "一意性制約・主キーの違反",
-  "text": "エラーメッセージ: org.h2.jdbc.JdbcSQLIntegrityConstraintViolationException: ユニークインデックス、またはプライマリキー違反: \"PUBLIC.CONSTRAINT_4D INDEX PUBLIC.CO\nUNIQUEやPRIMARY KEYの列に、すでにある値を追加しようとした データベースが正しく守ってくれた結果なので、プログラムの誤りとは限らない。利用者が同じ名前を入力した場合にも起こる 制約の違反はSQLIntegrityConstraintViolationException（H2の例外はその子クラス）で届くので、それを受け止めて利用者に伝わる言葉にします。 先にSELECTで重複を確かめる方法もありますが、確かめてから追加するまでの間にほかの処理が同じ値を追加すると防げません。最後はデータベースの制約に任せます。"
+  "message": "org.h2.jdbc.JdbcSQLIntegrityConstraintViolationException: ユニークインデックス、またはプライマリキー違反: \"PUBLIC.CONSTRAINT_4D INDEX PUBLIC.CONSTRAINT_INDEX_4 ON PUBLIC.USERS(USERNAM",
+  "points": [
+   "UNIQUEやPRIMARY KEYの列に、すでにある値を追加しようとした。",
+   "データベースが正しく守ってくれた結果なので、プログラムの誤りとは限らない。",
+   "利用者が同じ名前を入力した場合にも起こる。",
+   "制約の違反はSQLIntegrityConstraintViolationException（H2の例外はその子クラス）で届くので、それを受け止めて利用者に伝わる言葉にします。",
+   "先にSELECTで重複を確かめる方法もありますが、確かめてから追加するまでの間にほかの処理が同じ値を追加すると防げません。",
+   "最後はデータベースの制約に任せます。"
+  ],
+  "fixes": [],
+  "terms": "try PreparedStatement ps conn.prepareStatement conn prepareStatement INSERT INTO users username VALUES ps.setString setString ps.executeUpdate executeUpdate return catch SQLIntegrityConstraintViolationException e.getSQLState getSQLState"
  },
  {
   "id": "note-24-04",
   "sectionId": "ch24-10",
   "title": "外部キー制約の違反",
-  "text": "エラーメッセージ: org.h2.jdbc.JdbcSQLIntegrityConstraintViolationException: 参照整合性制約違反: \"CONSTRAINT_48C: PUBLIC.POSTS FOREIGN KEY(USER_ID) \n外部キーの列に、参照先の表にない値（存在しないユーザーのID 99）を入れようとした 逆に、参照されている行を先に削除しようとしても同じ種類のエラーになる（ON DELETE CASCADEを付けていない場合） 参照先の行を先に追加する。削除は参照する側（posts）から先に行う 親の行を消したら子の行も消してよいなら、外部キーにON DELETE CASCADEを付ける SQLiteは既定で外部キーを検査しない。接続の直後にPRAGMA foreign_keys = ONを実行する（第26章のサンプルコード26-1）"
+  "message": "org.h2.jdbc.JdbcSQLIntegrityConstraintViolationException: 参照整合性制約違反: \"CONSTRAINT_48C: PUBLIC.POSTS FOREIGN KEY(USER_ID) REFERENCES PUBLIC.USERS(ID) (99)\"",
+  "points": [
+   "外部キーの列に、参照先の表にない値（存在しないユーザーのID 99）を入れようとした。",
+   "逆に、参照されている行を先に削除しようとしても同じ種類のエラーになる（ON DELETE CASCADEを付けていない場合）。",
+   "参照先の行を先に追加する。",
+   "削除は参照する側（posts）から先に行う。",
+   "親の行を消したら子の行も消してよいなら、外部キーにON DELETE CASCADEを付ける。",
+   "SQLiteは既定で外部キーを検査しない。",
+   "接続の直後にPRAGMA foreign_keys = ONを実行する（第26章のサンプルコード26-1）。"
+  ],
+  "fixes": [],
+  "terms": ""
  },
  {
   "id": "note-24-05",
   "sectionId": "ch24-10",
   "title": "列の名前にした語で文法エラーになる",
-  "text": "エラーメッセージ: org.h2.jdbc.JdbcSQLSyntaxErrorException: SQLステートメントに文法エラーがあります \"CREATE TABLE logs ([*]day DATE)\"; 期待されるステートメント \"identifi\nDAYはSQLの予約語で、そのままでは列の名前に使えない。USER・ORDER・VALUE・YEARなども同じ [*]の印が、文法の誤りを見つけた位置を示している どの語が予約語かは、データベースごとに違う（H2で通るSQLがMySQLで通らない、あるいはその逆がある） walkdate・orderdateのように、意味のわかる別の名前にする（第24章のサンプルコード24-12） どうしても使いたい場合は\"day\"のように二重引用符で囲む。ただし、大文字と小文字が区別されるようになり、ほかのSQLでも毎回囲む必要がある"
+  "message": "org.h2.jdbc.JdbcSQLSyntaxErrorException: SQLステートメントに文法エラーがあります \"CREATE TABLE logs ([*]day DATE)\"; 期待されるステートメント \"identifier\"",
+  "points": [
+   "DAYはSQLの予約語で、そのままでは列の名前に使えない。",
+   "USER・ORDER・VALUE・YEARなども同じ。",
+   "[*]の印が、文法の誤りを見つけた位置を示している。",
+   "どの語が予約語かは、データベースごとに違う（H2で通るSQLがMySQLで通らない、あるいはその逆がある）。",
+   "walkdate・orderdateのように、意味のわかる別の名前にする（第24章のサンプルコード24-12）。",
+   "どうしても使いたい場合は\"day\"のように二重引用符で囲む。",
+   "ただし、大文字と小文字が区別されるようになり、ほかのSQLでも毎回囲む必要がある。"
+  ],
+  "fixes": [],
+  "terms": ""
  },
  {
   "id": "note-24-06",
   "sectionId": "ch24-10",
   "title": "commitを忘れて変更が消える",
-  "text": "エラーも例外も出ません。 接続を開き直して数えると、追加したはずの行がありません（DBCLOSEDELAY=-1で開き直して確かめたもの）。 setAutoCommit(false)にすると、commitを呼ぶまで変更は確定しない 確定しないまま接続を閉じると、変更は取り消される トランザクションの形を決めておき、毎回同じ形で書く（第24章のサンプルコード24-10。成功したらcommit、例外ならrollback、finallyで自動コミットを元に戻す） 1つのSQLだけを実行する処理なら、自動コミットのまま使う\nコードの注釈: commitを呼ばずに接続を閉じる"
+  "points": [
+   "エラーも例外も出ません。",
+   "接続を開き直して数えると、追加したはずの行がありません（DBCLOSEDELAY=-1で開き直して確かめたもの）。",
+   "setAutoCommit(false)にすると、commitを呼ぶまで変更は確定しない。",
+   "確定しないまま接続を閉じると、変更は取り消される。",
+   "トランザクションの形を決めておき、毎回同じ形で書く（第24章のサンプルコード24-10。",
+   "成功したらcommit、例外ならrollback、finallyで自動コミットを元に戻す）。",
+   "1つのSQLだけを実行する処理なら、自動コミットのまま使う。"
+  ],
+  "fixes": [],
+  "terms": "conn.setAutoCommit conn setAutoCommit false stmt.execute stmt execute INSERT INTO users VALUES"
  },
  {
   "id": "note-24-07",
   "sectionId": "ch24-10",
   "title": "有効なデータがありません（No data is available）",
-  "text": "エラーメッセージ: Exception in thread \"main\" org.h2.jdbc.JdbcSQLNonTransientException: 有効なデータがありません\nResultSetは、最初は1行目の手前を指している。next()を呼ぶ前に列の値を取り出そうとした next()がfalseを返した（行がない）あとに値を取り出した場合も同じ 複数の行はwhile (rs.next()) { ... }、1行だけならif (rs.next()) { ... } else { ... }の形で読む COUNT(*)のように必ず1行が返るSQLでも、rs.next()を1回呼んでから値を取り出す\nコードの注釈: nextを呼んでいない"
+  "message": "Exception in thread \"main\" org.h2.jdbc.JdbcSQLNonTransientException: 有効なデータがありません",
+  "points": [
+   "ResultSetは、最初は1行目の手前を指している。",
+   "next()を呼ぶ前に列の値を取り出そうとした。",
+   "next()がfalseを返した（行がない）あとに値を取り出した場合も同じ。",
+   "複数の行はwhile (rs.next()) { ... }、1行だけならif (rs.next()) { ... } else { ... }の形で読む。",
+   "COUNT(*)のように必ず1行が返るSQLでも、rs.next()を1回呼んでから値を取り出す。"
+  ],
+  "fixes": [],
+  "terms": "try ResultSet rs stmt.executeQuery stmt executeQuery SELECT FROM users IO.println IO println rs.getInt getInt id"
  },
  {
   "id": "note-26-01",
   "sectionId": "ch26-11",
   "title": "SQLiteのドライバーが見つからない",
-  "text": "エラーメッセージ: Exception in thread \"main\" java.sql.SQLException: No suitable driver found for jdbc:sqlite:student_management.db\nsqlite-jdbcのJARが、実行のときのクラスパスにない。JDBCのAPIはJDKにあるので、コンパイルは通る 学生管理システムの初版（フェーズ6）は、java --enable-native-access=ALL-UNNAMED -cp \".:sqlite-jdbc-3.54.1.0.jar\" StudentManagementGUIのように実行する（Windowsではクラスパスを;で区切る） 手順はsample-code/integrated-project/phase6/README.mdにある"
+  "message": "Exception in thread \"main\" java.sql.SQLException: No suitable driver found for jdbc:sqlite:student_management.db",
+  "points": [
+   "sqlite-jdbcのJARが、実行のときのクラスパスにない。",
+   "JDBCのAPIはJDKにあるので、コンパイルは通る。",
+   "学生管理システムの初版（フェーズ6）は、java --enable-native-access=ALL-UNNAMED -cp \".:sqlite-jdbc-3.54.1.0.jar\" StudentManagementGUIのように実行する（Windowsではクラスパスを;で区切る）。",
+   "手順はsample-code/integrated-project/phase6/README.mdにある。"
+  ],
+  "fixes": [],
+  "terms": ""
  },
  {
   "id": "note-26-02",
   "sectionId": "ch26-11",
   "title": "起動時にrestricted methodの警告が出る",
-  "text": "エラーメッセージ: WARNING: A restricted method in java.lang.System has been called\nsqlite-jdbcは、C言語で書かれたSQLiteをネイティブライブラリとして読み込む。Java 25では、ネイティブライブラリを読み込むクラスについて、許可していないと警告が出る 警告だけで、プログラムは動く。最後の行のとおり、将来の版では許可しないと止まるようになる予定 起動のコマンドに--enable-native-access=ALL-UNNAMEDを付ける。jpackageで配るときは--java-options \"--enable-native-access=ALL-UNNAMED\"を指定する（第26章の設計判断記録の「影響」） ネイティブライブラリを使わないH2を選べば、この警告は出ない（第26章の「SQLiteとH2を比べる」）"
+  "message": "WARNING: A restricted method in java.lang.System has been called",
+  "points": [
+   "sqlite-jdbcは、C言語で書かれたSQLiteをネイティブライブラリとして読み込む。",
+   "Java 25では、ネイティブライブラリを読み込むクラスについて、許可していないと警告が出る。",
+   "警告だけで、プログラムは動く。",
+   "最後の行のとおり、将来の版では許可しないと止まるようになる予定。",
+   "起動のコマンドに--enable-native-access=ALL-UNNAMEDを付ける。",
+   "jpackageで配るときは--java-options \"--enable-native-access=ALL-UNNAMED\"を指定する（第26章の設計判断記録の「影響」）。",
+   "ネイティブライブラリを使わないH2を選べば、この警告は出ない（第26章の「SQLiteとH2を比べる」）。"
+  ],
+  "fixes": [],
+  "terms": ""
  },
  {
   "id": "note-26-03",
   "sectionId": "ch26-11",
   "title": "CSVの最初の列が見つからない（BOM）",
-  "text": "エラーメッセージ: Exception in thread \"main\" java.lang.IllegalArgumentException: Mapping for 学生ID not found, expected one of [学生ID, 氏名]\n見出しに「学生ID」があるように見えるのに、見つからないと言われる Excelで「CSV UTF-8」形式を選んで保存すると、ファイルの先頭にBOM（U+FEFF）という目に見えない文字が付く。Commons CSVはBOMを取り除かないので、1つ目の見出しが「BOM＋学生ID」になる。メッセージの[学生ID, 氏名]の1つ目にも、目に見えないBOMが入っている commons-ioのBOMInputStreamを通してから読む（第26章のサンプルコード26-3）。commons-ioはCommons CSVが依存しているので、追加のJARは要らない 自分で読む場合は、1行目の最初の文字が'\\uFEFF'なら取り除く"
+  "message": "Exception in thread \"main\" java.lang.IllegalArgumentException: Mapping for 学生ID not found, expected one of [学生ID, 氏名]",
+  "points": [
+   "見出しに「学生ID」があるように見えるのに、見つからないと言われる。",
+   "Excelで「CSV UTF-8」形式を選んで保存すると、ファイルの先頭にBOM（U+FEFF）という目に見えない文字が付く。",
+   "Commons CSVはBOMを取り除かないので、1つ目の見出しが「BOM＋学生ID」になる。",
+   "メッセージの[学生ID, 氏名]の1つ目にも、目に見えないBOMが入っている。",
+   "commons-ioのBOMInputStreamを通してから読む（第26章のサンプルコード26-3）。",
+   "commons-ioはCommons CSVが依存しているので、追加のJARは要らない。",
+   "自分で読む場合は、1行目の最初の文字が'\\uFEFF'なら取り除く。"
+  ],
+  "fixes": [],
+  "terms": "CSVFormat format CSVFormat.DEFAULT.builder DEFAULT builder setHeader setSkipHeaderRecord true get try CSVParser parser format.parse parse reader for CSVRecord record IO.println IO println record.get ID"
  },
  {
   "id": "note-26-04",
   "sectionId": "ch26-11",
   "title": "Commons CSVのクラスが見つからない",
-  "text": "エラーメッセージ: エラー: パッケージorg.apache.commons.csvは存在しません\nコンパイルのときのクラスパスにcommons-csvのJARがない BOMInputStreamを使うなら、commons-ioも必要になる。Mavenを使えば、commons-csvの依存として自動で入る JARを手で集める場合は、-cp \"commons-csv-1.14.1.jar:commons-io-2.20.0.jar:commons-codec-1.19.0.jar\"のように、依存のJARもすべて並べる（exercises/chapter26/README.mdの実行方法）"
+  "message": "エラー: パッケージorg.apache.commons.csvは存在しません",
+  "points": [
+   "コンパイルのときのクラスパスにcommons-csvのJARがない。",
+   "BOMInputStreamを使うなら、commons-ioも必要になる。",
+   "Mavenを使えば、commons-csvの依存として自動で入る。",
+   "JARを手で集める場合は、-cp \"commons-csv-1.14.1.jar:commons-io-2.20.0.jar:commons-codec-1.19.0.jar\"のように、依存のJARもすべて並べる（exercises/chapter26/README.mdの実行方法）。"
+  ],
+  "fixes": [],
+  "terms": ""
  }
 ]
