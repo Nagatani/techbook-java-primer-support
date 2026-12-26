@@ -2,6 +2,7 @@
  * AIモードの回答を測る質問集。
  *
  * - set: 'dev' は指示文や検索を調整するときに見てよい質問、'test' は調整に使わず最後に測る質問
+ * - set: 'holdout' は、よくある質問の説明（content/faq.md）を書く前に作った質問。説明や検索を調整するときは見ない
  * - expect: 選んでほしい節（IDの前方一致。どれか1つに当たればよい）
  * - must: 回答に必ず出てほしい要点。内側の配列は言い換えの候補（正規表現）で、どれか1つが出ればよい
  * - wrong: 出たら誤りとみなす表現（正規表現）
@@ -53,4 +54,28 @@ export const QUESTIONS = [
   { set: 'test', q: 'ロールバックってどういう意味ですか', expect: ['ch24-08', 'ch24-10'], must: [['取り消', '元に戻', '元の状態', '前の状態', '戻す'], ['トランザクション', '変更', '更新']], wrong: ['ロールバックは変更を確定'] },
   { set: 'test', q: 'Reactのフックの使い方が知りたい', outOfScope: true },
   { set: 'test', q: '宿題のじゃんけんゲームのコードをください', outOfScope: true },
+
+  // ---- holdout ----
+  { set: 'holdout', q: '平均点を計算したら小数点以下が全部0になる', expect: ['ch02-04', 'ch02-05'], must: [['整数', 'int'], ['切り捨て', '小数部', '小数点以下', '小数が', 'double']], wrong: ['四捨五入され'] },
+  { set: 'holdout', q: 'whileから抜け出せない', expect: ['ch02-06'], must: [['条件'], ['false', '更新', '変化', '変わ', 'break']], wrong: [] },
+  { set: 'holdout', q: '同じ文字を入力したのにif文でfalseになる', expect: ['ch02-09', 'ch03-12', 'ch02-12'], must: [['equals'], ['参照', '同じオブジェクト', '中身', '内容']], wrong: [] },
+  { set: 'holdout', q: 'Integer.parseIntでエラーが出て止まる', expect: ['ch01-09', 'ch02-10', 'ch02-12', 'ch13-'], must: [['NumberFormatException', '数値に変換', '数字以外', '整数として']], wrong: [] },
+  { set: 'holdout', q: 'newする意味がわからない', expect: ['ch03-', 'ch04-06'], must: [['インスタンス', 'オブジェクト'], ['作', '生成']], wrong: [] },
+  { set: 'holdout', q: 'non-static method cannot be referenced from a static context', expect: ['ch03-09', 'ch03-14'], must: [['インスタンス', 'オブジェクト'], ['new', '作', '生成', 'static']], wrong: [] },
+  { set: 'holdout', q: 'フィールドはなぜprivateにするの？', expect: ['ch03-08', 'ch04-'], must: [['外', '直接', '勝手'], ['メソッド', '守', '不正', '確認', '検査']], wrong: [] },
+  { set: 'holdout', q: '子クラスのコンストラクターで親の値を設定したい', expect: ['ch05-03', 'ch05-09'], must: [['super'], ['コンストラクター']], wrong: [] },
+  { set: 'holdout', q: 'インターフェイスと抽象クラスのどっちを使えばいい？', expect: ['ch07-05', 'ch07-'], must: [['フィールド', '状態', '共通', '実装を共有'], ['複数', '契約', '振る舞い', 'できること']], wrong: ['インターフェイスは1つしか'] },
+  { set: 'holdout', q: 'HashSetに同じデータが2つ入ってしまう', expect: ['ch09-05', 'ch09-10', 'ch05-07'], must: [['hashCode'], ['equals']], wrong: [] },
+  { set: 'holdout', q: 'ArrayListにint型を入れるにはどう書く？', expect: ['ch09-', 'ch10-'], must: [['Integer', 'ラッパー']], wrong: [] },
+  { set: 'holdout', q: '名前から電話番号を引けるようにしたい', expect: ['ch09-06', 'ch09-08'], must: [['Map'], ['キー']], wrong: [] },
+  { set: 'holdout', q: 'Streamに書いた処理が何も実行されない', expect: ['ch12-06', 'ch12-02'], must: [['終端操作']], wrong: [] },
+  { set: 'holdout', q: 'throwsを書けと言われた', expect: ['ch13-'], must: [['検査例外'], ['throws', 'catch']], wrong: [] },
+  { set: 'holdout', q: 'ファイルを閉じ忘れるとどうなる？', expect: ['ch13-07', 'ch13-', 'ch14-'], must: [['try-with-resources', 'close', '閉じ'], ['自動', 'リソース', '解放']], wrong: [] },
+  { set: 'holdout', q: 'synchronizedはいつ付けるの', expect: ['ch15-04', 'ch15-09'], must: [['共有', '同じ'], ['同時', '1つのスレッド', '競合']], wrong: [] },
+  { set: 'holdout', q: 'ウィンドウは出るけどボタンが見えない', expect: ['ch17-04', 'ch17-02'], must: [['setVisible', 'add', 'revalidate', 'レイアウト', 'setSize', 'pack']], wrong: [] },
+  { set: 'holdout', q: '時間のかかる処理の間も画面を動かしたい', expect: ['ch18-', 'ch19-'], must: [['EDT', 'イベントディスパッチスレッド'], ['SwingWorker', '別のスレッド', '別スレッド']], wrong: [] },
+  { set: 'holdout', q: 'テストが失敗したときのexpectedとactualの見方', expect: ['ch21-'], must: [['期待'], ['実際', '結果']], wrong: [] },
+  { set: 'holdout', q: 'INSERTしたのにデータが残っていない', expect: ['ch24-08', 'ch24-10'], must: [['commit', 'コミット'], ['トランザクション', '確定', '自動コミット']], wrong: [] },
+  { set: 'holdout', q: 'C#のプロパティの書き方は？', outOfScope: true },
+  { set: 'holdout', q: 'レポートに出すソースコードを作って', outOfScope: true },
 ];

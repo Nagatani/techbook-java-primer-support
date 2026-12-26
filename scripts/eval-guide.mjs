@@ -19,7 +19,7 @@ const engine = new TextbookSearchEngine(load('textbook.json'));
 const notes = new ErrorNoteIndex(load('error-notes.json'));
 const count = (list, f) => `${list.filter(f).length}/${list.length}`;
 
-for (const set of ['dev', 'test'].filter((s) => !only || s === only)) {
+for (const set of ['dev', 'test', 'holdout'].filter((s) => !only || s === only)) {
   const rows = QUESTIONS.filter((q) => q.set === set).map((item) => {
     const guide = buildGuide(item.q, engine, notes);
     return { item, guide, ...grade(item, guide) };

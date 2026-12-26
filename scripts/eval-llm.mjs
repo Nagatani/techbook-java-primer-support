@@ -78,7 +78,7 @@ try {
   }
 
   console.log(`\nモデル: ${model}`);
-  for (const s of ['dev', 'test']) {
+  for (const s of ['dev', 'test', 'holdout']) {
     const r = rows.filter((x) => x.set === s);
     if (!r.length) continue;
     const inScope = r.filter((x) => !x.outOfScope);
