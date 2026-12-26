@@ -45,7 +45,9 @@ function stripTags(text) {
 }
 
 function stripMarkdown(text) {
-  return stripTags(text)
+  // `List<String>` のようなインラインコードの山括弧を、HTMLのタグとして消さないように逃がす
+  const guarded = text.replace(/`[^`\n]+`/g, (code) => code.replace(/</g, '&lt;').replace(/>/g, '&gt;'));
+  return stripTags(guarded)
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
     .replace(/`([^`]+)`/g, '$1')
@@ -303,6 +305,74 @@ function parseCommonErrors(sourceDir) {
   }
 
   return byChapter;
+}
+
+const NOTE_SKIP_RE =
+  /^(?:関連する共通エラー|デバッグのヒント|さらに学ぶには|まとめ|共通の対処戦略|トラブルシューティング.*)$/;
+const NOTE_MAX_CHARS = 520;
+
+/**
+ * 付録P（よくあるエラーと対処法。公開リポジトリにある資料）の1項目を、AIモードに渡す短いメモにする。
+ * 原因と対処は説明文とコードのコメントの両方に書かれているので、両方から集める。コードそのものは入れない。
+ */
+function buildErrorNotes(sourceDir, errorSectionIds) {
+  const dir = path.join(sourceDir, 'appendix', 'common-errors', 'chapters');
+  const notes = [];
+  if (!fs.existsSync(dir)) return notes;
+
+  for (const file of fs.readdirSync(dir).filter((f) => /^chapter\d{2}\.md$/.test(f)).sort()) {
+    const chNum = Number(file.slice(7, 9));
+    const sectionId = errorSectionIds.get(chNum);
+    if (!sectionId) continue;
+    const { sections } = splitMarkdownSections(fs.readFileSync(path.join(dir, file), 'utf8'));
+
+    let index = 0;
+    for (const sec of sections) {
+      index += 1;
+      if (NOTE_SKIP_RE.test(sec.heading)) continue;
+
+      const prose = [];
+      const comments = [];
+      const messages = [];
+      let fence = null;
+      let sub = '';
+      for (const raw of sec.lines) {
+        const line = raw.trim();
+        const open = line.match(/^```(\w*)/);
+        if (open) {
+          fence = fence === null ? open[1] || 'text' : null;
+          continue;
+        }
+        if (fence === null) {
+          if (line.startsWith('#')) {
+            sub = line;
+            continue;
+          }
+          if (!line || line.startsWith('|') || line.startsWith('<')) continue;
+          // 「次のコードは〜の例です。」のような、コードがないと意味のない文は省く
+          if (/^(?:以下|次)の(?:コード|例)/.test(line) || /[：:]$/.test(line) || line.startsWith('コンパイルできる全文')) continue;
+          prose.push(stripMarkdown(line.replace(/^(?:[-*+]|\d+\.)\s+/, '')));
+        } else if (fence === 'text' && /メッセージ/.test(sub)) {
+          if (messages.length < 1 && line) messages.push(line.slice(0, 120));
+        } else if (fence === 'java') {
+          const c = line.match(/\/\/\s*(.+)$/);
+          if (c && /[\u3040-\u30ff\u4e00-\u9faf]/.test(c[1]) && c[1].length >= 6 && !/^(?:エラー例|修正版|修正例)[\d１-９]*$/.test(c[1])) {
+            comments.push(c[1].trim());
+          }
+        }
+      }
+
+      const parts = [
+        messages.length ? `エラーメッセージ: ${messages[0]}` : '',
+        prose.join(' '),
+        comments.length ? `コードの注釈: ${[...new Set(comments)].join(' / ')}` : '',
+      ].filter(Boolean);
+      const text = parts.join('\n').slice(0, NOTE_MAX_CHARS);
+      if (text.length < 30) continue;
+      notes.push({ id: `note-${String(chNum).padStart(2, '0')}-${String(index).padStart(2, '0')}`, sectionId, title: sec.heading, text });
+    }
+  }
+  return notes;
 }
 
 function isMetaHeading(heading) {
@@ -603,6 +673,17 @@ function main() {
 
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
   fs.writeFileSync(outputPath, `${JSON.stringify(items, null, 2)}\n`, 'utf8');
+
+  const errorSectionIds = new Map();
+  for (const item of items) {
+    if (item.type === 'chapter' && /よくある(?:エラー|失敗)/.test(item.section)) {
+      errorSectionIds.set(Number(item.id.slice(2, 4)), item.id);
+    }
+  }
+  const notes = buildErrorNotes(sourceDir, errorSectionIds);
+  const notesPath = path.join(path.dirname(outputPath), 'error-notes.json');
+  fs.writeFileSync(notesPath, `${JSON.stringify(notes, null, 1)}\n`, 'utf8');
+  console.log(`Generated ${notesPath}: ${notes.length} notes, ${(fs.statSync(notesPath).size / 1024).toFixed(1)} KB`);
 
   const chCount = items.filter((i) => i.type === 'chapter').length;
   const appCount = items.filter((i) => i.type === 'appendix').length;
