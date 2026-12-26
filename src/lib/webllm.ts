@@ -1,5 +1,5 @@
 import { extractCoreTerms } from './search';
-import type { AIAdvice, ModelProgress, TextbookEntry, WebGPUState } from '../types';
+import type { Guide, ModelProgress, WebGPUState } from '../types';
 
 export interface ModelOption {
   id: string;
@@ -33,6 +33,9 @@ type EngineInstance = {
         temperature?: number;
         max_tokens?: number;
         extra_body?: { enable_thinking?: boolean };
+        seed?: number;
+        stop?: string[];
+        response_format?: { type: 'grammar'; grammar: string };
       }) => Promise<{ choices: Array<{ message?: { content?: string | null } }> }>;
     };
   };
@@ -125,44 +128,29 @@ export function isWebLLMReady(): boolean {
   return cachedEngine !== null;
 }
 
-const SYSTEM_PROMPT = `あなたは大学の「Javaプログラミング入門」講義の学習サポートアシスタントです。
-【役割とルール】
-1. 基礎的な概念・用語の違い・考えるヒントには、簡潔で正確な日本語（2〜3文）で答えてください。
-2. 抜粋に別の話題が書かれていても、それに引きずられず「学生の質問そのもの」に答えてください。不確かな内容は推測で言い切らず「教科書で確認しましょう」と伝えてください。
-3. 課題の完成コード・そのまま貼り付けられる解答プログラム・複数行のコードブロックは書かないでください（単語レベルの型名やメソッド名は文中で使って構いません）。
-4. 出力は次の3行フォーマットだけにしてください。
+const SYSTEM_PROMPT = `あなたは大学の「Javaプログラミング入門」の学習サポート係です。学生のつまずきと、関係する教科書の説明を読み、学生がTAに聞くときの質問を1文で書きます。
 
-ID: <最も関連する候補のID>
-要点: <学生の質問への基礎的な回答・考え方のヒント（2〜3文）>
-質問例: 「『<元の質問の用語を含めた具体的な疑問>』が分かりません」
+- 学生のつまずきに出てきた言葉を使い、何が分からないのかを具体的に書く
+- 説明は質問を具体的にするためだけに使う。答えやコードは書かない`;
 
-【出力例1：使い分け】
-学生の質問: Integerとintの使い分けについて教えてください
-出力:
-ID: ch09-04
-要点: intは数値そのものを扱う基本データ型で、通常の計算やカウンターに向いています。Integerはintをオブジェクトとして扱うラッパークラスで、ListやMapなどのコレクションやnullを扱うときに使います。
-質問例: 「『Integerとintの使い分けとオートボクシングの注意点』が分かりません」
+const EXAMPLES: Array<{ user: string; assistant: string }> = [
+  {
+    user: `学生のつまずき: NullPointerExceptionが出た
+教科書の説明: nullの変数に対してメソッドを呼ぶと発生します。どの参照がnullだったかがメッセージに表示されます。`,
+    assistant: '質問例: 「NullPointerExceptionのメッセージに出た変数が、なぜnullのままなのかが分かりません」',
+  },
+  {
+    user: `学生のつまずき: 拡張forと通常のforの使い分けが分かりません
+教科書の説明: 要素を順に取り出すだけなら拡張for文、番号を使う処理なら通常のfor文を使います。`,
+    assistant: '質問例: 「拡張for文では書けず、通常のfor文が必要になるのはどんなときかが分かりません」',
+  },
+];
 
-【出力例2：ループの使い分け】
-学生の質問: 拡張forと通常のforの使い分けが分かりません
-出力:
-ID: ch02-07
-要点: 拡張for文は配列やコレクションの要素を先頭から順に取り出すだけでよいときに簡潔に書けます。添字（インデックス）を使いたいときや、要素を逆順・飛び飛びで処理したいときは通常のfor文を使います。
-質問例: 「『拡張for文と通常のfor文をどう使い分ければよいか』が分かりません」
+const EXPLANATION_CHARS = 300;
 
-【出力例3：制御構造・症状】
-学生の質問: ループが止まらなくなった
-出力:
-ID: ch02-06
-要点: 無限ループは、繰り返しを続ける条件がいつまでもfalseにならないときに起きます。条件で使う変数がループの中で正しく更新されているか、比較演算子の向きが逆になっていないかを確認してみてください。
-質問例: 「『while文やfor文の終了条件が満たされない原因』が分かりません」
-
-【出力例4：エラー・例外】
-学生の質問: NullPointerExceptionが出た
-出力:
-ID: ch04-08
-要点: NullPointerExceptionは、null（何も参照していない状態）の変数に対してメソッドを呼んだり、フィールドへアクセスしたときに起きます。エラーメッセージに出ている行番号の変数に、値が正しく代入されているか確認してみましょう。
-質問例: 「『NullPointerExceptionが出ている行で、どの変数がnullになっているかの調べ方』が分かりません」`;
+// 書き出しを固定し、コードの記号（波括弧・セミコロンなど）を出せなくする。
+// 日本語の文字は除外の指定が効かないので、終わりの」は生成側の stop で止める
+const QUESTION_GRAMMAR = 'root ::= "質問例: 「" [^\\n`{};]{6,80}';
 
 const CODE_LEAK_RE =
   /(?:```|public\s+class|private\s+\w+|System\.out\.|new\s+[A-Z]\w*\s*\(|(?:for|while|if)\s*\([^)]*\)\s*\{|try\s*\{|\breturn\s+[^;]+;)/i;
@@ -175,24 +163,30 @@ function sanitizeOutput(text: string): string {
     .trim();
 }
 
-function buildQueryAnchoredQuestion(query: string, entry: TextbookEntry): string {
+function buildQueryAnchoredQuestion(query: string, topic: string): string {
   const trimmed = query
     .trim()
     .replace(/[。？?！!]+$/g, '')
     .replace(/(?:について)?(?:おしえて|教えて)(?:ください)?$/g, '')
     .replace(/(?:が)?(?:分かりません|わかりません)$/g, '')
+    .replace(/を$/, '')
     .trim();
 
   if (trimmed.length >= 4 && trimmed.length <= 42) {
     return `「『${trimmed}』が分かりません」`;
   }
 
-  const cleanSec = entry.section.replace(/^(?:\d+|[A-Z])\.\d+\s+/, '').trim();
-  return `「『${cleanSec}』の書き方・考え方が分かりません」`;
+  return `「『${topic || query.trim().slice(0, 40)}』の書き方・考え方が分かりません」`;
 }
 
-function normalizeTaQuestion(rawQuestion: string, query: string, entry: TextbookEntry): string {
-  let q = rawQuestion.trim();
+function normalizeTaQuestion(rawQuestion: string, query: string, topic: string): string {
+  let q = rawQuestion.replace(/[「」]/g, '').replace(/[。\s]+$/, '').trim();
+  if (/(?:理由|原因|方法|違い|対処法|使い分け|書き方|使い方|しくみ|仕組み|意味|直し方|か)$/.test(q)) {
+    q = `${q}が分かりません`;
+  } else if (!/(?:ません|ない|ですか|ますか|たいです|ください)$/.test(q)) {
+    // 途中で切れた文や、質問になっていない文は使わない
+    return buildQueryAnchoredQuestion(query, topic);
+  }
 
   // Fix doubled endings like 「『〜が分かりません』が分かりません」
   q = q
@@ -206,7 +200,7 @@ function normalizeTaQuestion(rawQuestion: string, query: string, entry: Textbook
 
   // Guardrail 1: reject accidental code
   if (CODE_LEAK_RE.test(q) || q.includes('`')) {
-    return buildQueryAnchoredQuestion(query, entry);
+    return buildQueryAnchoredQuestion(query, topic);
   }
 
   // Guardrail 2: ensure the TA question actually reflects the student's topic
@@ -215,7 +209,7 @@ function normalizeTaQuestion(rawQuestion: string, query: string, entry: Textbook
     const qLower = q.normalize('NFKC').toLowerCase();
     const hasOverlap = coreTerms.some((term) => qLower.includes(term));
     if (!hasOverlap) {
-      return buildQueryAnchoredQuestion(query, entry);
+      return buildQueryAnchoredQuestion(query, topic);
     }
   }
 
@@ -227,89 +221,33 @@ function normalizeTaQuestion(rawQuestion: string, query: string, entry: Textbook
   return q;
 }
 
-function parseAdvice(raw: string, candidates: TextbookEntry[], query: string): AIAdvice {
-  const cleaned = sanitizeOutput(raw);
-  const fallback = candidates[0];
-
-  const idMatch = cleaned.match(/ID\s*[:：]\s*([a-z0-9-]+)/i);
-  const matched =
-    (idMatch && candidates.find((c) => c.id.toLowerCase() === idMatch[1].toLowerCase())) ||
-    fallback;
-
-  const expMatch = cleaned.match(/要点\s*[:：]\s*([\s\S]*?)(?=\n\s*質問例\s*[:：]|$)/);
-  let explanation = expMatch ? expMatch[1].trim() : '';
-  if (explanation) {
-    explanation = explanation.replace(/\n+/g, ' ').trim();
-    if (CODE_LEAK_RE.test(explanation)) {
-      explanation = '';
-    } else if (explanation.length > 280) {
-      explanation = `${explanation.slice(0, 276)}…`;
-    }
-  }
-
-  const qMatch = cleaned.match(/質問例\s*[:：]\s*(.+)/);
-  let taQuestion = qMatch ? qMatch[1].trim() : '';
-
-  if (!taQuestion) {
-    const quoted = cleaned.match(/「[^」]{6,90}」/);
-    taQuestion = quoted ? quoted[0] : buildQueryAnchoredQuestion(query, matched);
-  }
-
-  taQuestion = normalizeTaQuestion(taQuestion, query, matched);
-
-  return {
-    matchedId: matched.id,
-    chapterSection: `${matched.chapter} ${matched.section}`,
-    explanation: explanation || undefined,
-    taQuestion,
-    rawText: cleaned,
-  };
-}
-
-export async function generateTAQuestion(
-  query: string,
-  candidates: TextbookEntry[]
-): Promise<AIAdvice> {
+/** 案内の説明を踏まえて、TA・講師への質問文を作る */
+export async function generateTAQuestion(query: string, guide: Guide): Promise<string> {
   if (!cachedEngine) {
     throw new Error('AIモデルがまだ読み込まれていません。');
   }
-  if (candidates.length === 0) {
-    throw new Error('該当する教科書の候補が見つかりませんでした。');
-  }
-
-  const candidatesText = candidates
-    .slice(0, 5)
-    .map((c) => {
-      const subs = (c.subheadings ?? []).slice(0, 6).join(' / ');
-      const kws = c.keywords.slice(0, 8).join(', ');
-      return [
-        `- [${c.id}] ${c.chapter} / ${c.section}`,
-        subs ? `  小見出し: ${subs}` : '',
-        kws ? `  キーワード: ${kws}` : '',
-        `  抜粋: ${c.summary.slice(0, 120)}`,
-      ]
-        .filter(Boolean)
-        .join('\n');
-    })
-    .join('\n');
-
-  const userPrompt = `学生の質問: ${query}
-
-教科書の候補:
-${candidatesText}
-
-上の候補から最も関連する1件のIDを選び、学生の質問そのものに対する基礎的な要点（2〜3文）と、元の質問の用語を含めたTA・講師への質問例（1文）を出力してください。課題の完成コードやコードブロックは書かないでください。`;
 
   const response = await cachedEngine.chat.completions.create({
     messages: [
       { role: 'system', content: SYSTEM_PROMPT },
-      { role: 'user', content: userPrompt },
+      ...EXAMPLES.flatMap((e) => [
+        { role: 'user' as const, content: e.user },
+        { role: 'assistant' as const, content: e.assistant },
+      ]),
+      {
+        role: 'user',
+        content: `学生のつまずき: ${query}\n教科書の説明: ${guide.explanation.slice(0, EXPLANATION_CHARS)}`,
+      },
     ],
-    temperature: 0.2,
-    max_tokens: 280,
+    temperature: 0,
+    seed: 0,
+    max_tokens: 80,
+    stop: ['」'],
     extra_body: { enable_thinking: false },
+    response_format: { type: 'grammar', grammar: QUESTION_GRAMMAR },
   });
 
-  const content = response.choices[0]?.message?.content ?? '';
-  return parseAdvice(content, candidates, query);
+  const raw = sanitizeOutput(response.choices[0]?.message?.content ?? '');
+  const question = raw.match(/質問例\s*[:：]\s*「?([^」\n]+)/)?.[1] ?? '';
+  return normalizeTaQuestion(question, query, guide.title ?? '');
 }

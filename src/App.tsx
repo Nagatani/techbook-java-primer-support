@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { CopyButton } from './components/CopyButton';
 import { Header } from './components/Header';
 import { ResultCard } from './components/ResultCard';
+import { buildGuide } from './lib/guide';
+import { ErrorNoteIndex } from './lib/notes';
 import { TextbookSearchEngine } from './lib/search';
 import { buildQuestionTemplates } from './lib/templates';
 import {
@@ -15,6 +17,7 @@ import {
 import type {
   AppMode,
   ChatTurn,
+  ErrorNote,
   ModelProgress,
   TextbookEntry,
   WebGPUState,
@@ -36,6 +39,7 @@ function formatLocationDisplay(entry: TextbookEntry): string {
 
 export function App() {
   const [engine, setEngine] = useState<TextbookSearchEngine | null>(null);
+  const [noteIndex, setNoteIndex] = useState<ErrorNoteIndex | null>(null);
   const [dataError, setDataError] = useState<string | null>(null);
   const [mode, setMode] = useState<AppMode>('light');
   const [webgpuState, setWebgpuState] = useState<WebGPUState>('checking');
@@ -76,6 +80,14 @@ export function App() {
         if (!active) return;
         setDataError(err instanceof Error ? err.message : '教科書データの読み込みに失敗しました');
       });
+
+    // 対処メモが読めなくても、節の検索だけで動く
+    fetch(`${import.meta.env.BASE_URL}data/error-notes.json`)
+      .then((res) => (res.ok ? (res.json() as Promise<ErrorNote[]>) : Promise.reject(new Error(`HTTP ${res.status}`))))
+      .then((notes) => {
+        if (active) setNoteIndex(new ErrorNoteIndex(notes));
+      })
+      .catch((err) => console.warn('対処メモを読み込めませんでした', err));
 
     return () => {
       active = false;
@@ -123,12 +135,18 @@ export function App() {
     setIsSubmitting(true);
 
     const useAI = mode === 'ai' && isWebLLMReady();
-    // Retrieve top 5 candidates in AI mode for reranking; display top 3 cards
-    const candidateResults = engine.search(query, useAI ? 5 : 3);
-    const displayResults = candidateResults.slice(0, 3);
-    const topEntry = displayResults[0]?.entry;
-    const templates = buildQuestionTemplates(query, topEntry);
-    const canUseAI = useAI && candidateResults.length > 0;
+    const found = engine.search(query, 3);
+    const guide = buildGuide(query, engine, noteIndex) ?? undefined;
+    // 説明に使った節を先頭に出す（検索の上位3件になければ加える）
+    const matchedEntry = guide?.matchedId ? engine.getById(guide.matchedId) : undefined;
+    const results = matchedEntry
+      ? [
+          found.find((r) => r.entry.id === matchedEntry.id) ?? { entry: matchedEntry, score: 0 },
+          ...found.filter((r) => r.entry.id !== matchedEntry.id),
+        ].slice(0, 3)
+      : found;
+    const templates = buildQuestionTemplates(query, results[0]?.entry);
+    const canUseAI = useAI && guide !== undefined && guide.kind !== 'refusal';
     const turnId = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 
     const initialTurn: ChatTurn = {
@@ -136,7 +154,8 @@ export function App() {
       query,
       timestamp: Date.now(),
       mode: canUseAI ? 'ai' : 'light',
-      results: displayResults,
+      results,
+      guide,
       templates,
       isGenerating: canUseAI,
     };
@@ -144,34 +163,14 @@ export function App() {
     setTurns((prev) => [...prev, initialTurn]);
 
     if (canUseAI) {
+      const update = (patch: Partial<ChatTurn>) =>
+        setTurns((prev) =>
+          prev.map((t) => (t.id === turnId ? { ...t, ...patch, isGenerating: false } : t))
+        );
       try {
-        const advice = await generateTAQuestion(
-          query,
-          candidateResults.map((r) => r.entry)
-        );
-        // Ensure the LLM-selected candidate appears in the displayed top-3 cards
-        const picked = candidateResults.find((r) => r.entry.id === advice.matchedId);
-        const reranked = picked
-          ? [picked, ...candidateResults.filter((r) => r.entry.id !== picked.entry.id)].slice(0, 3)
-          : displayResults;
-
-        setTurns((prev) =>
-          prev.map((t) =>
-            t.id === turnId
-              ? { ...t, results: reranked, aiAdvice: advice, isGenerating: false }
-              : t
-          )
-        );
+        update({ aiQuestion: await generateTAQuestion(query, guide) });
       } catch (err) {
-        const message =
-          err instanceof Error ? err.message : 'AIの応答生成に失敗したため、軽量モードの結果を表示します。';
-        setTurns((prev) =>
-          prev.map((t) =>
-            t.id === turnId
-              ? { ...t, aiError: message, isGenerating: false }
-              : t
-          )
-        );
+        update({ aiError: err instanceof Error ? err.message : '質問文の生成に失敗しました' });
       }
     }
 
@@ -213,7 +212,7 @@ export function App() {
           </p>
           <div className={styles.policyBox}>
             <strong>このツールの役割：</strong>
-            課題の完成コードや直接の解答は表示しません。軽量モードでは「教科書の該当箇所」と「TA・講師への質問テンプレート」を、AIモードではそれに加えて「基礎的な考え方のヒント・要点」をサポートします。
+            課題の完成コードや直接の解答は表示しません。「教科書の該当箇所」と「手がかりになる説明」、「TA・講師への質問文」を案内します。AIモードでは、質問文を入力内容に合わせてAIが作ります。
           </div>
 
           <div className={styles.sampleSection}>
@@ -252,14 +251,10 @@ export function App() {
 
         <section className={styles.timeline} aria-live="polite">
           {turns.map((turn, turnIndex) => {
-            const topEntry = turn.results[0]?.entry;
-            const matchedEntry =
-              (turn.aiAdvice &&
-                turn.results.find((r) => r.entry.id === turn.aiAdvice?.matchedId)?.entry) ||
-              topEntry;
-
+            const isRefusal = turn.guide?.kind === 'refusal';
+            const matchedEntry = isRefusal ? undefined : turn.results[0]?.entry;
             const primaryQuestion =
-              turn.aiAdvice?.taQuestion || turn.templates[0]?.text || '';
+              turn.guide?.question || turn.aiQuestion || turn.templates[0]?.text || '';
             const isLatestTurn = turnIndex === turns.length - 1;
 
             return (
@@ -307,7 +302,7 @@ export function App() {
                           {turn.mode === 'ai' && !turn.aiError
                             ? turn.isGenerating
                               ? 'AIモード（思考中…）'
-                              : 'AIモードの回答'
+                              : 'AIモード（質問文をAIが作成）'
                             : '軽量モード（定型ガイド）'}
                         </span>
                         <span>
@@ -326,7 +321,7 @@ export function App() {
                               <span />
                               <span />
                             </span>
-                            <span>教科書の該当箇所をもとに、ヒントと質問文を考えています…</span>
+                            <span>教科書の該当箇所をもとに、質問文を考えています…</span>
                           </div>
                           <div className={styles.shimmerGroup} aria-hidden="true">
                             <div className={styles.shimmerBar} />
@@ -335,13 +330,25 @@ export function App() {
                         </div>
                       ) : (
                         <>
-                          {turn.aiAdvice?.explanation && (
+                          {turn.guide && (
                             <div className={styles.explanationBox}>
-                              <span className={styles.explanationLabel}>ひとことヒント・要点（AI生成）</span>
-                              <p className={styles.explanationText}>{turn.aiAdvice.explanation}</p>
-                              <p className={styles.explanationNote}>
-                                ※ 小型ローカルAIの生成内容のため、不正確な表現が含まれる場合があります。正確な定義は下の教科書該当箇所で確認してください。
-                              </p>
+                              <span className={styles.explanationLabel}>
+                                {isRefusal ? 'ご案内' : '手がかりになる説明（教科書の資料から）'}
+                              </span>
+                              <p className={styles.explanationText}>{turn.guide.explanation}</p>
+                              {!isRefusal && (
+                                <p className={styles.explanationNote}>
+                                  {turn.guide.sourceUrl && (
+                                    <>
+                                      <a href={turn.guide.sourceUrl} target="_blank" rel="noopener noreferrer">
+                                        コード例と詳しい説明（付録P） ↗
+                                      </a>
+                                      <br />
+                                    </>
+                                  )}
+                                  ※ 質問の言葉から自動で選んだ説明です。症状と違うときは、下の検索結果のほかの節も見てください。
+                                </p>
+                              )}
                             </div>
                           )}
 
@@ -372,7 +379,7 @@ export function App() {
                         </p>
                       )}
 
-                      {(turn.mode === 'light' || turn.aiError) && (
+                      {!isRefusal && (turn.mode === 'light' || turn.aiError) && (
                         <div className={styles.templateSection}>
                           <h3 className={styles.sectionHeading}>
                             TA・講師への質問テンプレート（そのままコピーして編集できます）
@@ -392,6 +399,7 @@ export function App() {
                       )}
                     </div>
 
+                    {!isRefusal && (
                     <div className={styles.resultsCard}>
                       <div className={styles.resultsCardHeader}>
                         <h3 className={styles.sectionHeading}>
@@ -412,6 +420,7 @@ export function App() {
                         ))}
                       </div>
                     </div>
+                    )}
                   </>
                 )}
               </div>
