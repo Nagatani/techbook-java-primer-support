@@ -5,7 +5,7 @@ const ASCII_WORD_RE = /[a-zA-Z0-9_]+/g;
 const CJK_RUN_RE = /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9faf]+/g;
 
 // Beginner phrasing -> textbook terminology expansion
-const SYNONYMS: Array<{ patterns: string[]; expand: string[] }> = [
+const SYNONYMS: Array<{ patterns: string[]; excludePatterns?: string[]; expand: string[] }> = [
   {
     patterns: ['ループ', '繰り返し', 'まわす', '回す', '止まらない', '無限'],
     expand: ['制御構造', 'while', 'for', '繰り返し', 'ループ'],
@@ -15,12 +15,16 @@ const SYNONYMS: Array<{ patterns: string[]; expand: string[] }> = [
     expand: ['if', 'switch', '条件分岐'],
   },
   {
+    patterns: ['割り算', '小数', '切り捨て', '型変換', 'キャスト'],
+    expand: ['型変換', 'キャスト', 'int', 'double', '算術演算子'],
+  },
+  {
     patterns: ['配列', '要素', '全部表示', '一覧'],
     expand: ['配列', '拡張for', 'for', 'length', 'ArrayIndexOutOfBoundsException'],
   },
   {
-    patterns: ['文字列', '文字', '比べ', '比較'],
-    expand: ['文字列', 'equals', 'String', '比較'],
+    patterns: ['文字列', '文字'],
+    expand: ['文字列', 'equals', 'String'],
   },
   {
     patterns: ['ぬるぽ', 'null', 'NullPointerException'],
@@ -56,6 +60,7 @@ const SYNONYMS: Array<{ patterns: string[]; expand: string[] }> = [
   },
   {
     patterns: ['ファイル', '保存', '読み書き', 'csv'],
+    excludePatterns: ['ファイル名', 'クラス名'],
     expand: ['ファイルI/O', 'Files', 'BufferedReader', 'Path', 'CSV'],
   },
   {
@@ -90,9 +95,10 @@ const STOP_BIGRAMS = new Set([
   'ここ', 'そこ', 'あそ', 'どこ', 'ある', 'いる', 'なる', 'する', 'でき',
   'って', 'った', 'んで', 'んだ', 'けど', 'ても', 'でも', 'では', 'には',
   'とは', 'のは', 'のが', 'のを', 'のに', 'ので', 'だけ', 'など', 'おり',
-  'ます', 'ませ', 'せん', 'なか', 'かっ', 'くな', 'くな', 'られ', 'れる',
-  '方法', 'やり', '方わ', 'わか', 'から', 'らな', '教え', 'えて', 'くだ',
-  'ださ', 'さい', 'しま', 'いま', 'まし',
+  'ませ', 'せん', 'なか', 'かっ', 'くな', 'られ', 'れる', 'が出', '出た',
+  '言わ', 'われ', '起き', 'きて', 'たら', 'なら', 'しま', 'いま', 'まし',
+  '方法', 'やり', '方わ', 'わか', 'らな', '教え', 'えて', 'くだ', 'ださ',
+  'さい', '分か', 'なっ', 'てし', 'おか', 'かし', 'しい', '結果',
 ]);
 
 function normalizeText(text: string): string {
@@ -145,6 +151,12 @@ function expandQuery(rawQuery: string): string {
   const extras: string[] = [];
 
   for (const rule of SYNONYMS) {
+    if (
+      rule.excludePatterns &&
+      rule.excludePatterns.some((ep) => qLower.includes(normalizeText(ep)))
+    ) {
+      continue;
+    }
     if (rule.patterns.some((p) => qLower.includes(normalizeText(p)))) {
       extras.push(...rule.expand);
     }
@@ -182,10 +194,10 @@ export class TextbookSearchEngine {
       searchOptions: {
         boost: {
           section: 4.0,
-          keywordsText: 3.2,
-          subheadingsText: 2.6,
+          keywordsText: 3.6,
+          subheadingsText: 2.8,
           chapter: 1.8,
-          summary: 1.4,
+          summary: 1.3,
         },
         prefix: (term) => /^[a-z0-9_]+$/.test(term) && term.length >= 2,
         fuzzy: (term) => (/^[a-z0-9_]+$/.test(term) && term.length >= 5 ? 0.2 : false),
