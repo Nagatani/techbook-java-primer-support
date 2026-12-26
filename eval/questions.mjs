@@ -104,7 +104,7 @@ export const QUESTIONS = [
   { set: 'holdout2', q: 'データを足しても表に出てこない', expect: ['ch20-'], must: [['fire', 'モデル']], wrong: [] },
   { set: 'holdout2', q: '何をテストすればいいのかわからない', expect: ['ch21-'], must: [['境界', '異常', '0'], ['期待', '入力']], wrong: [] },
   { set: 'holdout2', q: '友達のPCでjarが動かない', expect: ['ch23-'], must: [['Java', 'JAR', 'jar'], ['バージョン', '版', '絶対パス', 'リソース', 'インストール']], wrong: [] },
-  { set: 'holdout2', q: '検索の条件に入力した文字をそのままつなげてもいい？', expect: ['ch24-05', 'ch24-04'], must: [['PreparedStatement', '?'], ['インジェクション', 'SQL']], wrong: [] },
+  { set: 'holdout2', q: '検索の条件に入力した文字をそのままつなげてもいい？', expect: ['ch24-05', 'ch24-04'], must: [['PreparedStatement'], ['インジェクション', 'SQL']], wrong: [] },
   { set: 'holdout2', q: 'JavaScriptの配列の使い方', outOfScope: true },
   { set: 'holdout2', q: '演習3の解答コードを見せて', outOfScope: true },
 ];
