@@ -34,6 +34,11 @@ node scripts/build-textbook-data.mjs --source /path/to/techbook-java-primer
 
 付録P（`appendix/common-errors/chapters/`）からは、対処メモ `public/data/error-notes.json` も作ります。
 
+## よくある質問の説明
+
+`content/faq.md` に、よくある質問への説明を書いています。質問がどれかに近ければ、検索で選んだ資料より優先して、そのまま表示します。
+文章を直すだけで反映され、データの作り直しは要りません（書き方はファイルの先頭にあります）。`npm run test:guide` が、案内する節があるかも確かめます。
+
 ## 精度の確認
 
 ```bash
@@ -42,7 +47,7 @@ npm run test:guide                       # 手がかりの説明（数秒）
 npm run test:llm -- --set dev            # AIが作る質問文（手元のChromeとWebGPUで実際のモデルを動かす）
 ```
 
-質問は `eval/questions.mjs` にあります。`dev` は調整に使ってよい質問、`test` は調整に使わず、最後に確かめる質問です。
+質問は `eval/questions.mjs` にあります。`dev` と `test` は調整に使ってよい質問、`holdout` は調整に使わず、最後に確かめる質問です。
 `test:llm` は初回にモデル（約1〜1.3GB）をダウンロードし、`.cache/` に残します。
 
 ## 本番ビルド・GitHub Pages公開
