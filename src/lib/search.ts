@@ -27,8 +27,12 @@ const SYNONYMS: Array<{ patterns: string[]; expand: string[] }> = [
     expand: ['NullPointerException', 'null', 'エラー'],
   },
   {
-    patterns: ['エラー', '動かない', 'コンパイル', '例外', '落ちる', 'クラッシュ'],
-    expand: ['エラー', '例外', 'try', 'catch', 'Exception'],
+    patterns: ['エラー', '動かない', 'コンパイル', '落ちる', 'クラッシュ'],
+    expand: ['エラー'],
+  },
+  {
+    patterns: ['例外', 'Exception'],
+    expand: ['例外', 'try', 'catch', 'Exception'],
   },
   {
     patterns: ['表示', '出力', 'プリント', '画面に出'],
@@ -160,6 +164,9 @@ interface IndexedDoc {
   summary: string;
 }
 
+const META_SECTION_PENALTY = 0.55;
+const RELATIVE_SCORE_THRESHOLD = 0.18;
+
 export class TextbookSearchEngine {
   private readonly miniSearch: MiniSearch<IndexedDoc>;
   private readonly entryMap: Map<string, TextbookEntry>;
@@ -176,7 +183,7 @@ export class TextbookSearchEngine {
         boost: {
           section: 4.0,
           keywordsText: 3.2,
-          subheadingsText: 2.5,
+          subheadingsText: 2.6,
           chapter: 1.8,
           summary: 1.4,
         },
@@ -206,16 +213,25 @@ export class TextbookSearchEngine {
     const expanded = expandQuery(trimmed);
     const rawResults = this.miniSearch.search(expanded);
 
-    // Filter out very noisy matches if top match is strong, and cap at `limit`
-    const topResults: SearchResult[] = [];
+    // Down-rank summary/exercise meta sections so explanatory sections lead
+    const adjusted: SearchResult[] = [];
     for (const r of rawResults) {
       const entry = this.entryMap.get(String(r.id));
       if (!entry) continue;
-      topResults.push({ entry, score: r.score });
-      if (topResults.length >= limit) break;
+      const multiplier = entry.isMetaSection ? META_SECTION_PENALTY : 1.0;
+      adjusted.push({ entry, score: r.score * multiplier });
     }
 
-    return topResults;
+    adjusted.sort((a, b) => b.score - a.score);
+
+    if (adjusted.length === 0) return [];
+    const topScore = adjusted[0].score;
+    const minScore = topScore * RELATIVE_SCORE_THRESHOLD;
+
+    // Keep strong matches; drop noisy tail results beyond relative threshold
+    return adjusted
+      .filter((r, idx) => idx === 0 || r.score >= minScore)
+      .slice(0, limit);
   }
 
   getById(id: string): TextbookEntry | undefined {

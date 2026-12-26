@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "build:data": "node scripts/build-textbook-data.mjs"
+    "build:data": "node scripts/build-textbook-data.mjs",
+    "test:search": "node --experimental-strip-types scripts/eval-search.mjs"
   },
   "dependencies": {
     "@mlc-ai/web-llm": "^0.2.80",
